@@ -3,6 +3,23 @@
 **Deliverable H.** This is the direct answer to the central question, built on the
 models, literature, and measured experiments in this repository.
 
+> **⚠ Phase 2 revision (read this first):** the multi-agent Phase 2 campaign
+> (`phase2/SYNTHESIS.md`) corrected several numbers and reframed the central
+> question. Standing revisions: (1) the dataflow-mapping question was refuted as
+> the binding constraint — DiAG (ASPLOS 2021) shows mapping-in-hardware still
+> yields only ~1.18× on general code; the binding constraint is graph-ILP, i.e.,
+> *algorithms*. (2) The honest suite-level portfolio is ~4.5–5.7×, and 10×
+> requires an algorithmic multiplier ≥4.4–5.6× — the 10× is an **algorithm-first
+> result with a hardware enabler stack**, not the reverse. (3) Async-load
+> futures upgraded to ACADEMIC (AMU, TACO 2024: 2.42× measured); Hermes (MICRO
+> 2022) attacks hierarchy-traversal latency from inside the core. (4) The E2
+> pointer-chase experiment was corrected (real result: compilers recover 1.08×
+> on serial chains; software batch restructuring recovers 10.3× on
+> latent-parallel microbenchmarks but only 1.35× on a real hash join). (5) The
+> 8–10-wide "wall" applies to monolithic schedulers only (16-wide clustered
+> demonstrated, TACO 2015). The §1–5 text below is the Phase 1 position,
+> preserved for provenance.
+
 ---
 
 ## 1. The answer in one paragraph
