@@ -1,0 +1,18 @@
+S1 variant,table_mb,ms_per_2^20hops
+dep,1,6.52
+batch16,1,0.53
+dep,4,7.63
+batch16,4,0.60
+dep,16,33.48
+batch16,16,1.29
+S2 variant,ms
+naive,69.8
+batch16,43.1
+batch16+pf,50.0
+S3 variant,ms
+bfs_naive,3.2
+bfs_pf,2.3
+bfs_naive,2.8
+bfs_pf,2.4
+bfs_naive,2.7
+bfs_pf,2.3
