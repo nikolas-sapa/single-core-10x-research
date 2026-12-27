@@ -1,0 +1,96 @@
+# Phase 5 AGENT LEDGER (truthful record)
+
+Mission target: 64 distinct workers. This ledger records exactly what launched,
+what completed, and where output landed. Failed/duplicate/unlaunched tasks are
+never counted. Capacity reality is reported at the bottom as it emerges.
+
+Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
+
+## Wave 1 (12 frontier specialists "a" + 4 novelty scouts)
+
+| ID | Division | Assignment | Launched | Status | Output |
+|---|---|---|---|---|---|
+| W1-F1a | F1 CPU front-end | branch-predictor design space beyond TAGE (per-branch customization, checkpoints, TARS-class) | LAUNCHED | - | phase5/f1a_frontend.md |
+| W1-F2a | F2 OS/runtime | allocators (mimalloc-class), syscalls (io_uring-class), JIT runtime overhead | LAUNCHED | - | phase5/f2a_os_runtime.md |
+| W1-F3a | F3 memory | address prediction + translation avoidance (beyond Phase 4 entries) | LAUNCHED | - | phase5/f3a_memory.md |
+| W1-F4a | F4 execution | dataflow window management, dependency elimination beyond catalogued | LAUNCHED | - | phase5/f4a_execution.md |
+| W1-F5a | F5 ISA | deferred operations, micro-threading ISAs, explicit data motion | LAUNCHED | - | phase5/f5a_isa.md |
+| W1-F6a | F6 mathematics | transforms & low-rank beyond catalogued (chemical/spectral) | LAUNCHED | - | phase5/f6a_math.md |
+| W1-F7a | F7 data structures | representation changes beyond Phase 4 (succinct/hashing) | LAUNCHED | - | phase5/f7a_datastructures.md |
+| W1-F8a | F8 compilers | synthesis & algorithm substitution (Souper/e-graph successors) | LAUNCHED | - | phase5/f8a_compilers.md |
+| W1-F9a | F9 cross-domain | computational chemistry & robotics → single-core transfer | LAUNCHED | - | phase5/f9a_crossdomain.md |
+| W1-F10a | F10 historical | dissertations 1995–2010 (deep chains) | LAUNCHED | - | phase5/f10a_historical.md |
+| W1-F11a | F11 auto-discovery | ML-guided µarch/compiler search (state of the art 2023–26) | LAUNCHED | - | phase5/f11a_autodiscovery.md |
+| W1-F12a | F12 alternative | reconfigurable/analog strictly vs single-core | LAUNCHED | - | phase5/f12a_alternative.md |
+| W1-S1 | Scout | USPTO patents 1990–2010, memory/branch classes | LAUNCHED | - | phase5/s1_patents.md |
+| W1-S2 | Scout | Japanese projects: TRON, FGCS/PIM, EDEN, PostFortran | LAUNCHED | - | phase5/s2_japan.md |
+| W1-S3 | Scout | Soviet/Russian computing (Elbrus E2K — what actually shipped) | LAUNCHED | - | phase5/s3_elbrus.md |
+| W1-S4 | Scout | Supercomputer heritage: Cray vector, multithreaded (Tera), dataflow (Monsoon/*T) | LAUNCHED | - | phase5/s4_supercomputers.md |
+
+## Wave 2 (12 "b" specialists + 4 red-team/replication)
+
+| ID | Division | Assignment | Launched | Status | Output |
+|---|---|---|---|---|---|
+| W2-F1b | F1 | instruction delivery: fetch-directed prefetch, OTTTR/classification BTB | LAUNCHED | - | phase5/f1b_frontend.md |
+| W2-F2b | F2 | page-fault elimination, VM-free runtimes, managed-language floors | LAUNCHED | - | phase5/f2b_os_runtime.md |
+| W2-F3b | F3 | cache banking/banking conflicts, memory ordering relaxation | LAUNCHED | - | phase5/f3b_memory.md |
+| W2-F4b | F4 | pipeline alternatives: shallow-wide, loop accelerators, API-class | LAUNCHED | - | phase5/f4b_execution.md |
+| W2-F5b | F5 | encoding economics: dense encodings, compressed-in-cache ISAs | LAUNCHED | - | phase5/f5b_isa.md |
+| W2-F6b | F6 | approximation theory with error control (numerical reformulations) | LAUNCHED | - | phase5/f6b_math.md |
+| W2-F7b | F7 | compression-as-representation (beyond ~2x verdict: structural classes) | LAUNCHED | - | phase5/f7b_datastructures.md |
+| W2-F8b | F8 | runtime specialization engines (Truffle-class) for AOT languages | LAUNCHED | - | phase5/f8b_compilers.md |
+| W2-F9b | F9 | bioinformatics & HPC transfers beyond Phase 4 | LAUNCHED | - | phase5/f9b_crossdomain.md |
+| W2-F10b | F10 | patents 2010–2026: what are vendors protecting now | LAUNCHED | - | phase5/f10b_historical.md |
+| W2-F11b | F11 | program synthesis for kernels (SyGuS/LLM-guided synthesis reality) | LAUNCHED | - | phase5/f11b_autodiscovery.md |
+| W2-F12b | F12 | near-memory processing deep dive (all vendor post-mortems) | LAUNCHED | - | phase5/f12b_alternative.md |
+| W2-R1 | Red team | attack Phase 4 composition laws (saturation cancellation, superadditivity) with new experiments | LAUNCHED | - | phase5/r1_redteam.md |
+| W2-R2 | Red team | attack D4/D5 claims (PreFix applicability, learned-lookup footprint channel) | LAUNCHED | - | phase5/r2_redteam.md |
+| W2-R3 | Red team | retro-audit cited latency measurements vs ρ-cycle trap | LAUNCHED | - | phase5/r3_redteam.md |
+| W2-R4 | Red team | statistics audit: re-run EV-1 paired testing on campaign data | LAUNCHED | - | phase5/r4_redteam.md |
+
+## Wave 3 (12 "c" specialists + 4 composition researchers)
+
+| ID | Division | Assignment | Launched | Status | Output |
+|---|---|---|---|---|---|
+| W3-F1c | F1 | front-end verification side-channels as design constraints | LAUNCHED | - | phase5/f1c_frontend.md |
+| W3-F2c | F2 | GC/runtime elimination patterns (value types, arenas at language level) | LAUNCHED | - | phase5/f2c_os_runtime.md |
+| W3-F3c | F3 | dependent-load chains: theory + all known accelerators | LAUNCHED | - | phase5/f3c_memory.md |
+| W3-F4c | F4 | multi-threaded-within-one-core semantics (helper threads for ONE thread) | LAUNCHED | - | phase5/f4c_execution.md |
+| W3-F5c | F5 | SIMD/ ISA semantic packages: gather/scatter/matmul ISA evolution | LAUNCHED | - | phase5/f5c_isa.md |
+| W3-F6c | F6 | discrete math: min-plus algebra, Galois fields, bit-sliced crypto | LAUNCHED | - | phase5/f6c_math.md |
+| W3-F7c | F7 | indexing frontier: learned/LSM/zone/bloom beyond catalogued | LAUNCHED | - | phase5/f7c_datastructures.md |
+| W3-F8c | F8 | automatic data layout (polyhedral data movement, Halide-class on CPU) | LAUNCHED | - | phase5/f8c_compilers.md |
+| W3-F9c | F9 | signal/graphics transfers: Winograd-class algebra on CPU workloads | LAUNCHED | - | phase5/f9c_crossdomain.md |
+| W3-F10c | F10 | academia-industry graveyard: SAM, Kilocore, Adapteva, PEZY post-mortems | LAUNCHED | - | phase5/f10c_historical.md |
+| W3-F11c | F11 | autotuning (OpenTuner/class) & empirical performance exploration | LAUNCHED | - | phase5/f11c_autodiscovery.md |
+| W3-F12c | F12 | optical/analog strict single-core ruling (kill or keep, with numbers) | LAUNCHED | - | phase5/f12c_alternative.md |
+| W3-C1 | Composition | 3-way combos on W2: layout×SIMD×batch on NEW workloads (BFS, KV) | LAUNCHED | - | phase5/c1_composition.md |
+| W3-C2 | Composition | algorithm×compiler: measure BatchedDependentLoad-class manual transform end-to-end | LAUNCHED | - | phase5/c2_composition.md |
+| W3-C3 | Composition | memory×ISA: compressed-ISA + near-memory combos | LAUNCHED | - | phase5/c3_composition.md |
+| W3-C4 | Composition | dynamic workload-selected combinations (dispatch on phase detection) | LAUNCHED | - | phase5/c4_composition.md |
+
+## Wave 4 (12 "d" specialists + 4 closing workers)
+
+| ID | Division | Assignment | Launched | Status | Output |
+|---|---|---|---|---|---|
+| W4-F1d | F1 | loop-stream/instruction-cache specialization | LAUNCHED | - | phase5/f1d_frontend.md |
+| W4-F2d | F2 | syscall-free I/O for single-thread workloads | LAUNCHED | - | phase5/f2d_os_runtime.md |
+| W4-F3d | F3 | prefetching frontier 2025–26 (post-Pythia era) | LAUNCHED | - | phase5/f3d_memory.md |
+| W4-F4d | F4 | out-of-order memory execution deep dive (conservative vs aggressive) | LAUNCHED | - | phase5/f4d_execution.md |
+| W4-F5d | F5 | ISA futures: hardware-software contract for latencies (full design space) | LAUNCHED | - | phase5/f5d_isa.md |
+| W4-F6d | F6 | probabilistic computation with error budgets end-to-end | LAUNCHED | - | phase5/f6d_math.md |
+| W4-F7d | F7 | graph processing state of the art single-core (beyond GraphBLAS verdict) | LAUNCHED | - | phase5/f7d_datastructures.md |
+| W4-F8d | F8 | MLIR/CIRCT for CPU backends (beyond lane3's census) | LAUNCHED | - | phase5/f8d_compilers.md |
+| W4-F9d | F9 | games/emulation: JIT techniques (RetroGpu? dynarecs) for general code | LAUNCHED | - | phase5/f9d_crossdomain.md |
+| W4-F10d | F10 | historical negative space: what did we NEVER consider (meta-scout) | LAUNCHED | - | phase5/f10d_historical.md |
+| W4-F11d | F11 | hardware/software co-design search (MEC/BOOM-class academic cores) | LAUNCHED | - | phase5/f11d_autodiscovery.md |
+| W4-F12d | F12 | asynchronous/self-timed logic revisit (energy wall angle) | LAUNCHED | - | phase5/f12d_alternative.md |
+| W4-C5 | Composition | portfolio assembly: compose measured classes under the 3 laws into one program | LAUNCHED | - | phase5/c5_composition.md |
+| W4-C6 | Composition | T3 portfolio: DBT+heap-layout+hardware combined estimate | LAUNCHED | - | phase5/c6_composition.md |
+| W4-R5 | Red team | attack Wave 1-3 discoveries (post-hoc adversarial) | LAUNCHED | - | phase5/r5_redteam.md |
+| W4-R6 | Red team | attack the FINAL synthesis (adversarial review) | LAUNCHED | - | phase5/r6_redteam.md |
+
+## Capacity reality
+
+- Platform: agents.spawn confirmed working; concurrent waves of 16 (target 64
+  total in 4 waves). Ledger updated per notification; statuses never assumed.
