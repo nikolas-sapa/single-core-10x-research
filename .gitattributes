@@ -1,0 +1,4 @@
+# Language stats: bibliography is data, not handwritten TeX
+*.bib linguist-generated
+*.json linguist-generated
+modeling/results/* linguist-generated
