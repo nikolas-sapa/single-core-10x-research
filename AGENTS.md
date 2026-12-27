@@ -15,6 +15,8 @@ phases so far; each phase *attacked* the previous one's conclusions.
 
 ## Reading order (shortest path to current truth)
 
+0. `FINDINGS_MAP.md` — graded map of every finding (strong/weak/pending), the
+   unfinished-worker relaunch queue, and what's left.
 1. `final_assessment.md` — headline answer + Phase 2 revision banner (read the
    banner; it lists every correction).
 2. `phase2/SYNTHESIS.md` — the current standing answer after independent

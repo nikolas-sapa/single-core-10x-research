@@ -1,5 +1,9 @@
 # Research: Achieving 10× Single-Core CPU Performance
 
+> **New here?** Read [`FINDINGS_MAP.md`](FINDINGS_MAP.md) — everything found so
+> far, graded strong/weak/pending, plus the unfinished-worker relaunch queue and
+> the honest map of what's left.
+
 > **Origin:** This research campaign started from [this post](https://x.com/AniC_dev/status/2136991992500687068)
 > by [@AniC_dev](https://x.com/AniC_dev) on X.
 
