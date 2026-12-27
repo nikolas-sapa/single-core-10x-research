@@ -3,7 +3,20 @@
 **Deliverable H.** This is the direct answer to the central question, built on the
 models, literature, and measured experiments in this repository.
 
-> **⚠ Phase 3 amendment (current truth):** `phase3/SYNTHESIS.md` supersedes the
+> **⚠ Phase 4 amendment (current truth):** `phase4/SYNTHESIS.md` supersedes all
+> prior numbers. Measured centerpieces: layout-unlocks-SIMD superadditivity
+> (interaction 1.45×; combined **5.46×** on the hash-join kernel); the
+> saturation-cancellation law (max() over same-bottleneck techniques — never
+> multiply); batch decoupling **14.8×** at true DRAM latency (2 GB pool); and
+> the ρ-cycle benchmark trap (random-mapping chases self-cache; published
+> latency numbers need retro-audit). New serial-chain levers: speculative
+> VA→PA translation (+15.3%), CHERI-picking (3×), ordered-shred speculation
+> (never built). T3 ceiling revised up: ~3.5–4.5× (post-link heap layout,
+> PreFix 21.7% avg + DBT-as-optimizer). T2 portfolio: ~5–7×, gap to 10×
+> ≈ 1.4–2× — now a measurement problem (PMU accounting + composition under the
+> three laws), not a discovery problem.
+
+> **⚠ Phase 3 amendment (read second):** `phase3/SYNTHESIS.md` supersedes the
 > numbers below again. Headline changes: the E2b "10.3× software futures" claim
 > was withdrawn (it measured OoO's own MLP ceiling); the real-workload software
 > ceiling on hash-join-style W2 code is **5.4×** from layout+batching (measured);
