@@ -52,6 +52,33 @@ Fisher-Yates permutation (4 MB, DRAM/L3-resident).
   software proof-of-concept now measured at 10.3× on the microbenchmark.
   Next: replicate on a real algorithm (BFS frontier / hash-join probe) — E2c.
 
+## E2c — Does the batch recovery transfer to a real algorithm? [MEASURED, Apple M3]
+
+**Workload:** chained hash table (2M entries, 256K buckets, avg chain ~4) probed
+with 2²⁴ keys (25% hits) — a hash-join probe, the canonical latent-parallel
+pointer-chasing workload. Tool: `hashjoin_variants.c`, `cc -O2`, medians of 3.
+Sinks verified identical across variants (262,628 = same work).
+
+| Variant | Total (ms) | Speedup |
+|---|---|---|
+| naive one-key-at-a-time | 62.5 | 1.00× |
+| batch-16 issue-then-use | 46.7 | **1.35×** |
+
+**The honest transfer result: 10.3× (microbenchmark) shrinks to 1.35× (real
+algorithm).** Why: real chains are short (~4 hops, first hop = the long-latency
+bucket-head access), the 16 MB pool is cache-resident-hostile, and the
+interleave/use loop adds per-node overhead. This *bounds* the software-only
+promise: batch restructuring is worth ~1.3–1.5× on real W2 algorithms in its
+simplest form, not 10×.
+
+**Consequence (updates §4 of SYNTHESIS.md):** the software-only W2 lever is real
+but modest; the large W2 recoveries still require either much better batch forms
+(prefetch+batch hybrids, wider K, software pipelining — E2d) or the hardware
+futures/AMU path where issue/use decoupling is free at ISA level and chains run
+without per-node loop overhead. The 10× claim's algorithmic multiplier must come
+from *structural* changes (compressed execution, change-proportional recomputation),
+not from scheduling tricks on unchanged algorithms.
+
 ## E3.1-mini — Analytical ILP ceiling of the Phase 1/2 kernels [MODEL]
 
 Dependency-graph parallelism (max independent ops per step), by construction:

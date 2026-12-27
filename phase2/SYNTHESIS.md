@@ -118,4 +118,15 @@ Full pre-registered versions with expected results and falsification criteria:
   1 refuted experiment (E2, corrected), 2 citation corrections (IMPICA ICCD not
   MICRO; MorphCore −22% ED²S not +22% perf), 1 failed-verification thread dropped
   (BitSlicer) rather than cited.
-- Next cycle: run E3.0/E3.1/E2b (all software-only), then re-synthesize.
+- Cycle 2 (measured, this machine): **E2b** — software issue/use decoupling
+  recovers 10.3× on latent-parallel pointer microbenchmark (0.56 ms vs 5.75 ms
+  per 2²⁰ hops, k=32); naive interleaving fails (k-chains monotonically worse).
+  **E2c** — the same restructuring on a real hash-join probe yields only
+  **1.35×** (62.5→46.7 ms, identical work verified). E3.1-mini: analytical
+  graph-ILP ceilings (numeric ~N-wide / branchy ~2–4 / serial chase = 1) explain
+  both. **Net effect on the revised answer:** software scheduling recovers
+  ~1.3–1.5× on real W2 algorithms; large W2 recoveries need hardware futures
+  (AMU-class) or structural algorithm change; the 10× suite claim rests on the
+  algorithmic multiplier (≥4.4–5.6×) from structural techniques.
+- Next cycle: E2d (prefetch+batch hybrids, wider K), E3.0/E3.1 with LLVM/MLIR
+  toolchain build, E7' ChampSim Hermes/AMU validation.
