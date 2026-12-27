@@ -40,6 +40,13 @@ wall now has **four** software/ISA levers (was: zero) + three hardware levers.
   allocator/layout stack (~1.2×) — composition-law-compliant T2 estimate rises
   toward **6–9×**, still short of 10× without a demonstrated composed program.
 
+## X2 (measured during wave-1 close)
+
+**Representation switch on BFS: ~5,300×** (edge-list 4,267 ms → CSR 0.8 ms, same
+traversal, sink-verified). The largest single-mechanism number of the entire
+5-phase campaign. It grounds the algorithmic-multiplier requirement in measured
+reality: real code often sits astronomically far from representation-optimal.
+
 ## Next cycle (coordinator solo until API limit resets)
 
 1. X2: 4-arm ladder on KV/BFS (tests law transfer beyond hash join).

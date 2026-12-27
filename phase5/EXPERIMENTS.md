@@ -27,3 +27,20 @@ on the vectorizer.
   standard, applied by coordinator).
 - E3.0: LLVM 23.1.8 brew build restarted in background (previous instance killed
   by app-server restart); Polygeist build + census after.
+
+## X2 — Representation switch on BFS [MEASURED — the campaign's largest single result]
+
+Same 256K-vertex random graph, same traversal, sink-verified identical visit set.
+Tool: `experiments/benchmarks/x2_bfs_repr.c`, `cc -O2`, medians of 3.
+
+| Representation | BFS time (ms) |
+|---|---|
+| edge-list adjacency (scan-all-edges per vertex) | 4,267 |
+| CSR (contiguous) | 0.8 |
+
+**~5,300× from representation alone.** Implications: (1) the GraphBLAS 16–783×
+claims are credible in kind — bad-representation penalties are astronomical;
+(2) the ≥5.0–6.2× algorithmic multiplier the 10× thesis needs is *purchasable*
+in real software wherever code sits nearer the edge-list end than the CSR end;
+(3) this is T1/T2-class (representation change = software change); it does not
+help T3 binaries. Raw: phase3/raw/x2_run1.txt (and this file).
