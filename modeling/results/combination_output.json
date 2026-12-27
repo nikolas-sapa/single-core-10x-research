@@ -22,7 +22,7 @@
       "solo_gain": 1.15,
       "evidence": "ACADEMIC",
       "complexity_1to5": 3,
-      "source": "Cristal et al., ISCA 2004; scale-up measured in [DOU-1] cores"
+      "source": "Cristal et al., HPCA 2004; scale-up measured in [DOU-1] cores"
     },
     {
       "technique": "Runahead execution",
@@ -30,7 +30,7 @@
       "solo_gain": 1.6,
       "evidence": "ACADEMIC",
       "complexity_1to5": 3,
-      "source": "Mutlu et al., MICRO 2003; ISCA 2005"
+      "source": "Mutlu et al., HPCA 2003; IEEE Micro 2005"
     },
     {
       "technique": "MLP-aware prefetch (Bingo/Pythia)",
@@ -38,7 +38,7 @@
       "solo_gain": 1.35,
       "evidence": "ACADEMIC",
       "complexity_1to5": 2,
-      "source": "Bakhshalipour et al., ISCA 2018; Bera et al., MICRO 2021"
+      "source": "Bakhshalipour et al., HPCA 2019; Bera et al., MICRO 2021"
     },
     {
       "technique": "ISA specialization (vector/dom-specific)",
