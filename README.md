@@ -58,6 +58,19 @@ python3 modeling/scripts/combination_model.py
 
 Requirements: Python 3.9+, matplotlib.
 
+## Start here
+
+- **`optimization_techniques/technique_compendium.md`** — the master catalog: ~70
+  techniques across every pipeline stage with mechanisms, validated gains, and
+  evidence classes. The reference index for everything else.
+- **`literature_review/prior_work_on_10x.md`** — who has attacked this question
+  before (Hennessy–Patterson's slowdown analysis, CPU DB, TRIPS, CPR, Load Slice,
+  Continuous Runahead, IMPICA…) and the gap this project occupies.
+- **`literature_review/niche_techniques.md`** — deep dives on the lesser-known but
+  real techniques: Load Slice Core, Checkpoint Processing, Continuous Runahead,
+  IMPICA, Branch Runahead, MorphCore, Multiscalar, and the intelligent-prefetching
+  frontier.
+
 ## Primary sources
 
 - J. L. Hennessy, D. A. Patterson, *Computer Architecture: A Quantitative Approach*, 6th ed., Morgan Kaufmann, 2017.

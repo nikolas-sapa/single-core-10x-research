@@ -48,3 +48,31 @@ and where it is used. Verification legend:
 Any number quoted without a tag or without being produced by `modeling/scripts/`
 is a defect — if you find one, file it. Press-derived numbers (U) never back
 headline claims.
+
+## Deep-dive expansion tags (2025-12 second pass)
+
+| Tag | Source | Status | Used in |
+|---|---|---|---|
+| HP-2019 | Hennessy & Patterson, CACM 62(2) 2019 (Turing lecture) | V | prior_work_on_10x |
+| CPUDB-12 | Danowitz et al., ACM Queue 2012 | P | prior_work_on_10x |
+| ETIEMBLE-18 | Etiemble, arXiv 1803.00254, 2018 | P | prior_work_on_10x |
+| BP-NOT-SOLVED-21 | Lin et al., ISCA 2021 (arXiv:1906.08170): 8→64KB TAGE-SC-L only +2.7% IPC; server mispredict waste 3.6–20% (avg 9.2%) | V | microarchitecture, compendium B1 |
+| LOADSLICE-15 | Carlson et al., ISCA 2015 | V | niche_techniques, compendium S4 |
+| FSLICE-22 | Forward Slice Core, ACM TOCS 2022 | V (venue) / P (authors to verify) | compendium S5 |
+| CPR-03 | Akkary, Rajwar, Srinivasan, MICRO 2003 | V | niche_techniques, compendium S2 |
+| KILO-06 | Pericaş, Jiménez et al., HPCA 2006 | V | compendium S3 |
+| CRA-16 | Hashemi, Mutlu, Patt, MICRO 2016 (43.3% weighted speedup, their eval) | V | compendium P7 |
+| IMPICA-16 | Hsieh et al., ICCD 2016 | V | compendium P8 |
+| MORPH-12 | Khubaib et al., MICRO 2012 (22% claim, their eval) | V | compendium E6 |
+| MULTI-95 | Sohi et al., ISCA 1995 | P | niche boundary ruling |
+| BR-RUNAHEAD-10 | Pruett & Patt, HPCA 2010 | P (year verify) | compendium B5 |
+| TBM-22 | Tiny but Mighty, ISCA 2022 | V | compendium S6 |
+| DEADUOPS-21 | Ren et al., ISCA 2021 | P | compendium F8 |
+| LLBP-24 | EASE lab, MICRO 2024 | P | compendium B3 |
+| FETCHBENCH-23 | ACM CCS 2023 | P | niche_techniques |
+| RUPP-15 | Karl Rupp trend data | P | prior_work_on_10x |
+| PREF-SURVEY-25 | arXiv 2606.09955 intelligent prefetching survey | P | niche_techniques |
+
+Note: Pythia's Google-trace coverage (35.8%) vs Bingo's SPEC2017 coverage (62.6%)
+is recorded as a calibration warning against transferring SPEC gains to real
+workloads (niche_techniques §9).

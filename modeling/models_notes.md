@@ -51,6 +51,22 @@ aggregation — overlapping techniques on the same component do not multiply).
 - "algo" factor is a coarse aggregate; per-workload algorithmic gains span 1×–1000×
   and are treated qualitatively in `optimization_techniques/algorithms.md`.
 
+## Cross-checks against the deep-dive literature
+
+- **Branch factor sanity (BP-NOT-SOLVED-21):** ISCA 2021 measures that scaling
+  TAGE-SC-L 8→64 KB yields only +2.7% IPC best-case, and server workloads waste
+  3.6–20% (avg 9.2%) of cycles on mispredictions. Our model's TAGE factor (2.0× on
+  the branch component = 0.12 CPI) yields ~+5% end-to-end on W1 — consistent with
+  the paper's numbers, so the branch factor is not over-credited.
+- **Prefetch calibration warning (Pythia MICRO 2021):** coverage drops from 62.6%
+  (Bingo, SPEC2017) to 35.8% (Pythia, Google warehouse traces). Our memory factors
+  are set for W2 *kernel* traces; real-application gains will be lower — flagged
+  in niche_techniques.md §9 and reflected in the "expected case" vs "best case"
+  distinction required by the brief.
+- **Single-thread slowdown history (HP-2019):** 52%/yr (1986–2003) → 3.5%/yr (2018)
+  matches our power/frequency/IPC ceiling analysis and supports the claim that the
+  10× must come from *composed* novel techniques, not the historical rate.
+
 ## Pending models
 
 - `combination_model.py` — interaction-aware composition with diminishing-returns
