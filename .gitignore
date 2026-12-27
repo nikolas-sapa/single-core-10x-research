@@ -1,0 +1,4 @@
+bench_o0
+bench_o2
+*.o
+__pycache__/
