@@ -3,7 +3,17 @@
 **Deliverable H.** This is the direct answer to the central question, built on the
 models, literature, and measured experiments in this repository.
 
-> **⚠ Phase 2 revision (read this first):** the multi-agent Phase 2 campaign
+> **⚠ Phase 3 amendment (current truth):** `phase3/SYNTHESIS.md` supersedes the
+> numbers below again. Headline changes: the E2b "10.3× software futures" claim
+> was withdrawn (it measured OoO's own MLP ceiling); the real-workload software
+> ceiling on hash-join-style W2 code is **5.4×** from layout+batching (measured);
+> the 12.8× compressed-execution pillar was struck (GPU-only composite; honest
+> single-core compression ≈2×); AMU's 2.42× cannot transfer to DRAM latency
+> (µs-regime measurement); composed T2 portfolio corrected to **≈3.2–5.0×**, and
+> the 10× now needs an algorithmic multiplier of ≥5.0–6.2× (≥6.3–7.8× hardened).
+> Phase 2 banner follows for provenance.
+
+> **⚠ Phase 2 revision (read this second):** the multi-agent Phase 2 campaign
 > (`phase2/SYNTHESIS.md`) corrected several numbers and reframed the central
 > question. Standing revisions: (1) the dataflow-mapping question was refuted as
 > the binding constraint — DiAG (ASPLOS 2021) shows mapping-in-hardware still
