@@ -70,6 +70,20 @@
           "Approximate/reduced precision"
         ],
         "modeled_speedup": 10.39
+      },
+      {
+        "target": "max",
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 10.39
       }
     ],
     "T1_T2_domain/W2_irregular_mem": [
@@ -98,6 +112,17 @@
       },
       {
         "target": 10.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 10.77
+      },
+      {
+        "target": "max",
         "combo": [
           "Deep MLP + runahead",
           "Bingo/Pythia-class prefetch",
@@ -136,6 +161,20 @@
         "target": 10.0,
         "combo": null,
         "note": "no combo in search space reaches target"
+      },
+      {
+        "target": "max",
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 8.68
       }
     ],
     "T3_legacy_no_algo/W1_branchy_int": [
@@ -163,6 +202,18 @@
         "target": 10.0,
         "combo": null,
         "note": "no combo in search space reaches target"
+      },
+      {
+        "target": "max",
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Frequency + process (18A->14A)"
+        ],
+        "modeled_speedup": 2.31
       }
     ],
     "T3_legacy_no_algo/W2_irregular_mem": [
@@ -189,6 +240,18 @@
         "target": 10.0,
         "combo": null,
         "note": "no combo in search space reaches target"
+      },
+      {
+        "target": "max",
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Frequency + process (18A->14A)"
+        ],
+        "modeled_speedup": 2.55
       }
     ],
     "T3_legacy_no_algo/W3_regular_numeric": [
@@ -211,6 +274,18 @@
         "target": 10.0,
         "combo": null,
         "note": "no combo in search space reaches target"
+      },
+      {
+        "target": "max",
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Frequency + process (18A->14A)"
+        ],
+        "modeled_speedup": 1.93
       }
     ]
   }

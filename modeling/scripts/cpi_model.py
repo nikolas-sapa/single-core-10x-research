@@ -154,6 +154,7 @@ def main():
         for wkey, w in W.items():
             cpi = cpi_breakdown(cpu, w)
             base_perf = 1.0 / cpi["total"]  # baseline absolute performance
+            max_speedup, max_combo = 0.0, []
             for target in (2.0, 3.0, 5.0, 10.0):
                 found = None
                 # exhaustive search over all subsets
@@ -163,12 +164,16 @@ def main():
                         _, total, f, a = apply_techniques(cpi, 1.0, 1.0, combo)
                         perf = (1.0 / total) * f * a
                         speedup = perf / base_perf
+                        if speedup > max_speedup:
+                            max_speedup, max_combo = speedup, [t.name for t in combo]
                         if speedup >= target:
                             found = {"target": target, "combo": [t.name for t in combo],
                                      "modeled_speedup": round(speedup, 2)}
                             break
                 out["milestones"].setdefault(f"{scenario}/{wkey}", []).append(
                     found or {"target": target, "combo": None, "note": "no combo in search space reaches target"})
+            out["milestones"].setdefault(f"{scenario}/{wkey}", []).append(
+                {"target": "max", "combo": max_combo, "modeled_speedup": round(max_speedup, 2)})
 
     path = os.path.join(os.path.dirname(__file__), "..", "results", "cpi_model_output.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
