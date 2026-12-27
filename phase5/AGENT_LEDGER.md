@@ -10,22 +10,22 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 
 | ID | Division | Assignment | Launched | Status | Output |
 |---|---|---|---|---|---|
-| W1-F1a | F1 CPU front-end | branch-predictor design space beyond TAGE (per-branch customization, checkpoints, TARS-class) | LAUNCHED | - | phase5/f1a_frontend.md |
-| W1-F2a | F2 OS/runtime | allocators (mimalloc-class), syscalls (io_uring-class), JIT runtime overhead | LAUNCHED | - | phase5/f2a_os_runtime.md |
-| W1-F3a | F3 memory | address prediction + translation avoidance (beyond Phase 4 entries) | LAUNCHED | - | phase5/f3a_memory.md |
-| W1-F4a | F4 execution | dataflow window management, dependency elimination beyond catalogued | LAUNCHED | - | phase5/f4a_execution.md |
-| W1-F5a | F5 ISA | deferred operations, micro-threading ISAs, explicit data motion | LAUNCHED | - | phase5/f5a_isa.md |
-| W1-F6a | F6 mathematics | transforms & low-rank beyond catalogued (chemical/spectral) | LAUNCHED | - | phase5/f6a_math.md |
-| W1-F7a | F7 data structures | representation changes beyond Phase 4 (succinct/hashing) | LAUNCHED | - | phase5/f7a_datastructures.md |
-| W1-F8a | F8 compilers | synthesis & algorithm substitution (Souper/e-graph successors) | LAUNCHED | - | phase5/f8a_compilers.md |
-| W1-F9a | F9 cross-domain | computational chemistry & robotics → single-core transfer | LAUNCHED | - | phase5/f9a_crossdomain.md |
-| W1-F10a | F10 historical | dissertations 1995–2010 (deep chains) | LAUNCHED | - | phase5/f10a_historical.md |
-| W1-F11a | F11 auto-discovery | ML-guided µarch/compiler search (state of the art 2023–26) | LAUNCHED | - | phase5/f11a_autodiscovery.md |
-| W1-F12a | F12 alternative | reconfigurable/analog strictly vs single-core | LAUNCHED | - | phase5/f12a_alternative.md |
-| W1-S1 | Scout | USPTO patents 1990–2010, memory/branch classes | LAUNCHED | - | phase5/s1_patents.md |
-| W1-S2 | Scout | Japanese projects: TRON, FGCS/PIM, EDEN, PostFortran | LAUNCHED | - | phase5/s2_japan.md |
-| W1-S3 | Scout | Soviet/Russian computing (Elbrus E2K — what actually shipped) | LAUNCHED | - | phase5/s3_elbrus.md |
-| W1-S4 | Scout | Supercomputer heritage: Cray vector, multithreaded (Tera), dataflow (Monsoon/*T) | LAUNCHED | - | phase5/s4_supercomputers.md |
+| W1-F1a | F1 CPU front-end | branch-predictor design space beyond TAGE (per-branch customization, checkpoints, TARS-class) | LAUNCHED | FAILED (API limit) | phase5/f1a_frontend.md |
+| W1-F2a | F2 OS/runtime | allocators (mimalloc-class), syscalls (io_uring-class), JIT runtime overhead | LAUNCHED | COMPLETED | phase5/f2a_os_runtime.md |
+| W1-F3a | F3 memory | address prediction + translation avoidance (beyond Phase 4 entries) | LAUNCHED | FAILED (API limit) | phase5/f3a_memory.md |
+| W1-F4a | F4 execution | dataflow window management, dependency elimination beyond catalogued | LAUNCHED | FAILED (API limit) | phase5/f4a_execution.md |
+| W1-F5a | F5 ISA | deferred operations, micro-threading ISAs, explicit data motion | LAUNCHED | COMPLETED | phase5/f5a_isa.md |
+| W1-F6a | F6 mathematics | transforms & low-rank beyond catalogued (chemical/spectral) | LAUNCHED | COMPLETED | phase5/f6a_math.md |
+| W1-F7a | F7 data structures | representation changes beyond Phase 4 (succinct/hashing) | LAUNCHED | COMPLETED | phase5/f7a_datastructures.md |
+| W1-F8a | F8 compilers | synthesis & algorithm substitution (Souper/e-graph successors) | LAUNCHED | COMPLETED | phase5/f8a_compilers.md |
+| W1-F9a | F9 cross-domain | computational chemistry & robotics → single-core transfer | LAUNCHED | FAILED (API limit) | phase5/f9a_crossdomain.md |
+| W1-F10a | F10 historical | dissertations 1995–2010 (deep chains) | LAUNCHED | FAILED (API limit) | phase5/f10a_historical.md |
+| W1-F11a | F11 auto-discovery | ML-guided µarch/compiler search (state of the art 2023–26) | LAUNCHED | COMPLETED | phase5/f11a_autodiscovery.md |
+| W1-F12a | F12 alternative | reconfigurable/analog strictly vs single-core | LAUNCHED | COMPLETED | phase5/f12a_alternative.md |
+| W1-S1 | Scout | USPTO patents 1990–2010, memory/branch classes | LAUNCHED | FAILED (API limit) | phase5/s1_patents.md |
+| W1-S2 | Scout | Japanese projects: TRON, FGCS/PIM, EDEN, PostFortran | LAUNCHED | COMPLETED | phase5/s2_japan.md |
+| W1-S3 | Scout | Soviet/Russian computing (Elbrus E2K — what actually shipped) | LAUNCHED | COMPLETED | phase5/s3_elbrus.md |
+| W1-S4 | Scout | Supercomputer heritage: Cray vector, multithreaded (Tera), dataflow (Monsoon/*T) | LAUNCHED | COMPLETED | phase5/s4_supercomputers.md |
 
 ## Wave 2 (12 "b" specialists + 4 red-team/replication)
 
@@ -90,7 +90,11 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 | W4-R5 | Red team | attack Wave 1-3 discoveries (post-hoc adversarial) | LAUNCHED | - | phase5/r5_redteam.md |
 | W4-R6 | Red team | attack the FINAL synthesis (adversarial review) | LAUNCHED | - | phase5/r6_redteam.md |
 
-## Capacity reality
+## Capacity reality (updated at wave-1 close)
 
-- Platform: agents.spawn confirmed working; concurrent waves of 16 (target 64
-  total in 4 waves). Ledger updated per notification; statuses never assumed.
+- Wave 1: 16 launched, **10 COMPLETED (reports written), 6 FAILED** — all failures
+  from an external API spending limit ("API key spending limit of 100 EUR reached;
+  resets 2027-01-01"), which also prevents launching Waves 2–4 this session.
+- ACTUAL CAPACITY THIS SESSION: **10 of 64 planned workers**. Waves 2–4 (48
+  workers) are planned but NOT launched; their ledger rows remain LAUNCHED-marked
+  pending relaunch and must not be counted as done. No worker status is fabricated.
