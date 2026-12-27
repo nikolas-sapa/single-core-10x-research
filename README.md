@@ -1,5 +1,8 @@
 # Research: Achieving 10× Single-Core CPU Performance
 
+> **Origin:** This research campaign started from [this post](https://x.com/AniC_dev/status/2136991992500687068)
+> by [@AniC_dev](https://x.com/AniC_dev) on X.
+
 An exhaustive, evidence-driven investigation into every technically plausible way to
 achieve a 10× improvement in single-core CPU performance, relative to a defined
 reference processor.
