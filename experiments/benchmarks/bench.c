@@ -58,8 +58,17 @@ int main(void) {
         y[i] = (float)(xorshift() & 0xffff) / 65536.0f - 0.5f;
         next[i] = (int)(xorshift() & (N - 1));
     }
-    // pointer chase needs a permutation; simple cycle walk
-    for (int i = 0; i < N; i++) next[i] = (i * 2654435761u) & (N - 1);
+    // pointer chase over a REAL random permutation (Fisher-Yates), opaque to
+    // the compiler. CORRECTION (Phase 2, lane 7): the original multiplicative
+    // map sent index 0 to itself and start=0 chased a self-loop at index 0,
+    // measuring an L1-resident constant load, not a pointer chase. Fixed here;
+    // corrected results in experiments/results/E2_software_ceiling.md.
+    int *perm = next; // reuse buffer
+    for (int i = 0; i < N; i++) perm[i] = i;
+    for (int i = N - 1; i > 0; i--) {
+        int j = (int)(xorshift() % (unsigned)(i + 1));
+        int t = perm[i]; perm[i] = perm[j]; perm[j] = t;
+    }
 
     double t0, t1; volatile long long sink = 0; volatile double dsink = 0;
     int reps = REPS; (void)reps;

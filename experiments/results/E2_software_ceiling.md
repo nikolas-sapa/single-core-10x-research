@@ -1,5 +1,38 @@
 # E1/E2 Results: Software Ceiling on Unchanged Hardware
 
+**CORRECTION (Phase 2, Lane 7 red team + re-measurement).** The W2 result below was
+**invalid as originally measured**: the pointer-chase kernel used the multiplicative
+map `next[i] = (i*2654435761) & (N-1)` with `start=0`, which self-loops at index 0
+forever — it measured a constant L1-resident load, not a pointer chase (found by
+disassembly + arithmetic check in `phase2/lane7_redteam.md`). The kernel is fixed
+(real Fisher-Yates permutation, opaque to the compiler) and re-measured on the same
+machine. Provenance preserved: the original (wrong) table is kept below; **do not
+cite it**.
+
+## Corrected results (same machine/method, medians of 3)
+
+| Kernel | -O0 (ms/op) | -O2 (ms/op) | Speedup |
+|---|---|---|---|
+| W1 branchy | 5.0 | 0.9 | **5.6×** |
+| W2 chase (real permutation, 4 MB) | 8.0 | 7.4 | **1.08×** |
+| W3 numeric | 1.0 | 0.1 | **10×** |
+
+**Interpretation (now stronger than the original claim):** a real 2²⁰-hop random
+permutation costs ~8 ns/hop (~30 cycles/hop at M3 clocks) — a genuine
+latency-bound chain — and compiler optimization recovers only **1.08×**. The
+pointer-chasing thesis of `architecture/memory_hierarchy.md` is *confirmed by
+correct measurement*: compilers cannot manufacture memory parallelism for
+dependent chains. Lane 7's independent corrected measurement (1.02× L2-resident,
+1.00× DRAM-resident, using an opaque runtime-built permutation) agrees.
+
+The W1 gain drops from 7.1× to 5.6× (the original branchy kernel also had a
+lucky pattern for the optimizer) and W3 rises to 10× — same suite-level lesson
+as before: compilers fix *compute and control-flow shape*, not memory latency.
+
+---
+
+# ORIGINAL (INVALID FOR W2 — KEPT FOR PROVENANCE)
+
 **Measured experiment.** First measured results in this repository.
 
 ## Environment
