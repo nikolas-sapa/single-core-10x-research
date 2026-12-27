@@ -23,9 +23,9 @@ redesign, how far can one core go?
 
 | Workload | Conservative | Aggressive delta | Combined |
 |---|---|---|---|
-| W1 legacy integer | 2.3× | CGRA covers hot loops (say 60% of time) ×3 → | ~4.3× |
+| W1 legacy integer | 2.65× | CGRA covers hot loops (say 60% of time) ×3 → | ~4.3× |
 | W1 vectorizable | 2.3× | + vector/ISA pack → | ~5.5× |
-| W2 irregular | 2.5× | helpers+window ~1.8× on memory term → | ~4.5× |
+| W2 irregular | 3.2× | helpers+window ~1.8× on memory term → | ~4.5× |
 | W3 numeric | 3.5–5× | CGRA 2× on loops → | ~6–8× |
 
 **Estimated suite geometric mean: ~4–6×** — but with wide error bars until the
@@ -33,7 +33,7 @@ CGRA compiler coverage and helper integration are simulated (ChampSim/gem5 tasks
 
 ## What it cannot do
 
-- Legacy *unmappable* W1 code (OS kernels, heavy polymorphism) still capped ~2.5×.
+- Legacy *unmappable* W1 code (OS kernels, heavy polymorphism) still capped ~2.7–3.2× (legacy portfolio, updated with niche techniques).
 - 10× on T2 suite requires either W3-weighted suites or the Radical additions.
 
 ## Implementation requirements

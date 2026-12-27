@@ -2,8 +2,9 @@
 
 Companion to `modeling/scripts/combination_model.py` (run it for the numeric
 opportunity matrix and best-pairs tables). The headline: **naive multiplication of
-solo gains (~25×) is wrong; bottleneck-aware composition yields ~10.4× (W1), ~10.8×
-(W2), ~8.7× (W3) with algorithmic freedom, and only ~2.3×/2.5×/1.9× for legacy code.**
+solo gains (~25×) is wrong; bottleneck-aware composition yields ~10.56× (W1), ~10.23×
+(W2), ~8.77× (W3) with algorithmic freedom, and ~2.65×/3.2×/1.95× for legacy code
+(includes the 5% post-Spectre security tax and the niche latency-tolerance tier).**
 
 ## 1. Composition rules used
 
@@ -28,8 +29,8 @@ The model's full-portfolio results (all 8–10 techniques, exhaustive search):
 
 | Portfolio | W1 | W2 | W3 |
 |---|---|---|---|
-| All validated techniques + algorithmic freedom | 10.4× | 10.8× | 8.7× |
-| Hardware+compiler only (legacy code) | 2.3× | 2.5× | 1.9× |
+| All validated techniques + algorithmic freedom | 10.56× | 10.23× | 8.77× |
+| Hardware+compiler only (legacy code) | 2.65× | 3.20× | 1.95× |
 
 Interpretation: **the legacy portfolio is where novel execution architectures must
 earn their keep.** The radical proposal's DFG engine and near-memory helpers are
@@ -54,7 +55,7 @@ precisely the additions that raise the legacy ceiling — they must be modeled a
 2. **Prediction quality enables width** — 8-wide front ends starve without strong
    predictors; TAGE-SC-L is a prerequisite, not an accessory.
 3. **Algorithmic freedom multiplies the whole stack** — every portfolio should ship
-   with a software co-design track, or it caps at ~2.5×.
+   with a software co-design track, or it caps at ~2–3.2×.
 4. **3D memory packaging complements near-memory compute** — stacked memory lowers
    the latency the helpers exploit.
 

@@ -124,7 +124,16 @@ TECHNIQUES = [
               "Intel 18A/14A roadmap; +15-25% at iso-power [IRD-1]"),
     Technique("Approximate/reduced precision", "algo", 1.5, "ACADEMIC",
               "where permissible; domain-dependent"),
+    Technique("Multipath/wish-branch tier", "branch", 1.3, "ACADEMIC",
+              "Wish Branches MICRO 2005; Dual-Path ICS 2002; Uht taxonomy"),
+    Technique("Continuous Runahead + IMPICA helpers", "memory", 1.4, "ACADEMIC",
+              "Hashemi MICRO 2016; Hsieh ICCD 2016"),
 ]
+
+# Post-Spectre security budget: CleanupSpec-class undo machinery costs ~5.1%
+# (Saileshwar & Qureshi, MICRO 2019). Applied to all scenarios; a design that
+# cannot show <=5% security tax in simulation is not a deliverable.
+SECURITY_TAX = 0.95
 
 def apply_techniques(cpi: dict, freq: float, algo: float, techs) -> tuple:
     cpi2 = dict(cpi)
@@ -162,7 +171,7 @@ def main():
                     if found: break
                     for combo in itertools.combinations(techs, r):
                         _, total, f, a = apply_techniques(cpi, 1.0, 1.0, combo)
-                        perf = (1.0 / total) * f * a
+                        perf = (1.0 / total) * f * a * SECURITY_TAX
                         speedup = perf / base_perf
                         if speedup > max_speedup:
                             max_speedup, max_combo = speedup, [t.name for t in combo]

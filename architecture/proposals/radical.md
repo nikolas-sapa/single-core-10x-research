@@ -33,12 +33,12 @@ partial answer; none of today's cores integrates all three. The Radical core doe
 | W3 numeric (T1/T2) | vector/CGRA ~5–8× × algorithmic 1.5–2× | modeled 8.7–17×; credible |
 | W2 irregular (T1/T2) | async-load dataflow hides latency by construction + near-mem helpers | modeled ~10.8× w/ algo; dataflow-only ~4–6× |
 | W1 branchy (T1/T2) | prediction ~2× + window ~1.2× + freq 1.25× + algo ~2× | modeled 10.4× incl. algo; dataflow-only ~3–4× |
-| **T3 legacy** | translation + shell improvements only | **~2.3–2.5× — hard ceiling, unless translation can *rewrite* dataflow (open research, task E9)** |
+| **T3 legacy** | translation + shell improvements only | **~2.0–3.2× — hard ceiling, unless translation can *rewrite* dataflow (open research, task E9)** |
 
 **The honest statement:** the Radical design reaches modeled 10× on T1/T2 with
 algorithmic freedom, and modeled ~4–6× on T2 without *wholesale* algorithm rewrites
 (compiler mapping of existing code). For T3-legacy the best credible answer remains
-~2.3–2.5×, and the *only* candidate for more is automatic dataflow extraction at
+~2.0–3.2×, and the *only* candidate for more is automatic dataflow extraction at
 translation time — an open research problem we commit to studying, not claiming.
 
 ## What is genuinely new here (novelty disclosure)

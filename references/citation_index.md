@@ -49,6 +49,22 @@ Any number quoted without a tag or without being produced by `modeling/scripts/`
 is a defect — if you find one, file it. Press-derived numbers (U) never back
 headline claims.
 
+## Volume II tags (multipath family + security costs)
+
+| Tag | Source | Status | Used in |
+|---|---|---|---|
+| WISH-05 | Kim, Mutlu, Stark, Patt, MICRO 2005 | P | compendium vol2 MP5; cpi_model |
+| DPIP-02 | Aragón et al., ICS 2002 | P | vol2 MP4 |
+| LDP-97 | Tyson/Lick/Farrens, UMich TR-346, 1997 | P | vol2 MP3 |
+| UHT-TAX | Uht multipath-execution taxonomy/chapter | P | vol2 §13 |
+| INVISI-18 | InvisiSpec, MICRO 2018 (−21–80% vs fence −74–246%) | V | vol2 X2 |
+| CLEANUP-19 | CleanupSpec, MICRO 2019 (−5.1% avg, <1 KB/core) | V | vol2 X3; cpi_model SECURITY_TAX |
+| SPECASAN-25 | SpecASan, ISCA 2025 (−1.8–2.6%) | P | vol2 X4 |
+| DARK-MATTER | Agner Fog instruction tables; Intel manual; Haswell DSB anomaly (2013) | P | vol2 §15 |
+| EMRAM | foundry embedded-MRAM documentation | P | vol2 Y1 |
+| OPTANE-END | Intel Optane discontinuation, 2022 | P | vol2 Y2 negative datum |
+| UCIe | UCIe specification, 2022+ | P | vol2 Z1 |
+
 ## Deep-dive expansion tags (2025-12 second pass)
 
 | Tag | Source | Status | Used in |

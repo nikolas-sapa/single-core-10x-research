@@ -39,11 +39,12 @@
         "combo": [
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 3.0
+        "modeled_speedup": 2.85
       },
       {
         "target": 3.0,
         "combo": [
+          "TAGE-SC-L branch pred",
           "Algorithm/ISA specialization"
         ],
         "modeled_speedup": 3.0
@@ -55,7 +56,7 @@
           "Algorithm/ISA specialization",
           "Approximate/reduced precision"
         ],
-        "modeled_speedup": 5.84
+        "modeled_speedup": 5.54
       },
       {
         "target": 10.0,
@@ -64,12 +65,12 @@
           "Deep MLP + runahead",
           "Bingo/Pythia-class prefetch",
           "Larger ROB (512+) + KILO",
-          "8-wide decode/front end",
           "Algorithm/ISA specialization",
           "Frequency + process (18A->14A)",
-          "Approximate/reduced precision"
+          "Approximate/reduced precision",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 10.39
+        "modeled_speedup": 10.56
       },
       {
         "target": "max",
@@ -78,12 +79,12 @@
           "Deep MLP + runahead",
           "Bingo/Pythia-class prefetch",
           "Larger ROB (512+) + KILO",
-          "8-wide decode/front end",
           "Algorithm/ISA specialization",
           "Frequency + process (18A->14A)",
-          "Approximate/reduced precision"
+          "Approximate/reduced precision",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 10.39
+        "modeled_speedup": 10.56
       }
     ],
     "T1_T2_domain/W2_irregular_mem": [
@@ -92,14 +93,15 @@
         "combo": [
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 3.0
+        "modeled_speedup": 2.85
       },
       {
         "target": 3.0,
         "combo": [
+          "Deep MLP + runahead",
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 3.0
+        "modeled_speedup": 4.28
       },
       {
         "target": 5.0,
@@ -108,7 +110,7 @@
           "Bingo/Pythia-class prefetch",
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 5.74
+        "modeled_speedup": 5.46
       },
       {
         "target": 10.0,
@@ -119,7 +121,7 @@
           "Frequency + process (18A->14A)",
           "Approximate/reduced precision"
         ],
-        "modeled_speedup": 10.77
+        "modeled_speedup": 10.23
       },
       {
         "target": "max",
@@ -130,7 +132,7 @@
           "Frequency + process (18A->14A)",
           "Approximate/reduced precision"
         ],
-        "modeled_speedup": 10.77
+        "modeled_speedup": 10.23
       }
     ],
     "T1_T2_domain/W3_regular_numeric": [
@@ -139,23 +141,24 @@
         "combo": [
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 3.0
+        "modeled_speedup": 2.85
       },
       {
         "target": 3.0,
         "combo": [
+          "Deep MLP + runahead",
           "Algorithm/ISA specialization"
         ],
-        "modeled_speedup": 3.0
+        "modeled_speedup": 3.19
       },
       {
         "target": 5.0,
         "combo": [
-          "Deep MLP + runahead",
           "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
           "Approximate/reduced precision"
         ],
-        "modeled_speedup": 5.04
+        "modeled_speedup": 5.34
       },
       {
         "target": 10.0,
@@ -172,19 +175,21 @@
           "8-wide decode/front end",
           "Algorithm/ISA specialization",
           "Frequency + process (18A->14A)",
-          "Approximate/reduced precision"
+          "Approximate/reduced precision",
+          "Multipath/wish-branch tier",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 8.68
+        "modeled_speedup": 8.77
       }
     ],
     "T3_legacy_no_algo/W1_branchy_int": [
       {
         "target": 2.0,
         "combo": [
-          "TAGE-SC-L branch pred",
           "Deep MLP + runahead",
           "Bingo/Pythia-class prefetch",
-          "Frequency + process (18A->14A)"
+          "Frequency + process (18A->14A)",
+          "Continuous Runahead + IMPICA helpers"
         ],
         "modeled_speedup": 2.01
       },
@@ -211,9 +216,11 @@
           "Bingo/Pythia-class prefetch",
           "Larger ROB (512+) + KILO",
           "8-wide decode/front end",
-          "Frequency + process (18A->14A)"
+          "Frequency + process (18A->14A)",
+          "Multipath/wish-branch tier",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 2.31
+        "modeled_speedup": 2.65
       }
     ],
     "T3_legacy_no_algo/W2_irregular_mem": [
@@ -224,12 +231,18 @@
           "Bingo/Pythia-class prefetch",
           "Frequency + process (18A->14A)"
         ],
-        "modeled_speedup": 2.39
+        "modeled_speedup": 2.27
       },
       {
         "target": 3.0,
-        "combo": null,
-        "note": "no combo in search space reaches target"
+        "combo": [
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "Frequency + process (18A->14A)",
+          "Continuous Runahead + IMPICA helpers"
+        ],
+        "modeled_speedup": 3.03
       },
       {
         "target": 5.0,
@@ -249,9 +262,11 @@
           "Bingo/Pythia-class prefetch",
           "Larger ROB (512+) + KILO",
           "8-wide decode/front end",
-          "Frequency + process (18A->14A)"
+          "Frequency + process (18A->14A)",
+          "Multipath/wish-branch tier",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 2.55
+        "modeled_speedup": 3.2
       }
     ],
     "T3_legacy_no_algo/W3_regular_numeric": [
@@ -283,9 +298,11 @@
           "Bingo/Pythia-class prefetch",
           "Larger ROB (512+) + KILO",
           "8-wide decode/front end",
-          "Frequency + process (18A->14A)"
+          "Frequency + process (18A->14A)",
+          "Multipath/wish-branch tier",
+          "Continuous Runahead + IMPICA helpers"
         ],
-        "modeled_speedup": 1.93
+        "modeled_speedup": 1.95
       }
     ]
   }

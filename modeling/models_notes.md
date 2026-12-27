@@ -25,22 +25,31 @@ aggregation — overlapping techniques on the same component do not multiply).
 | W3: streaming, MLP 3.0, low miss rates | | SPECfp-class |
 | Memory-instruction frequency | 0.25–0.35 | [HEN-1] Ch. 2 |
 
-**Findings (from the run of 2025-xx, regenerable):**
+**Findings (latest run; includes niche latency-tolerance tier — Hashemi MICRO 2016,
+Hsieh ICCD 2016 — and a 5% post-Spectre security tax, CleanupSpec-class MICRO 2019):**
 
 1. Baseline CPI: W1 ≈ 1.19, W2 ≈ 3.49, W3 ≈ 0.46. W2 is dominated (>89% of cycles)
    by DRAM-latency stalls — memory, not computation, is the obstacle for irregular code.
-2. **T1/T2 scenario (algorithmic freedom allowed):** 10× modeled as reachable on W1/W2
-   with all eight validated techniques composed; W3 (already efficient, bandwidth-bound)
-   does NOT reach 10× without bandwidth improvements beyond this technique set.
+2. **T1/T2 scenario (algorithmic freedom allowed):** 10× modeled as reachable on W1
+   (10.56×) and W2 (10.23×) with the full validated technique set; W3 (already
+   efficient, bandwidth-bound) reaches 8.77× and does NOT reach 10× without
+   bandwidth improvements beyond this technique set.
 3. **T3 scenario (legacy code, no algorithm change):** best validated combination
-   reaches only ~2.0× (W1) and ~2.4× (W2). 3× is not reachable with this technique set
-   on any class. **A 10× general-purpose target cannot be assembled from currently
-   validated techniques alone** — it requires either (a) workload-specific algorithmic
-   change (not available for legacy code), or (b) a new execution paradigm that raises
-   the extractable-ILP ceiling itself (see `architecture/experimental_architectures.md`).
+   reaches ~2.65× (W1), ~3.2× (W2), ~1.95× (W3). 5× is not reachable with this
+   technique set on any class. **A 10× general-purpose target cannot be assembled
+   from currently validated techniques alone** — it requires either (a) workload-
+   specific algorithmic change (not available for legacy code), or (b) a new
+   execution paradigm that raises the extractable-ILP ceiling itself (see
+   `architecture/experimental_architectures.md`).
 4. The dominant limiter in scenario 3 is the *composition* of memory latency (MLP and
    prefetching gains saturate the memory component but cannot eliminate it) and the
    base CPI floor set by control-flow uncertainty.
+5. Change history: the original run (before niche techniques + security tax) gave
+   10.4×/10.8×/8.7× domain and 2.3×/2.5×/1.9× legacy. The deep-dive expansion added
+   the multipath/wish-branch tier (branch, 1.3×, MICRO 2005-class) and Continuous
+   Runahead + IMPICA helpers (memory, 1.4×, MICRO 2016/ICCD 2016), plus the
+   documented 5% security tax — net effect: legacy ceilings up ~15–28%, domain
+   ceilings roughly unchanged.
 
 **Known limitations:**
 

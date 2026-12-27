@@ -20,10 +20,12 @@ clustered front ends, hybrid on-core dataflow/CGRA engines for hot loops (1.5–
 proven for width, academic for dataflow); (4) process/frequency — GAA nodes, backside
 power, 3D-stacked memory (~1.25–1.6×, proven). Composed with bottleneck-aware
 arithmetic (`modeling/scripts/cpi_model.py`), these reach modeled speedups of
-10.4× (branchy integer), 10.8× (irregular memory), and 8.7× (regular numeric) — i.e.,
+10.56× (branchy integer), 10.23× (irregular memory), and 8.77× (regular numeric) — i.e.,
 **10× at the suite level is at the edge of what the validated-evidence portfolio can
-deliver, and requires algorithmic freedom.** For legacy binaries, the same portfolio
-tops out at ~2.3–2.5×, and closing that gap requires automatic dataflow extraction
+deliver, and requires algorithmic freedom.** (These figures include a 5% post-Spectre
+security tax, CleanupSpec-class [MICRO 2019], and the niche latency-tolerance tier
+from the deep-dive literature.) For legacy binaries, the same portfolio
+tops out at ~2.65× (W1) / 3.2× (W2) / 1.95× (W3), and closing that gap requires automatic dataflow extraction
 from compiled code — the single most important open research question (task E9).
 
 ## 2. Why not simpler paths (the negative results that shape the answer)
@@ -55,8 +57,8 @@ novelties, each gated on its own simulation milestone:
 dataflow ISA (async-load futures, consumer-named operations) running beside a legacy
 ISA through a translation tier; in-cache compute integrated into the core pipeline;
 algorithm co-design as a first-class deliverable. Its 10× claim on T1/T2 is a
-*modeled* result (10.4–10.8×) built from components with individual evidence, not a
-proven end-to-end result, and its T3-legacy answer (~2.3–2.5×) is the honest limit
+*modeled* result (10.2–10.6×) built from components with individual evidence, not a
+proven end-to-end result, and its T3-legacy answer (~2.0–3.2×) is the honest limit
 unless E9 (automatic dataflow extraction) succeeds.
 
 ## 4. What we would tell an engineering team to do Monday morning
@@ -77,7 +79,7 @@ unless E9 (automatic dataflow extraction) succeeds.
 |---|---|---|
 | T1 10× per-workload achievable (with algorithmic freedom) | PROVEN-by-precedent | High |
 | T2 suite-level ~10× achievable with composed novel techniques | MODEL (needs sim validation) | Medium |
-| T3 legacy 10× achievable with any known technique set | MODEL negative | High confidence that it is NOT achievable today |
+| T3 legacy 10× achievable with any known technique set | MODEL negative (best portfolio: 2.65×/3.2×/1.95×) | High confidence that it is NOT achievable today |
 | Phase-1 ~2–2.5× | PROVEN trend + MODEL | High |
 | Phase-2 ~4–6× | MODEL over ACADEMIC | Medium |
 | Phase-3 T1/T2 10× | MODEL over ACADEMIC+THEORETICAL | Medium-low, gated on E6/E9 |

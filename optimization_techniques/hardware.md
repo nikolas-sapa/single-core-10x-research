@@ -34,9 +34,9 @@ stated component of our baseline; see each domain file for derivation.
 
 Naive product of rows 1–12 is ~25× — **wrong**, because components overlap.
 Bottleneck-aware composition (combination_model.py) yields:
-- W1: ~5.8× with the validated set + algo; ~2.0× without algo (legacy).
-- W2: ~5.7× with algo; ~2.4× without.
-- W3: ~5.0× with algo; hardware-only below 2× without bandwidth leap (stacked
+- W1: ~10.56× with the full set + algo; ~2.65× without algo (legacy).
+- W2: ~10.23× with algo; ~3.2× without.
+- W3: ~8.77× with algo; ~1.95× legacy without bandwidth leap (stacked
   memory + HBM effectively needed).
 
 These numbers are the quantitative heart of deliverable C and the basis of the
