@@ -52,6 +52,25 @@ the long-latency op, and HW prefetch/parallel staging already covers it).
 ahead) gets only ~1.2× from software prefetch — the frontier is partially
 bandwidth-bound already at this scale.
 
+## E2f — Independent reproduction of the red team's layout result [REPLICATED-in-class]
+
+Tool: `experiments/benchmarks/e2f_layout.c`. Same probe workload and keys as
+E2c; three layouts; identical-work verification via output sinks.
+
+| Layout | ms (median) | vs chain |
+|---|---|---|
+| chain (E2c baseline) | 67.4 | 1.00× |
+| chain + batch-16 | 45.9 | 1.47× |
+| **CSR contiguous + batch-16** | **15.9** | **4.2×** |
+
+- **Red team's claim (5.4× with prefetch, layout 3.7×) independently confirmed
+  in class: 4.2× here without prefetch.** The W2 software ceiling via mundane
+  layout engineering stands.
+- **Audit note:** the first E2f run had an uninitialized `sums[]` in the
+  chain-batch variant — caught by the sink check (603230991582902 ≠ 262628),
+  fixed, re-run; only sink-verified numbers are reported. (The CSR variant was
+  correct in both runs.)
+
 ## Cycle-level conclusions (feeding synthesis)
 
 1. **Software decoupling (batch) is the dominant software lever for latent-

@@ -1,0 +1,4 @@
+layout,ms
+chain,70.2
+chain_batch16,47.4
+csr_batch16,17.0

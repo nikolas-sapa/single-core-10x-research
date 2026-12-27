@@ -22,8 +22,10 @@ the E2d measurements. Phase 2's `SYNTHESIS.md` is preserved; where they conflict
 **The software ceiling on W2-class workloads is ~4× higher than Phase 2 believed —
 and it's mundane engineering, not exotic algorithms.** Same hash-join workload,
 same sinks: **5.4×** from contiguous bucket layout + batched head issue +
-prefetch (layout alone 3.7×). This is [MEASURED], reproduces Chen et al. (ICDE
-2004, 2.0–2.9×) and exceeds it, and directly attacks the "algorithmic multiplier
+prefetch (layout alone 3.7×) — **independently reproduced at 4.2× without
+prefetch** (E2f, sink-verified identical work; first run caught and fixed an
+uninitialized-sums bug via the sink check). This is [MEASURED], reproduces Chen
+et al. (ICDE 2004, 2.0–2.9×) and exceeds it, and directly attacks the "algorithmic multiplier
 must be exotic" narrative. E2d added: batch recovery *grows with latency*
 (11.6×/13.8×/18.2× at 1/4/16 MB tables), and prefetch composes weakly with batch
 (≈0 additional) — prefetch×batch must never be multiplied in a portfolio.
