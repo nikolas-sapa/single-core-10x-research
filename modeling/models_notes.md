@@ -1,0 +1,60 @@
+# Model Notes: Assumptions, Limitations, and Findings
+
+All models live in `modeling/scripts/`. Outputs land in `modeling/results/` as JSON.
+Evidence class for all model output: **[MODEL]** — analytical, parameterized by
+literature-cited values. They are not measurements.
+
+## cpi_model.py — CPI decomposition and milestone analysis
+
+**Structure.** `CPI = base + branch + frontend + memory` per workload class
+(W1 branchy-integer, W2 irregular-memory, W3 regular-numeric). Performance =
+`(1/CPI) × freq × algo`, where `algo` captures algorithmic/ISA work reduction.
+Milestone analysis exhaustively searches subsets of 8 best-validated techniques,
+applying each factor only to the CPI component it actually addresses (bottleneck-aware
+aggregation — overlapping techniques on the same component do not multiply).
+
+**Key assumptions (each sweepable in the script):**
+
+| Parameter | Value | Basis |
+|---|---|---|
+| Retire width | 4 µops/cyc | Skylake [AGNER-1] |
+| Mispredict penalty | 15 cyc | [INTEL-1] §3.4.1.1 |
+| DRAM latency | 70 ns ≈ 294 cyc @ 4.2 GHz | [7CPU-1] |
+| W1: branch freq 0.18, mispredict 4.5% | | SPECint-class profiling [HEN-1] |
+| W2: L3→DRAM miss rate 0.55, MLP 1.2 | | pointer-chasing workloads [HEN-1], [WUL-1] |
+| W3: streaming, MLP 3.0, low miss rates | | SPECfp-class |
+| Memory-instruction frequency | 0.25–0.35 | [HEN-1] Ch. 2 |
+
+**Findings (from the run of 2025-xx, regenerable):**
+
+1. Baseline CPI: W1 ≈ 1.19, W2 ≈ 3.49, W3 ≈ 0.46. W2 is dominated (>89% of cycles)
+   by DRAM-latency stalls — memory, not computation, is the obstacle for irregular code.
+2. **T1/T2 scenario (algorithmic freedom allowed):** 10× modeled as reachable on W1/W2
+   with all eight validated techniques composed; W3 (already efficient, bandwidth-bound)
+   does NOT reach 10× without bandwidth improvements beyond this technique set.
+3. **T3 scenario (legacy code, no algorithm change):** best validated combination
+   reaches only ~2.0× (W1) and ~2.4× (W2). 3× is not reachable with this technique set
+   on any class. **A 10× general-purpose target cannot be assembled from currently
+   validated techniques alone** — it requires either (a) workload-specific algorithmic
+   change (not available for legacy code), or (b) a new execution paradigm that raises
+   the extractable-ILP ceiling itself (see `architecture/experimental_architectures.md`).
+4. The dominant limiter in scenario 3 is the *composition* of memory latency (MLP and
+   prefetching gains saturate the memory component but cannot eliminate it) and the
+   base CPI floor set by control-flow uncertainty.
+
+**Known limitations:**
+
+- Static parameterization; no cycle-accurate feedback (e.g., wider cores change miss
+  concurrency). Cycle-accurate confirmation requires ChampSim/gem5 runs (`experiments/`).
+- Technique factors are single-point literature values; the script's sweep facility
+  exists but per-technique sensitivity analysis is future work (tracked in `roadmap/`).
+- "algo" factor is a coarse aggregate; per-workload algorithmic gains span 1×–1000×
+  and are treated qualitatively in `optimization_techniques/algorithms.md`.
+
+## Pending models
+
+- `combination_model.py` — interaction-aware composition with diminishing-returns
+  curves for overlapping techniques (planned; see `roadmap/short_term.md`).
+- `roofline_model.py` — arithmetic-intensity roofline for W2/W3 with candidate
+  hardware points (planned).
+- `power_model.py` — power/perf envelope check for each architectural proposal (planned).

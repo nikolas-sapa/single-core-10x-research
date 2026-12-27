@@ -1,0 +1,217 @@
+{
+  "cpu": {
+    "retire_width": 4,
+    "mispredict_penalty": 15.0,
+    "frontend_stall": 0.03,
+    "l1_latency": 4.5,
+    "l2_latency": 12.0,
+    "l3_latency": 42.0,
+    "dram_latency": 70.0,
+    "freq_ghz": 4.2
+  },
+  "workloads": {
+    "W1_branchy_int": {
+      "base": 0.3125,
+      "branch": 0.1215,
+      "frontend": 0.03,
+      "memory": 0.7279999999999999,
+      "total": 1.1919999999999997
+    },
+    "W2_irregular_mem": {
+      "base": 0.3333333333333333,
+      "branch": 0.0225,
+      "frontend": 0.03,
+      "memory": 3.1066875,
+      "total": 3.4925208333333333
+    },
+    "W3_regular_numeric": {
+      "base": 0.29411764705882354,
+      "branch": 0.00375,
+      "frontend": 0.03,
+      "memory": 0.12975,
+      "total": 0.4576176470588236
+    }
+  },
+  "milestones": {
+    "T1_T2_domain/W1_branchy_int": [
+      {
+        "target": 2.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 3.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 5.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Algorithm/ISA specialization",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 5.84
+      },
+      {
+        "target": 10.0,
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Larger ROB (512+) + KILO",
+          "8-wide decode/front end",
+          "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 10.39
+      }
+    ],
+    "T1_T2_domain/W2_irregular_mem": [
+      {
+        "target": 2.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 3.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 5.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 5.74
+      },
+      {
+        "target": 10.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Algorithm/ISA specialization",
+          "Frequency + process (18A->14A)",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 10.77
+      }
+    ],
+    "T1_T2_domain/W3_regular_numeric": [
+      {
+        "target": 2.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 3.0,
+        "combo": [
+          "Algorithm/ISA specialization"
+        ],
+        "modeled_speedup": 3.0
+      },
+      {
+        "target": 5.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Algorithm/ISA specialization",
+          "Approximate/reduced precision"
+        ],
+        "modeled_speedup": 5.04
+      },
+      {
+        "target": 10.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      }
+    ],
+    "T3_legacy_no_algo/W1_branchy_int": [
+      {
+        "target": 2.0,
+        "combo": [
+          "TAGE-SC-L branch pred",
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Frequency + process (18A->14A)"
+        ],
+        "modeled_speedup": 2.01
+      },
+      {
+        "target": 3.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 5.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 10.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      }
+    ],
+    "T3_legacy_no_algo/W2_irregular_mem": [
+      {
+        "target": 2.0,
+        "combo": [
+          "Deep MLP + runahead",
+          "Bingo/Pythia-class prefetch",
+          "Frequency + process (18A->14A)"
+        ],
+        "modeled_speedup": 2.39
+      },
+      {
+        "target": 3.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 5.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 10.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      }
+    ],
+    "T3_legacy_no_algo/W3_regular_numeric": [
+      {
+        "target": 2.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 3.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 5.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      },
+      {
+        "target": 10.0,
+        "combo": null,
+        "note": "no combo in search space reaches target"
+      }
+    ]
+  }
+}

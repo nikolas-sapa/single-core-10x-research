@@ -1,0 +1,66 @@
+{
+  "sweep": [
+    {
+      "f_ghz": 4.2,
+      "v": 1.2,
+      "power_w": 50.0,
+      "feasible": true,
+      "perf_per_w_vs_base": 1.0
+    },
+    {
+      "f_ghz": 5.0,
+      "v": 1.307,
+      "power_w": 70.6,
+      "feasible": true,
+      "perf_per_w_vs_base": 0.84
+    },
+    {
+      "f_ghz": 6.0,
+      "v": 1.447,
+      "power_w": 103.8,
+      "feasible": true,
+      "perf_per_w_vs_base": 0.69
+    },
+    {
+      "f_ghz": 7.0,
+      "v": 1.5,
+      "power_w": 118.4,
+      "feasible": false,
+      "perf_per_w_vs_base": 0.64
+    },
+    {
+      "f_ghz": 8.0,
+      "v": 1.5,
+      "power_w": 118.4,
+      "feasible": false,
+      "perf_per_w_vs_base": 0.64
+    },
+    {
+      "f_ghz": 10.0,
+      "v": 1.5,
+      "power_w": 118.4,
+      "feasible": false,
+      "perf_per_w_vs_base": 0.64
+    },
+    {
+      "f_ghz": 20.0,
+      "v": 1.5,
+      "power_w": 118.4,
+      "feasible": false,
+      "perf_per_w_vs_base": 0.64
+    },
+    {
+      "f_ghz": 42.0,
+      "v": 1.5,
+      "power_w": 118.4,
+      "feasible": false,
+      "perf_per_w_vs_base": 0.64
+    }
+  ],
+  "conclusions": {
+    "naive_10x_freq_infeasible": true,
+    "reason": "10x frequency (42 GHz) is far beyond silicon f_max at any sustainable voltage; even 6 GHz costs disproportionate power because V rises near the knee.",
+    "iso_power_energy_efficiency_needed": 10.0,
+    "note": "An iso-power 10x requires ~10x performance per watt: combinations of IPC (<=2x), frequency (<=1.25x at iso-power), and work-per-instruction (algorithm/ISA, up to 10x+ but workload-dependent)."
+  }
+}

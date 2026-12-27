@@ -1,0 +1,140 @@
+{
+  "systems": [
+    {
+      "name": "Skylake reference core",
+      "peak_gflops_st": 134.4,
+      "dram_bw_gbps": 34.1,
+      "l2_bw_gbps": 100.0
+    },
+    {
+      "name": "C1 Conservative (Zen5-class + LPDDR5)",
+      "peak_gflops_st": 480.0,
+      "dram_bw_gbps": 68.0
+    },
+    {
+      "name": "C2 Aggressive (16-wide + HBM3e near-die)",
+      "peak_gflops_st": 640.0,
+      "dram_bw_gbps": 200.0
+    },
+    {
+      "name": "C3 Radical (DFG engine + in-cache compute)",
+      "peak_gflops_st": 640.0,
+      "dram_bw_gbps": 200.0,
+      "in_cache_compute": true
+    }
+  ],
+  "points": [
+    {
+      "system": "Skylake reference core",
+      "workload": "W2_sparse_matvec",
+      "ai": 0.11,
+      "gflops": 3.75,
+      "bound": "latency"
+    },
+    {
+      "system": "Skylake reference core",
+      "workload": "W2_graph_bfs",
+      "ai": 0.02,
+      "gflops": 0.68,
+      "bound": "latency"
+    },
+    {
+      "system": "Skylake reference core",
+      "workload": "W3_stencil_7pt",
+      "ai": 0.7,
+      "gflops": 23.87,
+      "bound": "bandwidth"
+    },
+    {
+      "system": "Skylake reference core",
+      "workload": "W3_dense_gemm",
+      "ai": 8.0,
+      "gflops": 134.4,
+      "bound": "compute"
+    },
+    {
+      "system": "C1 Conservative (Zen5-class + LPDDR5)",
+      "workload": "W2_sparse_matvec",
+      "ai": 0.11,
+      "gflops": 7.48,
+      "bound": "latency"
+    },
+    {
+      "system": "C1 Conservative (Zen5-class + LPDDR5)",
+      "workload": "W2_graph_bfs",
+      "ai": 0.02,
+      "gflops": 1.36,
+      "bound": "latency"
+    },
+    {
+      "system": "C1 Conservative (Zen5-class + LPDDR5)",
+      "workload": "W3_stencil_7pt",
+      "ai": 0.7,
+      "gflops": 47.6,
+      "bound": "bandwidth"
+    },
+    {
+      "system": "C1 Conservative (Zen5-class + LPDDR5)",
+      "workload": "W3_dense_gemm",
+      "ai": 8.0,
+      "gflops": 480.0,
+      "bound": "compute"
+    },
+    {
+      "system": "C2 Aggressive (16-wide + HBM3e near-die)",
+      "workload": "W2_sparse_matvec",
+      "ai": 0.11,
+      "gflops": 22.0,
+      "bound": "latency"
+    },
+    {
+      "system": "C2 Aggressive (16-wide + HBM3e near-die)",
+      "workload": "W2_graph_bfs",
+      "ai": 0.02,
+      "gflops": 4.0,
+      "bound": "latency"
+    },
+    {
+      "system": "C2 Aggressive (16-wide + HBM3e near-die)",
+      "workload": "W3_stencil_7pt",
+      "ai": 0.7,
+      "gflops": 140.0,
+      "bound": "bandwidth"
+    },
+    {
+      "system": "C2 Aggressive (16-wide + HBM3e near-die)",
+      "workload": "W3_dense_gemm",
+      "ai": 8.0,
+      "gflops": 640.0,
+      "bound": "compute"
+    },
+    {
+      "system": "C3 Radical (DFG engine + in-cache compute)",
+      "workload": "W2_sparse_matvec",
+      "ai": 0.11,
+      "gflops": 33.0,
+      "bound": "latency"
+    },
+    {
+      "system": "C3 Radical (DFG engine + in-cache compute)",
+      "workload": "W2_graph_bfs",
+      "ai": 0.02,
+      "gflops": 6.0,
+      "bound": "latency"
+    },
+    {
+      "system": "C3 Radical (DFG engine + in-cache compute)",
+      "workload": "W3_stencil_7pt",
+      "ai": 0.7,
+      "gflops": 140.0,
+      "bound": "bandwidth"
+    },
+    {
+      "system": "C3 Radical (DFG engine + in-cache compute)",
+      "workload": "W3_dense_gemm",
+      "ai": 8.0,
+      "gflops": 640.0,
+      "bound": "compute"
+    }
+  ]
+}

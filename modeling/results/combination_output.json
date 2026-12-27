@@ -1,0 +1,167 @@
+{
+  "opportunity_matrix": [
+    {
+      "technique": "TAGE-SC-L branch prediction",
+      "component": "branch",
+      "solo_gain": 2.0,
+      "evidence": "PROVEN",
+      "complexity_1to5": 2,
+      "source": "Seznec & Michaud, JILP 2006 / CBP-4 2014; shipped in POWER10, Zen-class"
+    },
+    {
+      "technique": "8-wide decode front end",
+      "component": "frontend",
+      "solo_gain": 1.5,
+      "evidence": "PROVEN",
+      "complexity_1to5": 3,
+      "source": "Apple Firestorm 2020 [DOU-1]; Zen 5 2024 [AMD-2]"
+    },
+    {
+      "technique": "512+ ROB / kilo-instruction",
+      "component": "base",
+      "solo_gain": 1.15,
+      "evidence": "ACADEMIC",
+      "complexity_1to5": 3,
+      "source": "Cristal et al., ISCA 2004; scale-up measured in [DOU-1] cores"
+    },
+    {
+      "technique": "Runahead execution",
+      "component": "memory",
+      "solo_gain": 1.6,
+      "evidence": "ACADEMIC",
+      "complexity_1to5": 3,
+      "source": "Mutlu et al., MICRO 2003; ISCA 2005"
+    },
+    {
+      "technique": "MLP-aware prefetch (Bingo/Pythia)",
+      "component": "memory",
+      "solo_gain": 1.35,
+      "evidence": "ACADEMIC",
+      "complexity_1to5": 2,
+      "source": "Bakhshalipour et al., ISCA 2018; Bera et al., MICRO 2021"
+    },
+    {
+      "technique": "ISA specialization (vector/dom-specific)",
+      "component": "base",
+      "solo_gain": 1.8,
+      "evidence": "PROVEN",
+      "complexity_1to5": 3,
+      "source": "AVX-512/NEON/SVE measured uplifts; see optimization_techniques/hardware.md"
+    },
+    {
+      "technique": "Compiler: PGO+LTO+Devirt",
+      "component": "base",
+      "solo_gain": 1.1,
+      "evidence": "PROVEN",
+      "complexity_1to5": 1,
+      "source": "LLVM/GCC PGO-LTO published gains 5-15%; see optimization_techniques/compiler.md"
+    },
+    {
+      "technique": "Algorithmic restructuring",
+      "component": "algo",
+      "solo_gain": 3.0,
+      "evidence": "PROVEN",
+      "complexity_1to5": 2,
+      "source": "workload-specific; e.g., blocking, sparse formats; see algorithms.md"
+    },
+    {
+      "technique": "In-cache / near-memory compute",
+      "component": "memory",
+      "solo_gain": 1.5,
+      "evidence": "ACADEMIC",
+      "complexity_1to5": 4,
+      "source": "UPMEM/ISCAS prototypes; Seshadri & Mutlu tutorial 2020"
+    },
+    {
+      "technique": "DFG/EDGE dataflow execution",
+      "component": "base",
+      "solo_gain": 2.0,
+      "evidence": "ACADEMIC",
+      "complexity_1to5": 5,
+      "source": "TRIPS ISCA 2004; C-GRA spatial arrays; see experimental_architectures.md"
+    }
+  ],
+  "best_pairs": {
+    "W1_branchy_int": [
+      {
+        "speedup": 3.89,
+        "a": "Runahead execution",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 3.77,
+        "a": "Algorithmic restructuring",
+        "b": "In-cache / near-memory compute"
+      },
+      {
+        "speedup": 3.56,
+        "a": "MLP-aware prefetch (Bingo/Pythia)",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 3.45,
+        "a": "Algorithmic restructuring",
+        "b": "DFG/EDGE dataflow execution"
+      },
+      {
+        "speedup": 3.4,
+        "a": "ISA specialization (vector/dom-specific)",
+        "b": "Algorithmic restructuring"
+      }
+    ],
+    "W2_irregular_mem": [
+      {
+        "speedup": 4.5,
+        "a": "Runahead execution",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 4.26,
+        "a": "Algorithmic restructuring",
+        "b": "In-cache / near-memory compute"
+      },
+      {
+        "speedup": 3.9,
+        "a": "MLP-aware prefetch (Bingo/Pythia)",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 3.15,
+        "a": "Algorithmic restructuring",
+        "b": "DFG/EDGE dataflow execution"
+      },
+      {
+        "speedup": 3.13,
+        "a": "ISA specialization (vector/dom-specific)",
+        "b": "Algorithmic restructuring"
+      }
+    ],
+    "W3_regular_numeric": [
+      {
+        "speedup": 4.42,
+        "a": "Algorithmic restructuring",
+        "b": "DFG/EDGE dataflow execution"
+      },
+      {
+        "speedup": 4.2,
+        "a": "ISA specialization (vector/dom-specific)",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 3.36,
+        "a": "Runahead execution",
+        "b": "Algorithmic restructuring"
+      },
+      {
+        "speedup": 3.31,
+        "a": "Algorithmic restructuring",
+        "b": "In-cache / near-memory compute"
+      },
+      {
+        "speedup": 3.27,
+        "a": "512+ ROB / kilo-instruction",
+        "b": "Algorithmic restructuring"
+      }
+    ]
+  }
+}
