@@ -1,0 +1,126 @@
+===== D7 raw experiment log — Apple M3, Apple clang 21.0.0, cc -O2 -arch arm64 =====
+===== generated: Sun Dec 27 11:03:11 EET 2026 =====
+
+--- exp1: layout x SIMD (2x2 + controls + triple), 3 reps x 3 runs ---
+--- exp1 run 1 ---
+sinks 787884 787884 787884 787884 787884 787884
+rep0 A chain_scalar      80.19 ms
+rep0 A4 chain_lock4      59.73 ms
+rep0 B chain_simd4       53.52 ms
+rep0 C contig_scalar     21.66 ms
+rep0 D contig_simd       13.17 ms
+rep0 E contig_simd_batch 12.80 ms
+rep1 A chain_scalar      74.14 ms
+rep1 A4 chain_lock4      41.12 ms
+rep1 B chain_simd4       38.51 ms
+rep1 C contig_scalar     17.98 ms
+rep1 D contig_simd       11.68 ms
+rep1 E contig_simd_batch 12.16 ms
+rep2 A chain_scalar      64.41 ms
+rep2 A4 chain_lock4      40.80 ms
+rep2 B chain_simd4       45.76 ms
+rep2 C contig_scalar     17.75 ms
+rep2 D contig_simd       11.71 ms
+rep2 E contig_simd_batch 12.15 ms
+--- exp1 run 2 ---
+sinks 787884 787884 787884 787884 787884 787884
+rep0 A chain_scalar      63.73 ms
+rep0 A4 chain_lock4      44.90 ms
+rep0 B chain_simd4       45.23 ms
+rep0 C contig_scalar     17.58 ms
+rep0 D contig_simd       11.85 ms
+rep0 E contig_simd_batch 12.20 ms
+rep1 A chain_scalar      65.95 ms
+rep1 A4 chain_lock4      39.32 ms
+rep1 B chain_simd4       36.19 ms
+rep1 C contig_scalar     17.57 ms
+rep1 D contig_simd       11.76 ms
+rep1 E contig_simd_batch 12.15 ms
+rep2 A chain_scalar      67.47 ms
+rep2 A4 chain_lock4      41.77 ms
+rep2 B chain_simd4       37.02 ms
+rep2 C contig_scalar     18.18 ms
+rep2 D contig_simd       11.77 ms
+rep2 E contig_simd_batch 12.24 ms
+--- exp1 run 3 ---
+sinks 787884 787884 787884 787884 787884 787884
+rep0 A chain_scalar      67.79 ms
+rep0 A4 chain_lock4      42.69 ms
+rep0 B chain_simd4       37.37 ms
+rep0 C contig_scalar     18.05 ms
+rep0 D contig_simd       11.68 ms
+rep0 E contig_simd_batch 12.15 ms
+rep1 A chain_scalar      65.02 ms
+rep1 A4 chain_lock4      39.27 ms
+rep1 B chain_simd4       37.44 ms
+rep1 C contig_scalar     17.93 ms
+rep1 D contig_simd       11.89 ms
+rep1 E contig_simd_batch 12.34 ms
+rep2 A chain_scalar      66.33 ms
+rep2 A4 chain_lock4      45.10 ms
+rep2 B chain_simd4       39.80 ms
+rep2 C contig_scalar     18.23 ms
+rep2 D contig_simd       11.95 ms
+rep2 E contig_simd_batch 12.68 ms
+
+--- exp2: batch x compression (2x2 + decode-then-chase + batch16), 3 reps x 3 runs ---
+--- exp2 run 1 ---
+sinks 6445166598 6445166598 6445166598 6445166598 6445166598 6445166598
+rep0 A wide_serial     125.92 ms
+rep0 B wide_batch8     14.28 ms
+rep0 C narrow_serial   116.59 ms
+rep0 D narrow_batch8   13.70 ms
+rep0 E narrow_dec_then 13.74 ms
+rep0 F wide_batch16    7.34 ms
+rep1 A wide_serial     107.25 ms
+rep1 B wide_batch8     14.06 ms
+rep1 C narrow_serial   105.58 ms
+rep1 D narrow_batch8   13.77 ms
+rep1 E narrow_dec_then 13.97 ms
+rep1 F wide_batch16    7.41 ms
+rep2 A wide_serial     107.62 ms
+rep2 B wide_batch8     14.26 ms
+rep2 C narrow_serial   105.32 ms
+rep2 D narrow_batch8   15.48 ms
+rep2 E narrow_dec_then 15.06 ms
+rep2 F wide_batch16    7.63 ms
+--- exp2 run 2 ---
+sinks 6445166598 6445166598 6445166598 6445166598 6445166598 6445166598
+rep0 A wide_serial     126.19 ms
+rep0 B wide_batch8     14.07 ms
+rep0 C narrow_serial   113.39 ms
+rep0 D narrow_batch8   13.68 ms
+rep0 E narrow_dec_then 13.73 ms
+rep0 F wide_batch16    7.23 ms
+rep1 A wide_serial     107.33 ms
+rep1 B wide_batch8     14.06 ms
+rep1 C narrow_serial   106.28 ms
+rep1 D narrow_batch8   13.79 ms
+rep1 E narrow_dec_then 14.07 ms
+rep1 F wide_batch16    7.79 ms
+rep2 A wide_serial     107.72 ms
+rep2 B wide_batch8     14.06 ms
+rep2 C narrow_serial   116.53 ms
+rep2 D narrow_batch8   13.68 ms
+rep2 E narrow_dec_then 13.66 ms
+rep2 F wide_batch16    7.24 ms
+--- exp2 run 3 ---
+sinks 6445166598 6445166598 6445166598 6445166598 6445166598 6445166598
+rep0 A wide_serial     125.50 ms
+rep0 B wide_batch8     14.10 ms
+rep0 C narrow_serial   114.64 ms
+rep0 D narrow_batch8   14.13 ms
+rep0 E narrow_dec_then 13.72 ms
+rep0 F wide_batch16    7.25 ms
+rep1 A wide_serial     107.40 ms
+rep1 B wide_batch8     14.07 ms
+rep1 C narrow_serial   105.64 ms
+rep1 D narrow_batch8   13.82 ms
+rep1 E narrow_dec_then 14.19 ms
+rep1 F wide_batch16    7.79 ms
+rep2 A wide_serial     109.42 ms
+rep2 B wide_batch8     14.52 ms
+rep2 C narrow_serial   108.21 ms
+rep2 D narrow_batch8   13.71 ms
+rep2 E narrow_dec_then 13.71 ms
+rep2 F wide_batch16    7.39 ms

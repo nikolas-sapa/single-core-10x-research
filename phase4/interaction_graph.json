@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "division": "D7",
+    "phase": 4,
+    "project": "single-core-10x-research",
+    "date": "2026-02-14",
+    "machine": "Apple M3, Apple clang 21.0.0, cc -O2 -arch arm64",
+    "evidence_keys": ["MEASURED", "ACADEMIC", "SIMULATED", "THEORETICAL", "SPECULATIVE"],
+    "edge_type_legend": {
+      "SYN": "synergistic (combined > product of marginals, or one removes the other's enabling bottleneck)",
+      "NEU": "multiplicative-neutral (combined ~ product)",
+      "CON": "conflicting (shared bottleneck/resource; combined < product; use max not product)",
+      "DIS": "disjoint workload classes",
+      "CONDL": "conditional: sign flips on a third factor"
+    }
+  },
+  "nodes": [
+    {"id": "S1", "label": "CSR/bucket-contiguous layout", "class": "software", "measured_speedup": [3.7, 4.2], "evidence": "MEASURED phase3 E2f + D7 exp1"},
+    {"id": "S2", "label": "software batching / issue-use decoupling", "class": "software", "measured_speedup": [1.3, 14.8], "note": "range spans L2-regime marginal to DRAM-regime batch16", "evidence": "MEASURED phase3 E2d/E2f + D7 exp2"},
+    {"id": "S3", "label": "software prefetch (batched heads)", "class": "software", "measured_speedup": [1.3, 1.5], "evidence": "MEASURED phase3 E2c"},
+    {"id": "S4", "label": "SIMD vectorization (NEON compare)", "class": "software", "measured_speedup": [1.02, 1.48], "note": "marginal is layout-conditional", "evidence": "MEASURED D7 exp1"},
+    {"id": "S5", "label": "compression (packed fields / BD-class)", "class": "software", "measured_speedup": [1.02, 2.0], "note": "1.02x on irregular chase, ~2x on bandwidth-bound scans", "evidence": "MEASURED D7 exp2 + ACADEMIC phase3 compressed-execution lane"},
+    {"id": "S6", "label": "PGO/LTO/BOLT", "class": "software", "measured_speedup": [1.2, 1.2], "evidence": "ACADEMIC"},
+    {"id": "S7", "label": "representation switch (GraphBLAS-class)", "class": "software", "measured_speedup": [1.5, 2.0], "note": "per dominant class; 16-783x vs weak engines not bookable", "evidence": "ACADEMIC + phase3"},
+    {"id": "S8", "label": "direction-optimizing BFS", "class": "software", "measured_speedup": [2.4, 4.6], "evidence": "ACADEMIC (Beamer SC'12 lineage)"},
+    {"id": "S9", "label": "event-driven simulation", "class": "software", "measured_speedup": [4.0, 10.0], "evidence": "ACADEMIC/SIMULATED phase3"},
+    {"id": "S10", "label": "incremental/memoized maintenance", "class": "software", "measured_speedup": [1.0, 1.0], "note": "batch workloads; large on update-heavy phases", "evidence": "ACADEMIC (Acar et al.)"},
+    {"id": "S11", "label": "branchless open addressing (engine swap)", "class": "software", "measured_speedup": [1.3, 2.0], "evidence": "ACADEMIC (Boether PVLDB 2023)"},
+    {"id": "H1", "label": "16-wide clustered core", "class": "hardware", "measured_speedup": [1.14, 1.3], "evidence": "ACADEMIC (Inria TACO'15)"},
+    {"id": "H2", "label": "Hermes bypass", "class": "hardware", "measured_speedup": [1.05, 1.12], "evidence": "ACADEMIC (HPCA'24, +11.5% standalone)"},
+    {"id": "H3", "label": "address prediction (Ravenel-class)", "class": "hardware", "measured_speedup": [1.38, 1.38], "evidence": "ACADEMIC (HPCA'25, in-order)"},
+    {"id": "H4", "label": "AMU async loads", "class": "hardware", "measured_speedup": [1.3, 1.6], "note": "us-latency regime only", "evidence": "MEASURED-corrected phase3"}
+  ],
+  "edges": [
+    {"src": "S1", "dst": "S4", "type": "SYN", "weight": 0.9, "interaction_coefficient": 1.45, "evidence": "MEASURED D7 exp1: SIMD marginal 1.02x (chained) vs 1.48x (contiguous)", "note": "layout unlocks SIMD; apply layout first"},
+    {"src": "S1", "dst": "S2", "type": "SYN", "weight": 0.9, "interaction_coefficient": 1.0, "evidence": "MEASURED phase3 E2f: 3.7x x 1.4-1.5x -> 5.4x (multiplicative, both survive)", "note": "clean composition"},
+    {"src": "S2", "dst": "S4", "type": "CON", "weight": 0.8, "interaction_coefficient": 0.96, "evidence": "MEASURED D7 exp1: batch+prefetch on top of layout+SIMD adds nothing (12.2 vs 11.8 ms)", "condition": "when layout already applied"},
+    {"src": "S2", "dst": "S4", "type": "CONDL", "weight": 0.6, "interaction_coefficient": 2.3, "evidence": "ACADEMIC IMV PVLDB 2020: 2.3x over SIMD-alone on pointer-chasing joins", "condition": "when layout NOT applied"},
+    {"src": "S2", "dst": "S5", "type": "NEU", "weight": 0.8, "interaction_coefficient": 1.007, "evidence": "MEASURED D7 exp2: combined 7.86x vs product 7.81x", "note": "compression does not amplify batching on irregular chase"},
+    {"src": "S2", "dst": "S3", "type": "CON", "weight": 0.8, "interaction_coefficient": 0.86, "evidence": "MEASURED phase3 E2d: prefetch hurt batched form (43.1 -> 50.0 ms)"},
+    {"src": "S2", "dst": "S2", "type": "SYN", "weight": 0.8, "interaction_coefficient": 1.9, "evidence": "MEASURED D7 exp2: batch8 7.65x -> batch16 14.8x at DRAM latency", "note": "self-edge: depth scaling with latency"},
+    {"src": "S5", "dst": "S4", "type": "SYN", "weight": 0.7, "interaction_coefficient": 2.0, "evidence": "ACADEMIC FastLanes PVLDB 2023: vectorized decomposition, 7x over uncompressed scan", "condition": "bandwidth-bound sequential access only"},
+    {"src": "S5", "dst": "S1", "type": "SYN", "weight": 0.6, "interaction_coefficient": 1.3, "evidence": "ACADEMIC: compression multiplies layout footprint cut (FastLanes layout is both)", "condition": "sequential access"},
+    {"src": "S11", "dst": "S4", "type": "SYN", "weight": 0.6, "evidence": "ACADEMIC Boether PVLDB 2023: branchless linear probing vectorizes"},
+    {"src": "S1", "dst": "S7", "type": "CON", "weight": 0.7, "evidence": "phase3 SYNTHESIS rule: both book against the memory-factor cap; never multiply"},
+    {"src": "S6", "dst": "S4", "type": "SYN", "weight": 0.4, "evidence": "ACADEMIC: profile feedback enables hot-loop vectorization"},
+    {"src": "H3", "dst": "S3", "type": "CON", "weight": 0.6, "evidence": "THEORETICAL: address prediction subsumes pointer prefetch on serial chains"},
+    {"src": "H3", "dst": "S2", "type": "SYN", "weight": 0.3, "evidence": "THEORETICAL: prediction lets batches issue past unresolved addresses"},
+    {"src": "H4", "dst": "S2", "type": "CON", "weight": 0.7, "evidence": "MEASURED-corrected phase3: same MLP window + AMU is us-regime"},
+    {"src": "H4", "dst": "S3", "type": "CON", "weight": 0.7, "evidence": "THEORETICAL: same latency-hiding resource"},
+    {"src": "H1", "dst": "S4", "type": "CON", "weight": 0.4, "evidence": "THEORETICAL: both spend issue width; SIMD cheaper per op"},
+    {"src": "H2", "dst": "S3", "type": "CON", "weight": 0.4, "evidence": "THEORETICAL: compete for off-package bandwidth"},
+    {"src": "S9", "dst": "S10", "type": "SYN", "weight": 0.4, "evidence": "SIMULATED: both shrink work, compose multiplicatively on update-heavy traces"},
+    {"src": "S8", "dst": "S1", "type": "SYN", "weight": 0.5, "evidence": "ACADEMIC: direction switching presupposes symmetric CSR"},
+    {"src": "S9", "dst": "S2", "type": "DIS", "weight": 0.5, "evidence": "THEORETICAL: different workload classes"},
+    {"src": "S7", "dst": "S10", "type": "DIS", "weight": 0.5, "evidence": "THEORETICAL: scan-class vs update-class workloads"}
+  ],
+  "superadditive_candidates": [
+    {"pair": ["S1", "S4"], "verdict": "CONFIRMED", "coefficient": 1.45, "evidence": "MEASURED D7 exp1"},
+    {"pair": ["S5", "S4"], "verdict": "CONFIRMED_ACADEMIC", "coefficient": 2.0, "condition": "bandwidth-bound scan", "evidence": "FastLanes PVLDB 2023 (FastLanes)"},
+    {"pair": ["S2", "S5"], "verdict": "REFUTED", "coefficient": 1.007, "evidence": "MEASURED D7 exp2"},
+    {"pair": ["S1", "H1"], "verdict": "PLAUSIBLE_UNMEASURED", "coefficient": null, "evidence": "THEORETICAL: layout cuts chains 17->3, window overlaps residual 3", "falsification": "ChampSim E7'-style run"},
+    {"pair": ["H4", "S3"], "verdict": "REFUTED_A_PRIORI", "coefficient": null, "evidence": "MEASURED regime error phase3 + window overlap"},
+    {"pair": ["S7", "S4"], "verdict": "PLAUSIBLE_UNMEASURED", "coefficient": null, "evidence": "SPECULATIVE: bitpacked adjacency (SWAR) x CSR; cheap exp3 = bitmask frontier BFS"}
+  ],
+  "composition_laws": [
+    "Law 1: layout is the highest-degree enabler node; apply before SIMD/batch",
+    "Law 2: at most one latency-hider per bottleneck; pair with max(), not product()",
+    "Law 3: compression interacts with bandwidth-bound scans, never with irregular chases",
+    "Law 4: composition is not associative; re-measure after every composition step (saturation cancels the third technique)",
+    "Law 5: latency-hiding value scales with absolute latency (batch16 = 14.8x at 110 ns/hop vs ~2-3x at L2)"
+  ],
+  "experiments": {
+    "code": ["exp_d7/exp1_layout_simd.c", "exp_d7/exp2_batch_compress.c"],
+    "raw": "exp_d7_raw.txt",
+    "method_notes": [
+      "sink verification caught 3 real bugs during development (vld1q vs vld2q de-interleave; chain coverage; packed-index bit-width)",
+      "rho-cycle trap found and fixed: random functional graphs self-cache after ~sqrt(N) hops; Sattulo single-cycle permutation used instead",
+      "DR regime verified: 110-120 ns/hop serial at 2 GB pool; 80-120 ns/hop at 4 GB (noisy)"
+    ]
+  }
+}
