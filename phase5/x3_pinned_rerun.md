@@ -62,3 +62,18 @@ under pinning (18.10 ± 1.15) — the batch family's DRAM claim is now
 recorded) was a regime artifact: at 64 MiB the pinned number matches the
 record. (3) Batch dominance over round-robin interleave widens with latency
 (18.1 vs 7.2 at k=32) — Law 6 strengthened.
+
+## Protocol-risk addendum (d8-os5, wave 5)
+
+d8-os5 measured that `taskpolicy -c utility` is NOT slower per-cycle on an
+idle M3 (~1.005x) but is placement/frequency-policy-loaded under system load
+(20-100x under contention; E-core default placement; CLPC floors; no true
+affinity exists on Apple Silicon — THREAD_AFFINITY_POLICY is kernel-disabled
+on arm64). Implications for this campaign's protocol:
+1. All pinned numbers in this file were taken on an idle machine (single
+   active workload) — the ~1.005x idle finding means they stand.
+2. C3's 93x throttle event happened under heavy co-tenant load — consistent
+   with d8-os5's finding; C3's switch to CPU-time-as-primary was the right
+   call and is now the required protocol under load.
+3. New protocol rule: measure with CPU-time primary when loadavg > ~4; wall
+   time only on quiet machines; record loadavg with every run.
