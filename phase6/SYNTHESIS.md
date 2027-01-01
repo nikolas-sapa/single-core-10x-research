@@ -282,3 +282,33 @@ statistic from raw CSVs. Findings, now canonical:
 the fair-baseline numbers) — but the "composed portfolio clears 10× on one
 kernel" claim is withdrawn: the best quiet-protocol composed measurement is
 8.62× (C5 same-day) and C4's on-class total is 4.33×.
+
+---
+
+## ADDENDUM 6 (Phase 7, RT-ext2) — the composition "laws" are demoted to measured regularities
+
+External red-team findings, accepted after review:
+
+1. **The e-imv IMV refutation is INVALID at its design point:** e-imv ran on a
+   linear-probe table; IMV's claim lives on a chained (dependent-address)
+   table — verified in IMV's own §3 — exactly the design point where Law 2's
+   own logic predicts the composition CAN appear. **Status: the IMV composition
+   claim is UNTESTED, not refuted. A re-run on a chained table is the top
+   queued experiment.**
+2. **E1 is not a discovery:** batch+prefetch fusion on dependent streams is
+   Chen et al. TODS'07 group prefetching (1.29–4.04×) and AMAC VLDB'16 (up to
+   2.8× over group prefetch). E1's novelty claim is downgraded to
+   independent-confirmation-of-prior-art; the campaign's contribution is the
+   measured boundary (k≥4, non-monotone, schedule-sensitivity), not the
+   mechanism.
+3. **"Laws" → "measured regularities":** all seven are measured on three
+   workload families, one M3, one compiler point, NEON-only — and the
+   campaign's own noise floor (15.5% same-code spread) is the size of several
+   coefficients. L1 survives qualitatively; L2/L3/L4/L5/L6 are WEAKENED to
+   scoped regularities; none earns universal-law status. L4's headline was
+   measured on a hugepage SURROGATE on an OS that cannot allocate hugepages.
+4. **The phase-4 non-associativity law was silently dropped** in the v2
+   hypergraph — restoration queued.
+5. **Corroboration also found:** Böther VLDB'23 independently supports the
+   negative-SIMD finding; Zheng–Pai CGO'21 (7.48× SIMD-on-CSR) is above our
+   coefficients and flags the SIMD-after-layout band as measured-low.
