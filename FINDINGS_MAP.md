@@ -104,3 +104,64 @@ their ledger row; statuses update on completion only.
    hardware still has unique value.
 6. **The T3 pipeline** (SCRIBE + PreFix + DBT-as-optimizer): legacy binaries
    toward ~3.5–4.5×, potentially higher if ODeSSy-class passes survive.
+
+---
+
+# PHASE 7 APPENDIX (dated, additive — sections above are Phase-6 state and superseded where noted)
+
+**Date:** 2027-01-01. **What changed:** 143+ launches / 126+ committed completions
+(12 blind scouts, 4 external red-team, 60 frontier specialists across waves 2–7,
+5 engineering experiments + 4 expansion experiments, 8 composition/audit
+researchers, SZ23 forensic audit). Canonical counts: `phase7/AGENT_LEDGER.md`.
+Independent audit (`phase7/reports/P7-C-R4.md`): saturation **STRONG per-lane,
+WEAK algorithms/numerical, UNSUPPORTED globally**; ~80 undiscovered classes
+(40–150). Standing queue: `phase7/QUEUE.md`. Phase-6 closures that were
+**revised** this phase (all in phase6/SYNTHESIS.md addenda 5–8 and the
+repricing register in P7-C-R8): C5 14.78→8.62× same-day best; e-champ stats
+invalid; IMV refutation invalid at design point (replicates: 1.27–1.28×);
+dataflow closure WEAKENED to open-narrowed (Szafarczyk 3.7× has no CPU
+baseline — P7-SZ23); T2 composed 5–7×→2.3–3.3×; TinyLFU 1.5–5×→1.0–1.4×;
+galloping falsified as stated; radix in-band conditional 2.5–3×/0.40×.
+
+## New lever classes (none previously in this map)
+
+1. **Regime-router (measured):** 3-predicate lookup table (footprint /
+   dependency-depth / domain) closes 79–99% of the gap to the best static
+   arm at 3–14 µs overhead — `phase7/reports/P7-C-R6.md`.
+2. **Byte-account composition law [MODEL, calibrated on MEASURED]:** T2
+   analytics levers share one DRAM-bytes budget; compose by byte-account
+   sum, never product — composed T2 band 2.3–3.3× — `P7-C-R2.md`.
+3. **Register-capacity booking law:** batching depth K_max ≈ 12–13
+   (AArch64) / 5–6 (x86-64), min(registers, latency-bandwidth, residency)
+   — `P7-ua6.md`; likely mechanism for e-law2x's k=16 peak (G19).
+4. **Automated batch transform (measured):** the E-BDL LLVM pass recovers
+   ~100% of the manual gap on clean recurrences (1.90×) and auto-batches
+   dependent gathers; branchy kernels need guard synthesis (X-BDL-GEN;
+   plan in P7-C-R3).
+5. **Sampling with disclosed error (SE-3):** the only measured ≥10×
+   general single-core band above ~10⁷ rows (126× at 5%/95%), 0× below.
+6. **QMC scrambled nets:** 10–100× fewer samples at equal accuracy under
+   TC conditions — `P7-G3.md`.
+7. **Dynamic graph algorithms (measured):** 4–23× update-heavy / 0.8–1×
+   batch — `P7-G21.md`; upgrades the WEAK line above.
+8. **Worklist order policy:** order-is-work; opposite orders for opposite
+   kernels — `P7-G29.md`.
+9. **Software Carry-Save:** the only measured exact-semantics
+   unconventional-representation win (1.5–3×, beats hand-written GMP) —
+   `P7-G18.md`.
+10. **Deletion-LAST ordering law:** locality levers measured dead three
+    times after work-deletion fires — `P7-C-R1.md`/`P7-C-R8.md`.
+
+## Measurement-protocol standing upgrades (adopt from P7-G26)
+
+ABBA-interleaved pairing (SE ÷1.9 median on our own 34 comparisons); MDE
+gate (n=7 certifies only ≥18%); paired log-t over percentile bootstrap at
+n<16; layout-stratified binaries (median-of-variants) after X-GALLOP's
+±2.5× codegen-swing control catch; SPRT standing (E-CH2 constants); timer-
+coalescing gates on macOS (P7-os6).
+
+## What remains open (points at QUEUE.md, not restated)
+
+Tier-1 falsifiers (F1, S1, S2, F-E, X5, G3-f, SE-3f), E-BDL2 engine build,
+gem5 stage-2, ρ-cycle retro-audit, ~80-class cluster probes, and the
+always-open rule: wave 10+ topics regenerate from QUEUE.md after each wave.
