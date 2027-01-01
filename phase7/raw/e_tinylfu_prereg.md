@@ -120,6 +120,29 @@ B1's hit-path sketch tax ~3 ns/access; one implementation bug fixed
 now applies only at full occupancy; cf_alt index mask; watchdog guards added,
 exit 4).
 
+## AMENDMENT 4 (2027-01-01 13:3x EET, after diagnostic, BEFORE official measurement)
+
+Diagnostics (separate throwaway binaries in /tmp, not part of the official
+data) established the harness's latency-exposure physics on this M3:
+random DEPENDENT-chain lookups into the 64 MB backing table cost ~48-135
+ns/lookup, but INDEPENDENT random probes cost ~8 ns/lookup warm AND cold —
+single-thread memory-level parallelism hides ~85-94% of DRAM latency for
+independent probe streams. OA-5's translation arithmetic (R ≈ 10-50) priced
+misses at raw DRAM latency, i.e. it implicitly assumes the SERIAL
+request-response shape; the C4 harness's independent-probe shape exposes only
+the throughput cost. Both shapes are legitimate KV engine shapes, so the
+harness gains a MODE axis: `batch` (independent probes, C4-faithful, PRIMARY)
+and `serial` (fully synchronous loop: the next probe index carries an
+accumulator-masked dependency on the previous lookup's value — same keys,
+same stream, same gates, physically serialized). Decision rule updated: the
+BAND-SUPPORTED/WEAKENED/KILLED thresholds apply per (mode, C) cell on the
+COLD phase; SUPPORTED requires replication in session 2 in the same cell
+class; the report scopes exactly which mode/regime fired. Additionally the
+structural cap S_max = (1-h_A)/(1-h_B) (miss-fraction ratio; the R→∞ limit)
+is computed and reported per (mode, C) cell — a hit-rate delta cannot buy
+more than this at ANY cost ratio, which bounds the reachable band honestly.
+Warm-phase results are R-sensitivity secondaries.
+
 ## Decision rule (fixed before measurement)
 
 Primary metric: CPU time (getrusage) ns/access; wall secondary; per-rep

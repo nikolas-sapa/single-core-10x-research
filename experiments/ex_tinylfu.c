@@ -370,8 +370,8 @@ int main(int argc, char **argv) {
     cache_t ca[NARM];
     for (int a = 0; a < NARM; a++) cache_alloc(&ca[a], CREG[2]);
 
-    printf("# e_tinylfu P7-X-TINYLFU: tag=%s seed=%llu reps=%d; CPU time PRIMARY\n", tag, (unsigned long long)seed, reps);
-    printf("tag,seed,C,mode,arm,phase,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
+    fprintf(out, "# e_tinylfu P7-X-TINYLFU: tag=%s seed=%llu reps=%d; CPU time PRIMARY\n", tag, (unsigned long long)seed, reps);
+    fprintf(out, "tag,seed,C,mode,arm,phase,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
 
     for (int g = 0; g < 3; g++) {
         unsigned cap = CREG[g];
@@ -405,12 +405,12 @@ int main(int argc, char **argv) {
                         fprintf(stderr, "SINK DRIFT regime %d arm %s rep %d (fail-closed)\n", g, ARM_NAMES[a], r);
                         return 2;
                     }
-                    printf("%s,%llu,%u,%s,%s,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
-                           tag, (unsigned long long)seed, cap, md ? "serial" : "batch", ARM_NAMES[a],
-                           phase == 1 ? "cold" : "warm", r,
-                           c1 - c0, (w1 - w0) / 1e6, st.hits, st.misses, load1());
+                    fprintf(out, "%s,%llu,%u,%s,%s,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
+                            tag, (unsigned long long)seed, cap, md ? "serial" : "batch", ARM_NAMES[a],
+                            phase == 1 ? "cold" : "warm", r,
+                            c1 - c0, (w1 - w0) / 1e6, st.hits, st.misses, load1());
                 }
-                fflush(stdout);
+                fflush(out);
             }
         }
     }
