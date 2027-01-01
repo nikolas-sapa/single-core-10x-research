@@ -1,0 +1,87 @@
+cells=22 reps/cell=5 max load1=3.92
+
+SBS-global (best single arm, sum of cell medians, CPU ms):
+  bfs: LSBP=57, LS=68, L=76, BASE=458
+  hj: DEL=7, LSB=80, LSP=83, LS=94, L=117, BASE=428
+  kv: DEL=3, L=30, BASE=36, LSBP=39, LS=40
+  scan: LS=0, L=6, BASE=6
+
+=== per-workload router value (sum of cell medians, CPU ms) ===
+
+bfs (cells=4, SBS arm=LSBP):
+  oracle=57  SBS=57  DEFAULT(LS)=68  router=58 (+feat 58)
+  value vs DEFAULT: 1.18x   value vs SBS: 1.00x
+  gap closed (SBS->oracle): median 0% over 1 cells with gap>0
+  router/oracle: worst 1.065x, cells >1.25x: 0, exact-oracle picks: 1/4
+
+hj (cells=8, SBS arm=DEL):
+  oracle=47  SBS=56  DEFAULT(LS)=94  router=47 (+feat 47)
+  value vs DEFAULT: 2.00x   value vs SBS: 1.19x
+  gap closed (SBS->oracle): median 100% over 4 cells with gap>0
+  router/oracle: worst 1.220x, cells >1.25x: 0, exact-oracle picks: 7/8
+
+kv (cells=8, SBS arm=DEL):
+  oracle=23  SBS=27  DEFAULT(LS)=40  router=26 (+feat 27)
+  value vs DEFAULT: 1.52x   value vs SBS: 1.01x
+  gap closed (SBS->oracle): median 0% over 3 cells with gap>0
+  router/oracle: worst 1.514x, cells >1.25x: 2, exact-oracle picks: 6/8
+
+scan (cells=2, SBS arm=LS):
+  oracle=0  SBS=0  DEFAULT(LS)=0  router=0 (+feat 0)
+  value vs DEFAULT: 1.00x   value vs SBS: 1.00x
+  gap closed (SBS->oracle): median 0% over 0 cells with gap>0
+  router/oracle: worst 1.000x, cells >1.25x: 0, exact-oracle picks: 2/2
+
+=== preregistered kill conditions ===
+K1 feature cost as % of smallest arm median per cell: max 5.031% (kill if >2%)  -> KILL
+K2 arm DEL: within 10% of oracle on 8/8 cells (100%)
+K2 arm LSBP: within 10% of oracle on 6/12 cells (50%)
+K2 arm LSB: within 10% of oracle on 3/8 cells (38%)
+K2 arm LS: within 10% of oracle on 7/22 cells (32%)
+K2 arm LSP: within 10% of oracle on 2/8 cells (25%)
+K2 arm L: within 10% of oracle on 5/22 cells (23%)
+K2 arm BASE: within 10% of oracle on 3/22 cells (14%)
+K2 verdict: KILL (no selector needed)
+K3 bfs: gap closed 0% KILL (<60%)
+K3 hj: gap closed 100% PASS
+K3 kv: gap closed 0% KILL (<60%)
+K3 scan: gap closed 0% KILL (<60%)
+K4 misselection cliffs (>1.25x oracle): 2 KILL
+   ('kv', 'L', 0, 0, 1.5139348134152102)
+   ('kv', 'S', 0, 0, 1.2852272727272727)
+
+=== predicate separation (feature vs grid label) ===
+f2 depth disagreements with D label: 2: [('kv', 'L', 1, 1.304), ('kv', 'S', 1, 1.379)]
+f3 range-test disagreements with R label: 0: []
+
+=== per-cell detail (CPU ms medians) ===
+bfs F=L D=0 R=-1 | LS=15 LSBP=16 L=19 BASE=32 | oracle=LS routed=LSBP (1.004x oracle)
+bfs F=L D=1 R=-1 | LSBP=38 LS=48 L=52 BASE=415 | oracle=LSBP routed=LSBP (1.000x oracle)
+bfs F=S D=0 R=-1 | LSBP=2 LS=2 L=2 BASE=2 | oracle=LSBP routed=LS (1.010x oracle)
+bfs F=S D=1 R=-1 | LSBP=3 LS=3 L=3 BASE=8 | oracle=LSBP routed=LS (1.065x oracle)
+hj F=L D=0 R=0 | LSP=14 LSB=15 BASE=15 L=17 LS=18 | oracle=LSP routed=LSP (1.000x oracle)
+hj F=L D=0 R=1 | DEL=4 BASE=14 L=15 LSP=15 LSB=15 LS=16 | oracle=DEL routed=DEL (1.000x oracle)
+hj F=L D=1 R=0 | LSB=22 LSP=23 LS=26 L=39 BASE=200 | oracle=LSB routed=LSB (1.000x oracle)
+hj F=L D=1 R=1 | DEL=3 LSB=21 LSP=22 LS=25 L=37 BASE=179 | oracle=DEL routed=DEL (1.000x oracle)
+hj F=S D=0 R=0 | BASE=2 LSB=2 LSP=2 L=2 LS=2 | oracle=BASE routed=LS (1.220x oracle)
+hj F=S D=0 R=1 | DEL=0 BASE=1 LSB=1 LSP=1 L=1 LS=2 | oracle=DEL routed=DEL (1.000x oracle)
+hj F=S D=1 R=0 | LSB=2 LSP=3 LS=3 L=4 BASE=9 | oracle=LSB routed=LSB (1.000x oracle)
+hj F=S D=1 R=1 | DEL=0 LSB=2 LS=3 LSP=3 L=3 BASE=8 | oracle=DEL routed=DEL (1.000x oracle)
+kv F=L D=0 R=0 | L=6 BASE=7 LS=10 LSBP=10 | oracle=L routed=LSBP (1.514x oracle)
+kv F=L D=0 R=1 | DEL=2 L=4 BASE=4 LSBP=7 LS=8 | oracle=DEL routed=DEL (1.000x oracle)
+kv F=L D=1 R=0 | LSBP=10 LS=11 L=12 BASE=14 | oracle=LSBP routed=LSBP (1.000x oracle)
+kv F=L D=1 R=1 | DEL=1 L=5 BASE=6 LS=7 LSBP=7 | oracle=DEL routed=DEL (1.000x oracle)
+kv F=S D=0 R=0 | L=1 BASE=1 LS=1 LSBP=1 | oracle=L routed=LS (1.285x oracle)
+kv F=S D=0 R=1 | DEL=0 L=0 BASE=0 LSBP=0 LS=0 | oracle=DEL routed=DEL (1.000x oracle)
+kv F=S D=1 R=0 | LS=2 LSBP=2 L=2 BASE=3 | oracle=LS routed=LS (1.000x oracle)
+kv F=S D=1 R=1 | DEL=0 L=1 BASE=1 LSBP=1 LS=1 | oracle=DEL routed=DEL (1.000x oracle)
+scan F=L D=0 R=-1 | LS=0 L=6 BASE=6 | oracle=LS routed=LS (1.000x oracle)
+scan F=S D=0 R=-1 | LS=0 L=0 BASE=0 | oracle=LS routed=LS (1.000x oracle)
+
+=== 2-arm static pair (DEL where legal, LS elsewhere) vs router ===
+  bfs: pair=68 router=58 router/pair=0.851x (pair/router=1.176x)
+  hj: pair=56 router=47 router/pair=0.842x (pair/router=1.187x)
+  kv: pair=27 router=26 router/pair=0.991x (pair/router=1.009x)
+  scan: pair=0 router=0 router/pair=1.000x (pair/router=1.000x)
+
+wrote phase7/raw/p7cr6_summary.json
