@@ -60,3 +60,39 @@ extraction is not the bottleneck; graph-ILP is (E3.1 remains open, bounded
 above by DiAG/CG-OoO/Multiflow evidence at ~1.0–1.5×)**. The 10× path runs
 through algorithms × representation (measured), not through on-core dataflow
 engines.
+
+---
+
+## AMENDMENT 1 (Phase 7, RT-ext3 — dated, original text above preserved)
+
+Four corrections accepted from external red-team (phase6/SYNTHESIS.md
+Addendum 7). The Verdict above is **superseded**; the census MEASUREMENT
+stands.
+
+1. **WHILE row is false as stated.** The 16 "WHILE (data-dep exit)" loops are
+   an artifact of the old toolchain that produced the shipped PolyBench MLIR:
+   it lowered ordinary bounded `for` loops to `scf.while`. PolyBench kernels
+   have no data-dependent exits. Corrected reading: ~94% of loops are
+   structurally affine (155 AFFINE_DFG + 10 lowered-for + 16 lowered-for),
+   0% carried — the headline survives, but the classification table above is
+   not trustworthy as published. A from-source re-census on this host's
+   toolchain is queued (blocked on the cgeist polybench.h segfault).
+2. **The 85.6% denominator includes init/timer utility loops**, not only
+   kernel loops. The 86% headline probably survives (kernel loops are
+   platform-independent SCoPs) but is unverified at kernel-only granularity.
+3. **CG-OoO is removed from the bound.** It is Mohammadi & Aamodt's
+   energy-proportional OoO design, not a dataflow-extraction result; its
+   0.93× cannot bound dataflow payoff. The measured upper bound reduces to
+   DiAG alone (~1.18×).
+4. **The closure is WEAKENED to "OPEN, narrowed"** — not "settled": new
+   evidence (Szafarczyk et al. 2023: ~3–3.7× on IRREGULAR code with automated
+   dataflow mapping; Graphiti 2025: 2.1×; MLIR-CGRA 2025: 2.1×) sits above the
+   old DiAG-only bound and was missed by Phase 6. The 0–18%-vs-selection-bias
+   figure (dense-count vs pointer-time never met on one corpus) also flags
+   selection bias in this census: loop COUNT over-weights dense code relative
+   to runtime. **Queued repair: E3.0c time-weighted census** (profile-weight
+   the same corpus so dense-count and pointer-time are compared on one
+   corpus). Until then, the honest statement is: extraction is solved for
+   dense code; whether automated dataflow mapping beats an OoO core on
+   irregular code is OPEN, with the best published evidence at ~3–3.7×
+   [ACADEMIC].
