@@ -1,0 +1,1319 @@
+On The Suitability of Differential Dataflow For Datalog
+Interpretation In Highly Dynamic Settings
+Bruno Rucy Carneiro Alves de
+Lima
+University of Tartu
+Institute of Computer Science
+Tartu, Estonia
+bruno98@ut.ee
+
+Merlin Kramer
+
+Kalmer Apinis
+
+Independent Researcher
+Wuppertal, Germany
+merlin.kramer@d10.pw
+
+University of Tartu
+Institute of Computer Science
+Tartu, Estonia
+kalmera@ut.ee
+
+arXiv:2308.04214v2 [cs.DB] 5 Aug 2026
+
+Abstract
+In the domain of knowledge representation and reasoning within
+AI, datalog engines play an ever-increasingly crucial role. The crux
+of their operation lies in materialization: the evaluation of a datalog program and its incorporation into a database. This operation
+becomes complex and resource-intensive, especially when the data
+is highly dynamic, as it is common in distributed environments.
+Thus, incremental materialization, adjusting the computation to
+new data instead of restarting it, is the norm. However, handling
+the deletion of data is significantly more complicated than addition
+due to the cascading effects of what is being removed. Differential
+Dataflow offers a computational model that effectively addresses
+this, ensuring consistent performance for both data additions and
+deletions. In this paper, we delve into the efficiency of materialization using three distinct datalog implementations: one based on a
+streamlined relational engine and two others that implement the
+same algorithm, but with one utilizing differential-dataflow, and
+another not. Our insights provide a roadmap for enhancing datalogdriven computations, particularly in dynamic data environments
+like the cloud.
+
+CCS Concepts
+• Theory of computation → Automated reasoning.
+
+Keywords
+datalog, incremental view maintenance, differential dataflow
+ACM Reference Format:
+Bruno Rucy Carneiro Alves de Lima, Merlin Kramer, and Kalmer Apinis.
+2023. On The Suitability of Differential Dataflow For Datalog Interpretation
+In Highly Dynamic Settings. In 2023 6th Artificial Intelligence and Cloud
+Computing Conference (AICCC) (AICCC 2023), December 16–18, 2023, Kyoto,
+Japan. ACM, New York, NY, USA, 8 pages. https://doi.org/10.1145/3639592.
+3639622
+
+1
+
+Introduction
+
+Datalog[8] is increasingly more relevant in the modern context.
+While it has traditionally been used almost exclusively for the
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).
+AICCC 2023, Kyoto, Japan
+© 2023 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1622-5/23/12
+https://doi.org/10.1145/3639592.3639622
+
+workhorse of symbolic AI, database reasoning, more recent implementations, such as the Rego[20] language for cloud policy
+evaluation, showcase the continued relevance and flexibility of
+datalog.
+The Open Policy Agent[21] (OPA) is a versatile policy engine
+designed to unify policy enforcement across the cloud-native stack.
+Central to OPA is its policy language, Rego, which is a variant of
+datalog. Like Datalog, it is a declarative logic programming language, where instead of writing imperative code, developers specify
+constraints, policies about cloud-components, and the engine figures whether these these policies have been violated or not, given
+a query.
+The key use of Rego in OPA is to assert policies over structured
+data, most specifically over JSON. For instance, in the Kubernetes[18]
+container orchestrator, one might define a policy that prevents applications from being exposed externally unless certain annotations
+are present. This policy would be represented as a set of Rego rules.
+When a request to the Kubernetes server occurs, the request would
+be evaluated against these rules, and the server would allow or
+deny it based on the result.
+Given the high velocity and volume of cloud-native data, it is
+paramount that policy decisions are made efficiently. This often
+implies adjusting an already-existing evaluation, referred to as a
+materialization, to more facts, instead of scraping it and starting
+anew. While handling the addition of more facts is known to be
+efficiently managed, deletions stand as an more complex challenge.
+The naive approach to handling deletions, retracting a fact alongside everything else derived from it, might take longer than restarting the computation. This inefficiency led to the emergence of the
+delete-rederive method[10], that addresses this issue by computing
+the adjustment through the evaluation of new datalog programs,
+first calculating all possible deletions, and then determining alternative derivations. The difference between these sets represents
+the actual facts to be deleted.
+Handling fact additions and retractions in different ways leads
+to drastically biased performance characteristics[14]. Because of
+this, modern datalog engines tend to entirely avoid supporting
+the latter form of updates. Differential Dataflow[2] is a general
+dataflow programming model that lifts an iterative non-incremental
+algorithm into its incremental, referred to as differential, version.
+By outlining an algorithm over some input data with differential
+dataflow, it will then work over update differences of the input data,
+that can be either positive, such as adding new data, or negative, as
+removals. This could be leveraged in datalog evaluation as a way
+to handle updates in an uniform manner.
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+We note that incremental datalog evaluation is akin in process to
+online learning[6], and any results from the experiments presented
+here are also indicative of the suitability of differential dataflow for
+problems in that sphere as well.
+Contributions. We present an algorithm for interpreting datalog programs as a dataflow of facts and rules, with precise semantics.
+The semantic medium for that algorithm is the DBSP language, that
+is able to formalise a limited subset of differential dataflow (DD). We
+then implement it in rust with the differential dataflow library, and
+compare it with the most common methods of datalog evaluation,
+semi-naive evaluation, and the delete-rederive method.
+Our comparison provides a thorough overview on performance
+and memory usage over multiple programs, datasets and evaluation
+methods. We compared our algorithm with one state of the art
+engine, and two off-the-shelf datalog engines, out of which one uses
+the method of converting a datalog program to relational algebra,
+and another that uses a less common term rewriting method.
+The state of the art engine that we chose to compare with is
+Soufflé[22]. As most datalog engines, it does not support incremental evaluation, therefore being a good example on how subpar their
+performance can be in highly dynamic scenarios.
+Structure of the paper. The paper is organized as follows:
+• Related Works provides context to the paper by referencing recent high-profile works in the subfield of incremental
+datalog evaluation, alongside other attempts at datalog evaluation that have used differential dataflow in some way.
+• Background contains an overview of Datalog and its evaluation methods, including a detailed explanation of the seminaive evaluation and how it can be incrementally maintained.
+• Proposal brings out our approach for modelling datalog interpretation with DBSP, how it relates to Differential Dataflow,
+and why that could be beneficial for evaluating datalog programs in low-latency environments.
+• Experiments details the empirical evaluation setup, including the datasets used, benchmarks, and a comparative analysis with existing systems. It evaluates the performance of
+our approach in terms of runtime efficiency and memory
+usage.
+• Conclusion. The final section concludes the paper by summarizing our findings, discussing the implications of our
+work, and suggesting future directions for research in this
+area.
+
+Bruno Rucy Carneiro Alves de Lima, Merlin Kramer, and Kalmer Apinis
+
+in strategy to Soufflé. Our system is orthogonal to it, being an interpreter, hence not suffering from long compilation times, and in
+programs being freely changeable in runtime.
+Laddder[24] is an incremental evaluator of lattice-based datalog
+programs that extends differential dataflow. Our reasoner diverges
+in fundamental principles, as it does not have lattice semantics, it is
+an interpreter, and focuses on evaluating general datalog programs.
+
+3
+
+h(𝑥 1, ..., 𝑥 𝑗 ) ←
+
+Related Works
+
+The state-of-the-art of incremental evaluation of datalog programs
+is [15]. It provides a thorough overview of the two most relevant
+classical methods, delete-rederive and counting, alongside substantial empirical evaluations that provide key observations on their
+practical performance.
+As the main novelty of this paper is in implementing a datalog
+interpreter with differential dataflow, we acknowledge the existence of two other datalog engines. The most high profile one is
+DDLog[19]. It compiles a datalog program into a Rust DD program
+that executes recursive relational algebra, therefore being similar
+
+𝑘
+Û
+
+b𝑖 (𝑥 1, ..., 𝑥 𝑗 )
+
+𝑖=1
+
+with ℎ as the head atom, containing 𝑥𝑖 terms that can be either
+Ó
+constant or variable, and 𝐵 = 𝑖=1 b𝑖 as the body with each 𝑏𝑖
+being an atom.
+Materialization, the incorporation of all of a program’s consequences 𝐼 = Π(𝐸) ∪ 𝐸, eliminates the need for reasoning during
+query answering. Maintaining this computation in face of additions
+𝐸 + and deletions 𝐸 − , 𝐼 ′ = Π(𝐼 ∪ 𝐸 + /𝐸 − ) ∪ (𝐸 ∪𝐸 + /𝐸 − ) is the crux of
+modern Datalog, as it relates to the broader problem of incremental
+view maintenance[13] (IVM).
+The standard procedure for obtaining Π(𝐸) is semi-naive evaluation[8].
+Evaluation is most frequently defined as the least fixed point (LFP)
+of the immediate consequence𝑇 (𝐸)[8]. The immediate consequence
+of some program is the set of all facts which directly follow from the
+program over the data i.e if Π = {hop(?𝑥, ?𝑦) ← e(?𝑥, ?𝑦), e(?𝑦, ?𝑧)}
+and 𝐸 = {e(𝑎, 𝑏), e(𝑏, 𝑐), e(𝑐, 𝑑)} then
+
+𝑇 = {hop(𝑎, 𝑐), hop(𝑏, 𝑑)}
+which in this case Π(𝐸) ≡ 𝑇 (𝐸).
+
+3.1
+2
+
+Background
+
+Datalog[8] is a programming language with semantics denoting
+the evaluation of a set of possibly-recursive restricted horn clauses,
+a program, over a fact store while remaining not turing complete.
+Evaluating a program Π entails computing all implicit consequences
+over a fact store 𝐸, yielding new facts. A Program is a set of rules
+of the following form:
+
+Monotone evaluation
+
+Computing the LFP of 𝑇 can be done intuitively, by applying 𝑇
+Ð
+until there are no more new facts: Π(𝐸) = 𝑛𝑖=1 𝑇 (𝐼𝑖 ), with 𝐼𝑖 representing the intermediate materialization. This method is called
+naive evaluation. Semi-naive evaluation differs in that the program
+is transformed into a delta program ΔΠ, with new rules such that
+only the most recently inferred facts can progress the computation.
+Given a Π with rules 𝑟 0, ..., 𝑟𝑛 each having 𝑘 body atoms, up to 𝑘
+new rules are created for each, with every 𝑖-th new rule containing
+the same body atoms sans 𝑏𝑖 , which is substituted for Δ𝑏𝑖 , a set that
+only ever contains what has been inferred in the previous recursion
+step.
+
+On The Suitability of Differential Dataflow For Datalog Interpretation In Highly Dynamic Settings
+
+Example 3.1. Semi-naive Evaluation Programs
+
+tc(?𝑥, ?𝑧) ← Δtc(?𝑥, ?𝑦), tc(?𝑦, ?𝑧)
+
+algebra equations, and delegate their execution to an efficient relational engine. The latter is the most popular, as it offloads significant
+amounts of complexity away. We focus however on the former, since
+it has had less recent research interest, and is significantly easier to
+implement and parallelize.
+The basis of the substitution-based method are substitutions 𝜎
+
+tc(?𝑥, ?𝑧) ← tc(?𝑥, ?𝑦), Δtc(?𝑦, ?𝑧)}
+
+𝜎 = {𝑥 1 ↦→ 𝑦1, ..., 𝑥𝑖 ↦→ 𝑦𝑖 }
+
+Π = {tc(?𝑥, ?𝑦) ← edge(?𝑥, ?𝑦)
+tc(?𝑥, ?𝑦) ← tc(?𝑥, ?𝑦), tc(?𝑦, ?𝑧)}
+ΔΠ = {tc(?𝑥, ?𝑦) ← edge(?𝑥, ?𝑦)
+
+Example 3.1 contains the ΔΠ of a transitive closure computation program. In Π, for the second rule, every iteration implies
+seeking for matches between all of tc and itself, hence implying
+an ever-increasing amount of redundant computations. With ΔΠ
+however, tc is only joined with Δtc, minimizing redundancy with
+each iteration.
+
+3.2
+
+Fact retractions
+
+Due to semi-naive evaluation’s naturally incremental nature, it
+suffices for efficiently handling cases where 𝐸 − = ∅. The deleterederive method[10] is the standard for handling otherwise.
+Example 3.2. The problem of overdeletion
+Π = {C(?𝑥) ← A(?𝑥),
+C(?𝑥) ← B(?𝑥)}
+𝐸 = {𝐴0, . . . , 𝐴𝑛/2, 𝐵 0, . . . , 𝐵𝑛 }
+𝐸 − = {𝐴0, . . . , 𝐴𝑛/2 }
+𝐼 = {𝐶 0, . . . , 𝐶𝑛 }
+𝐼 ′ = {𝐶 0, . . . , 𝐶𝑛 }
+Example 3.2 demonstrates an instance of the problem of overdeletion, the first step of the two-step delete-rederive method. Here,
+program Π comprises two rules that together infer 𝐶 either from the
+presence of facts in 𝐴 or 𝐵. Initially 𝐸 contains 𝑛 facts from 𝐴 and
+𝐵, however at some point, a deletion update 𝐸 − arrives, containing
+all 𝐴 until 𝐴𝑛/2 . DRED’s expensive first step would unnecessarily
+delete all facts in 𝐶 up until 𝐶𝑛 , in spite of them still clearly holding due to 𝐵. This is partially addressed by the second part of the
+algorithm, that computes alternative derivations of all overdeletion
+candidates.
+
+4
+
+Proposal
+
+A promising way to compute updates to Π(𝐸) in a unified manner
+is to formalise it as a DBSP circuit, and incrementalize it. The main
+premise of DBSP is that any algorithm described with it can be
+incrementalised with a deterministic algorithm. By doing so it is
+possible to take advantage of the efficient rust implementation of
+DD[1], hence implementing naive datalog evaluation would yield
+semi-naive evaluation that could support retractions too.
+
+4.1
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+Substitution-based immediate consequence
+
+The most impactful aspect of evaluation is the implementation of
+𝑇 (𝐸). There are two main methods to do so. The first is to evaluate
+rules as a term rewriting problem, named as the substitution-based
+method, and the second is to rewrite a datalog rules as relational
+
+with all 𝑥 being variable terms and all 𝑦 constant. There are three
+fundamental operations, with 𝑎 and 𝑏 as atoms, and 𝜎𝑖 as substitutions:
+• Application. apply(𝜎, 𝑎):
+The application of 𝜎 to 𝑎 results in replacing every variable
+term 𝑡 in 𝑎 with its corresponding substitution in 𝜎, if it
+exists:
+(
+𝑦𝑖 if 𝑡 == 𝑥𝑖
+𝑡
+otherwise
+Let 𝑃 be the symbol of 𝑎:
+apply(𝜎, 𝑎) = P(𝑦1, ..., 𝑦𝑛 )
+The result of application is then an atom with possibly less
+variables.
+• Composition. (𝜎1 ◦ 𝜎2 ): apply(𝜎1, apply(𝜎2, 𝑥))
+• Extension. extend(𝜎1, 𝜎2 ):
+Extending 𝜎1 with 𝜎2 implies combining the mappings of
+both substitutions:
+(
+𝜎1 ∪ 𝜎2
+if ∀𝑥, 𝜎1 (𝑥) = 𝜎2 (𝑥)
+extend(𝜎1, 𝜎2 ) =
+otherwise
+. The first case is a simple union of the two substitutions
+because they’re consistent (they don’t provide different mappings for the same variable), and the second case handles
+that if there’s any variable for which the two substitutions
+provide different mappings, the extend operation fails.
+• Unification. unify(𝑎, 𝑏):
+Unification is an attempt to find a 𝜎 such that when it is
+applied to some atom 𝑎 and another atom 𝑏 that only has
+constants, the resulting atoms are identical.
+(
+𝜎
+if ∃𝜎 such that 𝜎 (𝑎) = 𝜎 (𝑏)
+unify(𝑎, 𝑏) =
+fail otherwise
+The substitution-based method relies on computing the union of
+the immediate consequence of each rule. This is done as follows:
+Define the initial set of substitutions as Σ0 = {𝜎0 }, where 𝜎0 is an
+empty substitution. For each body atom 𝑏𝑚 , find the set of ground
+facts 𝐹 𝑗 ⊆ 𝐹 that match 𝑏𝑚 .
+Algorithm 1 is the standard substitution-based method. We exemplify its execution on table 1.
+The non-trivial program is:
+Π = {S(?𝑥, ?𝑧) ← R(?𝑥, ?𝑧), T(?𝑥, ?𝑦), T(?𝑦, ?𝑧)}
+with fact store 𝐸 = {T(𝑎, 𝑏), T(𝑏, 𝑐), T(𝑐, 𝑑), R(𝑎, 𝑐), R(𝑏, 𝑑)}. The
+final substitutions(those that will be applied to the head of their
+respective rules) are
+{?𝑥 → 𝑎, ?𝑦 → 𝑏, ?𝑧 → 𝑐}, {?𝑥 → 𝑏, ?𝑦 → 𝑐, ?𝑧 → 𝑑 }
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+Bruno Rucy Carneiro Alves de Lima, Merlin Kramer, and Kalmer Apinis
+
+Algorithm 1: Substitution-based Immediate Consequence
+
+4.2
+
+Input : A body atom list 𝐵, set of ground facts 𝐸, head atom ℎ
+Output : Immediate Consequence 𝐼
+1 Function Evaluate(𝑏𝑖 , 𝐸, Σ𝑖 −1 ):
+2
+𝐴 = {}
+/* Initialize the set of fresh atoms */
+3
+foreach 𝜎 ∈ Σ𝑖 −1 do
+4
+𝐴 ∪ (𝜎, apply(𝜎, 𝑏𝑖 ))
+
+We can then summarise Algorithm 1’s problems:
+
+5
+6
+7
+8
+
+Σ𝑖 = ∅ /* Initialize the set of expanded substitutions */
+foreach (𝜎, 𝑎) ∈ 𝐴 do
+foreach fact 𝑓 ∈ 𝐸 do
+𝜎 ′ ← unify(𝑎, 𝑓 ) /* Unify the current fresh atom
+with the fact */
+
+if 𝜎 ′ ≠ fail then
+𝜎 ′′ ← extend(𝜎, 𝜎 ′ ) /* Extend its respective
+
+9
+10
+
+substitution */
+
+if 𝜎 ′′ ≠ fail then
+Σ𝑖 ← Σ𝑖 ∪ {𝜎 ′′ } /* Add to the current set
+
+11
+12
+
+*/
+13
+14
+
+if 𝑖 + 1 ≤ |𝐵 | then
+return Evaluate(𝑏𝑖+1 , 𝐸, Σ𝑖 )
+
+/* Process the next body
+
+atom */
+15
+16
+
+else
+return Σ𝑚 /* Return the final set of substitutions */
+
+𝐼←∅
+/* Initialize the immediate consequence set */
+Σ0 ← {empty substitution} /* Initial set of substitutions */
+19 Σ𝑚 ← Evaluate(𝑏 1 , 𝐸, Σ0 ) /* Start with the first body atom */
+20 for each final substitution 𝜎𝑚 ∈ Σ𝑚 do
+21
+𝐼 ← 𝐼 ∪ {apply(𝜎𝑚 , ℎ)}
+/* Apply the substitutions */
+17
+18
+
+Table 1: Substitution-based method iterations
+i
+
+Body Atom
+
+1
+
+𝑅 (?𝑥, ?𝑧 )
+
+2
+
+𝑇 (?𝑥, ?𝑦)
+
+3
+
+𝑇 (?𝑦, ?𝑧 )
+
+Substitution
+{}
+...
+{?𝑥 ↦→ 𝑎, ?𝑧 ↦→ 𝑐 }
+...
+...
+{?𝑥 ↦→ 𝑏, ?𝑧 ↦→ 𝑑 }
+...
+...
+{?𝑥 ↦→ 𝑎, ?𝑦 ↦→ 𝑏, ?𝑧 ↦→ 𝑐 }
+...
+...
+{?𝑥 ↦→ 𝑏, ?𝑦 ↦→ 𝑐, ?𝑧 ↦→ 𝑑 }
+...
+...
+
+Fresh Atom
+𝑅 (𝑎, 𝑐 )
+𝑅 (𝑏, 𝑑 )
+𝑇 (𝑎, 𝑏 )
+𝑇 (𝑏, 𝑐 )
+𝑇 (𝑐, 𝑑 )
+...
+...
+...
+𝑇 (𝑎, 𝑏 )
+𝑇 (𝑏, 𝑐 )
+𝑇 (𝑐, 𝑑 )
+...
+...
+...
+
+Unif
+success
+success
+success
+fails
+fails
+fails
+success
+fails
+fails
+success
+fails
+fails
+fails
+success
+
+(1) Complexity: The nested loops combined with recursive
+calls can lead to high computational overheads. For each
+body atom, the algorithm attempts to unify against every
+fact in the database and every existing partial substitution.
+As the number of facts or the length of the rule body grows,
+this can become extremely costly.
+(2) Memory Usage: Σ𝑖 , can grow rapidly, especially if there are
+many possible substitutions that satisfy the body atoms.
+(3) Redundancy: Many of the computed substitutions might be
+redundant or irrelevant for deriving the final consequence,
+leading to unnecessary computational work.
+(4) Lack of Indexing: The method as presented does not leverage any indexing on the facts. In practice, efficient indexing
+techniques can vastly speed up the lookup operations, making rule evaluations much faster.
+(5) Lack of Optimization: Traditional relational database systems employ various optimization techniques, like query
+rewriting, join ordering, and cost-based optimization. The
+pure substitution-based method does not inherently take
+advantage of these techniques, since it is not built on top of
+a relational engine.
+(6) Scalability Issues: Techniques like data partitioning and
+distributed computation, which are often used in modern
+Datalog systems, aren’t straightforwardly integrated into
+this model.
+Relational engines do not suffer from from almost every single
+mentioned limitation. By utilizing DD however, we can retain the
+simplicity of substitution-based evaluation while overcoming a
+significant portion of the downsides, and obtaining the following
+advantages:
+• Incremental Computation: DD processes changes to data
+rather than recomputing results from scratch. This is particularly beneficial in the context of Datalog evaluation, where
+small updates to the facts or rules might necessitate large
+recalculations.
+• Optimized Memory Usage: Instead of storing entire sets
+of substitutions, DD could maintain differences between sets
+of, which can lead to significant memory savings.
+• Efficient Indexing: Arrangements are partitioned indices,
+implemented as in-memory LSM trees, designed for efficient
+data organization, enabling rapid lookups, joins, and aggregation. These indices facilitate the persistent reuse of indexed
+views.
+
+4.3
+therefore inferring two atoms: S(𝑎, 𝑐) and S(𝑏, 𝑑). Column Unif
+shows all unification and substitution extension extension attempts.
+As it can be seen, there is a large amount of wasteful attempts. This
+can however, be partially remedied by extensive parallelism, since
+every attempt in the same iteration 𝑖 can happen independent of
+each other. Aside from incrementalisation, DD’s implementation
+offers extensive facilities for computation distribution, leveraging
+from its underlying model, Timely Dataflow[17].
+
+The issue
+
+A DBSP circuit for substitution-based
+evaluation
+
+DBSP is a language that provides a unified, formal and sound foundation for manipulating non-streaming, streaming and incremental
+computations. It has been shown[5] to model many rich query languages, such as relational algebra extended with aggregates and
+both monotonic and non-monotonic recursion. The main assumption is that inputs must arrive in time order, which allows for nested
+time domains. This restricts it to a subset of DD.
+
+On The Suitability of Differential Dataflow For Datalog Interpretation In Highly Dynamic Settings
+
+Streams 𝑆 are maps N → 𝐴 with the domain representing time,
+and the codomain a value from an abelian group 𝐴, within the
+context of this work. Stream operators are functions 𝑆𝐴 → 𝑆 𝐵 ,
+extending to multiple inputs and outputs. The most elementary
+operator is stream lifting ↑. Given a function 𝑓 : 𝐴 → 𝐵, ↑𝑓 : 𝑆𝐴 →
+𝑆𝐵 .
+The delay operator 𝑧𝐴−1 : 𝑆𝐴 → 𝑆𝐴 produces a stream that is
+one step behind its domain, and is fundamental to implementing
+both naive and semi-naive evaluation. Stream operators are time
+invariant, if 𝑆 ◦𝑧 −1 ≡ 𝑧 −1 ◦𝑆. The most notable property is causality.
+An operator is causal if it’s output at time 𝑡 only ever relies on all
+inputs with time 𝑡 ′ such that 𝑡 ′ ≤ 𝑡, with it being strict if 𝑡 ′ < 𝑡.
+Lifted operators are not necessarily strict, but are causal. The
+main requirement for implementing algorithm 1 is in computing
+the least fixed point of the immediate consequence operator.
+Given that all strict operators are guaranteed to have a unique
+solution to their fixpoint, and assuming that the immediate consequence could be outlined as a causal operator, then due to the
+fact that for every 𝐹 : 𝑆 𝐵 → 𝑆 𝐵 that is strict, and 𝑇 : 𝑆𝐴 × 𝑆 𝐵 →
+that is causal, it follows from fix 𝛼 .(𝑇 ◦ 𝐹 ) 𝛼 being well-defined and
+causal, that if algorithm 1 is 𝑇 , and the delay operator is 𝐹 , then the
+least fixed point of the immediate consequence is well-defined.
+Linear operators are those that are group homomorphisms, with
+Bi-linear ones extending that concept to operators with multiple
+inputs. All linear operators are causal. We compose algorithm 1’s
+circuit entirely with causal operators and functions, therefore it
+being causal itself. Furthermore, as referenced in [5], we model facts,
+rules and substitutions as the Z-set abelian group, which allows
+for the usage of relational operators with correct set semantics, by
+utilizing the distinct operator. distinct’s Z-set semantics coalesces
+values with negative multiplicities into set removals, and ensures
+that every value has multiplicity of at most one.
+
+Figure 2: Figure 1’s operator semantics
+m0 : 𝜆(𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑟𝑢𝑙𝑒).
+map((𝜆(𝑝𝑜𝑠, 𝑎𝑡𝑜𝑚).
+(((𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑝𝑜𝑠), 𝑎𝑡𝑜𝑚), 1)), enumerate(snd(𝑟𝑢𝑙𝑒)))
+m1 : 𝜆𝑟𝑢𝑙𝑒𝑠.(flatmap(𝑚 0, 𝑟𝑢𝑙𝑒𝑠))
+m2 : 𝜆𝑟𝑢𝑙𝑒𝑠.
+(𝜆(𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑟𝑢𝑙𝑒).((𝑟𝑢𝑙𝑒_𝑖𝑑, len(snd(𝑟𝑢𝑙𝑒))), fst(𝑟𝑢𝑙𝑒))𝑟𝑢𝑙𝑒𝑠)
+m3 : 𝜆(ℎ𝑒𝑎𝑑𝑠, 𝑠𝑢𝑏𝑠).
+(𝑚𝑎𝑝 (𝜆((𝑘𝑒𝑦, ℎ𝑒𝑎𝑑), (_𝑘𝑒𝑦, 𝑠𝑢𝑏)).
+(fst(ℎ𝑒𝑎𝑑), (𝑘𝑒𝑦, (𝑠𝑢𝑏, apply(𝑠𝑢𝑏, ℎ𝑒𝑎𝑑))))))
+u : 𝜆(rewrite, fact).unify(rewrite, fact)
+e : 𝜆(sub, new_sub).extend(sub, new_sub)
+o1 : 𝜆(𝑓 𝑎𝑐𝑡, (𝑠𝑢𝑏, 𝑟𝑒𝑤𝑟𝑖𝑡𝑒)).
+flatmap((𝜆𝑛𝑒𝑤_𝑠𝑢𝑏.e(𝑠𝑢𝑏, 𝑛𝑒𝑤_𝑠𝑢𝑏)), u(𝑟𝑒𝑤𝑟𝑖𝑡𝑒, 𝑓 𝑎𝑐𝑡))
+o2 : 𝜆(𝑓 𝑎𝑐𝑡, (𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑝𝑜𝑠), (𝑠𝑢𝑏, 𝑟𝑒𝑤𝑟𝑖𝑡𝑒)).
+flatmap(𝜆𝑒_𝑠𝑢𝑏.
+((𝑟𝑢𝑙𝑒_𝑖𝑑, (+ 𝑝𝑜𝑠 1)), 𝑒_𝑠𝑢𝑏)), o1 (𝑓 𝑎𝑐𝑡, (𝑠𝑢𝑏, 𝑟𝑒𝑤𝑟𝑖𝑡𝑒))
+m4 : 𝜆(𝑓 𝑎𝑐𝑡𝑠, ℎ𝑒𝑎𝑑𝑠𝑋𝑠𝑢𝑏𝑠).
+map((𝜆(𝑓 𝑎𝑐𝑡, (_𝑠𝑦𝑚𝑏𝑜𝑙, ((𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑝𝑜𝑠), (𝑠𝑢𝑏, 𝑟𝑒𝑤𝑟𝑖𝑡𝑒)))).
+o2 (𝑓 𝑎𝑐𝑡, 𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑝𝑜𝑠, 𝑠𝑢𝑏, 𝑟𝑒𝑤𝑟𝑖𝑡𝑒)), zip(𝑓 𝑎𝑐𝑡𝑠, ℎ𝑒𝑎𝑑𝑠𝑋𝑠𝑢𝑏𝑠))
+m5 : 𝜆(ℎ𝑒𝑎𝑑𝑠, 𝑛𝑒𝑤_𝑠𝑢𝑏𝑠).
+(𝜆(((_𝑟𝑢𝑙𝑒_𝑖𝑑, _𝑟𝑢𝑙𝑒_𝑙𝑒𝑛), ℎ𝑒𝑎𝑑), ((_𝑟𝑢𝑙𝑒_𝑖𝑑, 𝑝𝑜𝑠), 𝑠𝑢𝑏)).
+apply(𝑠𝑢𝑏, ℎ𝑒𝑎𝑑))
+
+Figure 1: Datalog interpretation as a DBSP circuit
+Σ0
+
++
+
+𝑧 −1
+
+⊲⊳ (𝑟𝑢𝑙𝑒_𝑖𝑑,𝑝𝑜𝑠 )
+Π
+
+𝑚1
+
+𝑚4
+
+↑𝑚 3
+
+⊲⊳𝑠𝑦𝑚
+
+⊲⊳ (𝑟𝑢𝑙𝑒_𝑖𝑑,𝑝𝑜𝑠 )
+
+𝑚5
++
+
+↑identifiers
+
+↑distinct
+
+𝑚2
+𝐼
+
+𝐸
+
+𝑧 −1
+
+Figure 1 showcases the DBSP circuit of algorithm 1. It implements naive evaluation, therefore not being incremental. DBSP
+however stands out for its unique capability to deterministically
+incrementalize any circuit. When this circuit is outlined with the
+DD library, it undergoes automatic incrementalization and parallelization, enhancing its efficiency by handling differences of facts,
+rules, and substitutions.
+In figure 2, we precisely specify the complex semantics of operators 𝑚 1, ..., 𝑚 5 in lambda calculus, and then in natural language.
+These operators are integral components of the circuit, with their
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+unlifted versions translating the imperative style of algorithm 1
+into a functional one, more suitable to dataflow computation. We
+employ extensive usage of standard scalar functions from the functional programming literature, readily available in the DD library.
+Operator m0 processes a rule identifier and a rule, enumerating the
+atoms in the rule and associating each with its position and the rule
+identifier, each combination having a multiplicity of 1, signalling
+that iteration for new substitutions starts at the first body atom,
+and procedes atom-by-atom. m1 applies it to all incoming rules by
+flatmap-ing them with m0 .
+m2 pairs each rule’s identifier with a tuple containing the head of
+the rule and the length of its body, for every rule in a given Z-set of
+rules. m3 is tasked with taking pairs of heads and substitutions and
+mapping over them to produce a new fact, as the result of applying
+a substitution of a rule head.
+The u operator is responsible for unifying rewrites with facts,
+while e extends a substitution with a new one. o1 and o2 are more
+complex, involving the unification of atoms with facts and the
+extension of original substitutions, with o2 also incrementing the
+position and associating it with the rule identifier, therefore either
+invalidating substitutions, or forwarding them to the next iteration.
+m4 maps over pairs of old facts and heads/substitutions tuples,
+applying o2 to produce a sequence of extended substitutions. m5
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+Bruno Rucy Carneiro Alves de Lima, Merlin Kramer, and Kalmer Apinis
+
+works with pairs of heads and new substitutions, applying each
+substitution to the respective head, getting ground facts.
+With the circuit and its constituents outlined and described, we
+benchmark its implementation against multiple datalog engines.
+
+5
+
+inefficient to evaluate and parallelise. OWL2RL[7] is a description logic, a subset of the OWL language, that is meant
+to be implemented with rules-based languages such as datalog. This program was generated by converting OWL2RL
+entailments to datalog rules[9]. It has over 100 rules, being
+a canary for reasoner efficiency.
+• RMAT10k is a standard benchmark used by various other
+reasoners[11, 12, 23, 25]. It is a dense graph that follows
+the rmat profile of the GT[4] synthetic graph benchmark. It
+contains 10x as many edges as vertices, that follow a powerlaw distribution.
+• RAND1k is a graph from GT as well, with 1000 nodes that
+each have a 1% chance of being connected to every other.
+
+Experiments
+
+Two experiments were conducted in order to compare incremental
+reasoning performance. The first, measured materialization adjustment latency under both additions and deletions. The second
+recorded the maximum memory resident set size under full materialization. We refer to the reasoner implemented with DD as
+Diff. We also compare with other reasoners, out of which two
+were implemented by us, due to a lack of open-source incremental
+reasoners. We name the first Chibi, and the second Relational.
+The first uses the same substitution-based method as Diff, but not
+DD. The second, as its name hints at, is built on top of a relational
+engine implemented from scratch. Both are written in Rust, and
+share as much code as reasonable between themselves and Diff,
+for the sake of fairness.
+We also compare against a state of the art reasoner, Souffle. It
+can be run both in interpreted and compiled modes. We run it as an
+interpreter, as all of our reasoners are interpreters too. Soufflé does
+not support incremental updates. Benchmarking it in how it could
+be used in a dynamic setting is very valuable however, given that
+most reasoners are not incremental, therefore being exemplary as
+to how inefficient those are in dynamic settings, which are more
+realistic than static scenarios.
+Setup. Experiments were run on a amazon-web-services-provisioned
+m1 mac machine, with 8 cpu cores and 16 gigabytes of RAM. DDLog
+was version 1.2.3, Souffle 2.4, and Rust 1.72. Each benchmark measurement was taken a sufficient number of times to ensure that
+variance was low. No other user-space processes aside from the
+benchmark was running.
+Table 2: Dataset Overview
+Dataset
+LUBM
+RMAT1K
+RAND1K
+
+Area of Interest
+semantic web
+synthetic
+synthetic
+
+Programs
+RhoDF, OWL2RL
+tc
+tc
+
+Datasets. On table 2 all datasets and program names are shown.
+There are two areas of interest. The semantic web has pushed the
+datalog envelope by being an extensive source of improvements to
+already-established algorithms[14], and in providing a myriad of
+both synthetic and real datasets. The second area of interest is of
+graph benchmarks that follow some distribution, allowing for the
+measurement of one of the most important aspects of a recursive
+datalog evaluation, the cost of iteration.
+• LUBM is a known benchmark dataset for both RhoDF[16]
+and OWL2RL rulesets. The data is divided in two parts, the
+ontology that describes universities, and the assertional data,
+that contains facts about universities describes with the ontology. RhoDF is a single-relation program that realizes graph
+entailment of a subset of the RDFS[3] metamodel. All rules
+are mutually recursive and have the same head, hence being
+
+5.1
+
+Runtime comparison
+
+Tables 3 and 4 show the results of the first benchmark. Three measurements were taken, that each recorded the time to materialize,
+respectively, 𝐸, the initial materialization batch, 𝐸 + , the adjustment
+to an update with additions, and 𝐸 − , adjusting to deleting the same
+data that was added with 𝐸 + . All measurements are in seconds. As
+Table 3: Runtime Experimental Results - I
+Dataset
+
+Program
+
+rdfs
+LUBM1
+owl2rl
+
+RAND-1k
+
+tc
+
+RMAT-1k
+
+tc
+
+Diff
+
+Chibi
+
+Batch
+
+𝐸
+
+𝐸+
+
+𝐸−
+
+𝐸
+
+𝐸+
+
+𝐸−
+
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+
+0.27
+0.41
+0.50
+0.53
+0.89
+1.62
+3.33
+5.00
+5.83
+5.82
+0.02
+0.09
+0.28
+0.48
+0.53
+37.0
+68.2
+83.1
+100
+103
+
+0.64
+0.48
+0.40
+0.33
+0
+4.43
+2.62
+1.04
+0.01
+0
+0.49
+0.42
+0.25
+0.06
+0
+138
+79.2
+36.3
+5.11
+0
+
+0.65
+0.50
+0.39
+0.32
+0
+4.60
+2.68
+1.01
+0.01
+0
+0.22
+0.42
+0.24
+0.05
+0
+95.1
+67.2
+35.1
+4.87
+0
+
+0.30
+0.45
+0.52
+0.57
+0.57
+6.40
+15.3
+22.4
+29.8
+31.1
+0.02
+0.10
+0.33
+0.57
+0.63
+69.4
+83.1
+92.8
+99.3
+103
+
+0.50
+0.46
+0.45
+0.46
+0
+OOT
+OOT
+OOT
+OOT
+0
+0.36
+0.30
+0.35
+0.37
+0
+46.7
+24.8
+10.7
+10.8
+0
+
+0.40
+0.32
+0.30
+0.28
+0
+OOT
+OOT
+OOT
+OOT
+0
+0.72
+1.53
+4.51
+0.52
+0
+104
+73.1
+47.5
+50.8
+0
+
+an example, If the initial materialization batch size is 75%, then 𝐸
+represents the amount of time taken to materialize 75% of the data,
+𝐸 + is how much the incremental materialization of the remaining
+25% of the data took, and lastly, 𝐸 − is how long did it take to adjust
+the materialization to the removal of that same update, that is, back
+to the same state that it was with 𝐸.
+The choice of facts can significantly impact reasoning performance. However, conducting comprehensive performance assessments over all subsets is not feasible. This comes from the extensive
+time required to execute the complete benchmark and the overwhelming factorial quantity of potential data permutations. To
+address this, we opted for a streamlined approach. We randomly
+selected subsets, specifically choosing sizes that constitute 50%,
+25%, 10%, and 1% of the original data. We note that this was done
+differently for LUBM, since it has two components, TBox and ABox.
+We ensured that the TBox was always fed (fully materialized) first.
+Since Soufflé does not support incremental additions nor deletions, it must rematerialize with each update. In order to compute
+the time taken to adjust to an update 𝐸 + , it is necessary to compute
+
+On The Suitability of Differential Dataflow For Datalog Interpretation In Highly Dynamic Settings
+
+Table 4: Runtime Experimental Results - II
+Dataset
+
+Program
+
+rdfs
+LUBM1
+owl2rl
+
+RAND-1k
+
+tc
+
+RMAT-1k
+
+tc
+
+Relational
+
+Souffle
+
+Table 5: Memory usage experimental results
+
+Batch
+
+𝐸
+
+𝐸+
+
+𝐸−
+
+𝐸
+
+𝐸+
+
+𝐸−
+
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+50%
+75%
+90%
+99%
+100%
+
+0.17
+0.26
+0.32
+0.35
+0.29
+11.8
+38.3
+58.1
+70.9
+73.7
+0.01
+0.02
+0.06
+0.09
+0.10
+0.93
+1.33
+1.73
+2.03
+2.04
+
+0.27
+0.27
+0.29
+0.29
+0
+40.1
+36.6
+31.0
+12.7
+0
+0.10
+0.08
+0.08
+0.09
+0
+1.41
+1.92
+2.30
+2.75
+0
+
+0.32
+0.31
+0.32
+0.31
+0
+6.01
+5.98
+5.93
+0.20
+0
+0.07
+0.10
+0.12
+0.10
+0
+2.58
+3.02
+3.69
+4.03
+0
+
+0.13
+0.19
+0.22
+0.24
+0.25
+0.12
+0.13
+0.15
+0.16
+0.16
+0.01
+0.03
+0.07
+0.09
+0.10
+0.19
+0.30
+0.35
+0.40
+0.41
+
+0.25
+0.25
+0.25
+0.25
+0
+0.16
+0.16
+0.16
+0.16
+0
+0.10
+0.10
+0.10
+0.10
+0
+0.41
+0.41
+0.41
+0.41
+0
+
+0.13
+0.19
+0.22
+0.24
+0
+0.12
+0.13
+0.15
+0.16
+0
+0.01
+0.03
+0.07
+0.09
+0
+0.19
+0.30
+0.35
+0.40
+0
+
+the full materialisation of 𝐸 ∪ 𝐸 + . Conversely, to do so in place of
+𝐸 − , would be the same as measuring 𝐸 ∪ 𝐸 + /𝐸 − , which is just 𝐸.
+The first benchmark group consists of the two entailment programs that run on the LUBM dataset. In spite of RDFS having six
+rules and OWL2RL almost 100, the size of output 𝐼 is similar. For
+RhoDF, Diff exhibits the expected uniformity in the handling of
+updates. The time taken for 𝐸 + and 𝐸 − are almost the same, with
+scalability seeming to be linear to the impact of the size of the
+update. Soufflé materializes fast, and is able to be faster than all
+reasoners, including those that use DRED. Rematerialization however is up to 25x slower than incremental addition for OWL2RL.
+We posit that this happens for Diff because OWL2RL is friendlier
+to parallelization than RhoDF, with it being guided by the number
+of relations, out of which RhoDF has none, and OWL2RL has many.
+We contrast this to Relational and Chibi, that each have parallelization on the level of rules, with each rule being applied in
+parallel. These two reasoners furthermore, perform in opposite
+directions on OWL2RL, with Chibi running out of time (OOT) to
+compute additions and deletions, and Relational demonstrating
+uniform behavior only with very small update sizes.
+The second benchmark group focuses on measuring performance
+over a simple reachability program on graphs that are highly connected,x offering an overview on the effectiveness of every reasoner’s handling of long iterative chains. RAND-1k yields a small
+output, with only approximately 12000 facts being emitted. It does
+not pose a challenge to any reasoner. RMAT-1k on the other hand,
+in spite of being ten times bigger, producs over 25x more facts with
+certain simple paths being thousands of edges long. This causes
+a large amount of timestamp flux in differential dataflow, due to
+too-fine-grained difference tracking. Soufflé shines in this situation,
+with rematerialization reigning over all update sizes aside from 1%
+of less.
+
+5.2
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+Peak memory usage comparison.
+
+In this subsection we compare the maximum resident memory set
+during full materialization. Table 5 presents the maximum resident
+memory set for each of the methods and programs across different
+datasets. Memory usage is presented in Mbs. LUBM1 takes up 20
+
+Dataset
+LUBM1
+RAND-1k
+RMAT-1k
+
+Program
+rhoDF
+owl2rl
+tc
+tc
+
+Diff
+488
+446
+90
+5492
+
+Chibi
+576
+6149
+41
+1409
+
+Relational
+421
+6840
+13
+1362
+
+Souffle
+30
+20
+20
+20
+
+Mbs of disk space, RAND-1k and RMAT-1k, respectively, 0.10Mbs
+and 1 Mb.
+Soufflé consistently shows the lowest memory usage, highlighting the cost of incrementalization. It is at two times more memory efficient than all others, up to 25 times in RMAT. Diff’s poor
+handling of highly incremental scenarios is furthered by RMAT’s
+memory consumption. Diff consumes 5000x more memory than
+the input size. We profiled that the difference set that stores substitutions starts to grow quadratically as the graph is traversed. We
+posit that this is expected behavior, necessary to continue ensuring
+that update times will remain linear. That techniques to reduce
+memory usage in DD are warranted.
+The most surprising result is OWL2RL, in which both Chibi
+and Relational’s peak memory usage is 10x higher than Diff’s.
+This is explained by the fact that Diff shares as much data as it is
+reasonable between rule executions. The other reasoners on the
+other hand, when executing the almost 100 rules independently of
+each other, will have all of their rule execution indexes and data be
+in memory possibly at the same time, hence having a much larger
+memory footprint.
+
+6
+
+Conclusion
+
+In this article we explored implementing an efficient datalog engine
+that uniformly handles additions and deletions with DD. We strayed
+from the state of the art by not translating a datalog program to relational algebra, but in directly interpreting it. In order to give precise
+semantics about our proposal, we outlined it as a non-incremental
+DBSP circuit, with the premise being that implementing it with
+DD’s rust library will yield its incremental version.
+Compared to the other reasoners that handled updates through
+delete-rederive, or with rematerialization in the case of Souffle,
+results showed that Diff was the only reasoner to exhibit uniform
+performance across updates, while using less memory than traditional methods. Relative to Souffle however, it used in the best
+case 2x more memory, and up to 500x more in the worst case. This
+highlighted the cost of DD, proved itself to being prohibitive in
+highly iterative scenarios.
+We conclude that our contributions provide further evidence
+that DD is a promising platform for datalog.
+This work could be expanded in multiple directions, as in supporting expressive variants of datalog, and in making it distributed,
+which is already supposed by DD’s underlying distribution logic,
+Timely Dataflow[17].
+
+References
+[1] 2023 [cited 2023 Oct 08]. Differential Dataflow Implementation Github Repository
+[Internet]. https://github.com/TimelyDataflow/differential-dataflow
+[2] Martín Abadi, Frank McSherry, and Gordon Plotkin. 2015. Foundations of Differential Dataflow. 71–83. doi:10.1007/978-3-662-46678-0_5
+
+AICCC 2023, December 16–18, 2023, Kyoto, Japan
+
+[3] Dean T. Allemang and James A. Hendler. 2011. Semantic Web for the Working
+Ontologist - Effective Modeling in RDFS and OWL, Second Edition.
+[4] David A. Bader and Kamesh Madduri. 2006. GTgraph : A Synthetic Graph
+Generator Suite.
+[5] Mihai Budiu, Frank McSherry, Leonid Ryzhyk, and Val Tannen. 2022. DBSP:
+Automatic Incremental View Maintenance for Rich Query Languages. Proc. VLDB
+Endow. 16 (2022), 1601–1614.
+[6] Daniel S. Butvinik. 2020. Online Machine Learning: An Introduction. https:
+//api.semanticscholar.org/CorpusID:235261920
+[7] Son Thanh Cao, Linh Anh Nguyen, and Andrzej Szałas. 2013. The Web Ontology
+Rule Language OWL 2 RL + and Its Extensions. Trans. Comput. Collect. Intell. 13
+(2013), 152–175. https://api.semanticscholar.org/CorpusID:30277887
+[8] Stefano Ceri, Georg Gottlob, and Letizia Tanca. 1989. What you Always Wanted to
+Know About Datalog (And Never Dared to Ask). Knowledge and Data Engineering,
+IEEE Transactions on 1 (04 1989), 146 – 166. doi:10.1109/69.43410
+[9] Benjamin N. Grosof, Ian Horrocks, Raphael Volz, and S. Decker. 2003. Description
+logic programs: combining logic programs with description logic. In The Web
+Conference.
+[10] Ashish Kumar Gupta and Inderpal Singh Mumick. 1999. Incremental Maintenance
+of Recursive Views: A Survey.
+[11] Muhammad Imran, Gábor E. Gévay, Jorge-Arnulfo Quiané-Ruiz, and Volker
+Markl. 2022. Fast datalog evaluation for batch and stream graph processing.
+World Wide Web 25 (2022), 971–1003.
+[12] Muhammad Imran, Gábor Gévay, and Volker Markl. 2020. Distributed Graph
+Analytics with Datalog Queries in Flink. 70–83. doi:10.1007/978-3-030-61133-0_6
+[13] Jakub Kotowski, François Bry, and Simon Brodt. 2011. Reasoning as Axioms
+Change - Incremental View Maintenance Reconsidered. In International Conference on Web Reasoning and Rule Systems. https://api.semanticscholar.org/
+CorpusID:17165711
+[14] Boris Motik, Yavor Nenov, Robert Piro, and Ian Horrocks. 2015. Incremental
+Update of Datalog Materialisation: the Backward/Forward Algorithm. In AAAI
+Conference on Artificial Intelligence.
+
+Bruno Rucy Carneiro Alves de Lima, Merlin Kramer, and Kalmer Apinis
+
+[15] Boris Motik, Yavor Nenov, Robert Piro, and Ian Horrocks. 2019. Maintenance
+of datalog materialisations revisited. Artif. Intell. 269 (2019), 76–136. https:
+//api.semanticscholar.org/CorpusID:62970849
+[16] Sergio Muñoz, Jorge Pérez, and Claudio Gutiérrez. 2009. Simple and Efficient
+Minimal RDFS. J. Web Semant. 7 (2009), 220–234. https://api.semanticscholar.
+org/CorpusID:9460781
+[17] Derek Gordon Murray, Frank McSherry, Rebecca Isaacs, Michael Isard, Paul
+Barham, and Martín Abadi. 2013. Naiad: a timely dataflow system. Proceedings
+of the Twenty-Fourth ACM Symposium on Operating Systems Principles (2013).
+[18] Aneta Poniszewska-Marańda and Ewa Czechowska. 2021. Kubernetes Cluster
+for Automating Software Production Environment. Sensors 21, 5 (2021). doi:10.
+3390/s21051910
+[19] Leonid Ryzhyk and Mihai Budiu. 2019. Differential Datalog. In Datalog.
+[20] Torin Sandall. 2023.
+https://www.openpolicyagent.org/docs/latest/policylanguage/. Accessed: 2023-22-09.
+[21] Torin Sandall. 2023. https://github.com/open-policy-agent/opa. Accessed: 202211-04.
+[22] Bernhard Scholz, Herbert Jordan, Pavle Subotic, and Till Westmann. 2016. On
+fast large-scale program analysis in Datalog. Proceedings of the 25th International
+Conference on Compiler Construction (2016).
+[23] Alexander Shkapsky, Mohan Yang, Matteo Interlandi, Hsuan Chiu, Tyson Condie,
+and Carlo Zaniolo. 2016. Big Data Analytics with Datalog Queries on Spark.
+Proceedings. ACM-Sigmod International Conference on Management of Data 2016,
+1135–1149. doi:10.1145/2882903.2915229
+[24] Tamás Szabó, Sebastian Erdweg, and Gábor Bergmann. 2021. Incremental wholeprogram analysis in Datalog with lattices. Proceedings of the 42nd ACM SIGPLAN
+International Conference on Programming Language Design and Implementation
+(2021). https://api.semanticscholar.org/CorpusID:235474488
+[25] Jianqiao Zhu, Zuyu Zhang, Aws Albarghouthi, Paraschos Koutris, and Jignesh
+Patel. 2018. Scaling-Up In-Memory Datalog Processing: Observations and Techniques. (12 2018).
+
+

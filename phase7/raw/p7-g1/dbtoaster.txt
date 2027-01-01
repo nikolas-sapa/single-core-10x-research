@@ -1,0 +1,808 @@
+DBToaster
+
+Higher-Order Delta Processing for
+Dynamic, Frequently Fresh Views
+Yanif Ahmad
+Oliver Kennedy
+Christoph Koch
+Milos Nikolic
+
+Johns Hopkins
+EPFL University at Buffalo
+EPFL
+EPFL
+
+1
+Thursday, August 30, 12
+
+1
+
+Realtime Monitoring Programs…
+…Monitor The State of the World
+…React to Conditions in that State
+
+2
+Thursday, August 30, 12
+
+2
+
+Realtime Monitoring Programs are Everywhere
+
+3
+Thursday, August 30, 12
+
+3
+
+Realtime Analytics
+
+Network Monitoring
+
+Algorithmic Trading
+
+Policy Monitoring
+
+Clickstream Analysis
+4
+
+Thursday, August 30, 12
+
+4
+
+Monitoring Programs
+
+5
+Thursday, August 30, 12
+
+5
+
+Monitoring Programs
+
+Javac
+
+Problem: People write monitoring programs by hand
+5
+Thursday, August 30, 12
+
+5
+
+Monitoring Programs
+
+View
+
+Javac
+
+Problem: People write monitoring programs by hand
+5
+Thursday, August 30, 12
+
+5
+
+Monitoring Programs
+View
+
+6
+Thursday, August 30, 12
+
+6
+
+Monitoring Programs
+View
+
+•
+
+An Aggregate Representation of the State of the World
+
+•
+
+Maintained in Realtime as the State of the World Changes
+
+•
+
+Needs to React to Changes In the World Quickly
+Not just Views
+Frequently Fresh Views
+6
+
+Thursday, August 30, 12
+
+6
+
+Monitoring Programs
+
+View
+
+Javac
+
+7
+Thursday, August 30, 12
+
+7
+
+Monitoring Programs
+
+View
+
+Javac
+
+(The Current State of the Art)
+7
+Thursday, August 30, 12
+
+7
+
+Monitoring Programs
+
+Javac
+Spec
+
+Embedded SQL
+8
+Thursday, August 30, 12
+
+8
+
+Monitoring Programs
+Javac
+
+Spec
+
+9
+Thursday, August 30, 12
+
+9
+
+Monitoring Programs
+Javac
+
+Spec
+
+View
+
+The DBToaster Compiler
+9
+
+Thursday, August 30, 12
+
+9
+
+The Viewlet Transform
+
+10
+Thursday, August 30, 12
+
+10
+
+The Viewlet Transform
+Use Auxiliary Views to Speed Up View Maintenance
+
+10
+Thursday, August 30, 12
+
+10
+
+The Viewlet Transform
+Use Auxiliary Views to Speed Up View Maintenance
+
+The Delta of a Query Can Be Materialized!
+
+10
+Thursday, August 30, 12
+
+10
+
+The Viewlet Transform
+SELECT SUM(R.A * S.C)
+FROM
+R, S
+WHERE R.B = S.B
+
+A Simple 2-Way Join Aggregate
+11
+Thursday, August 30, 12
+
+11
+
+The Viewlet Transform
+q[] := SELECT SUM(R.A * S.C)
+FROM
+R, S
+WHERE R.B = S.B
+
+A Simple 2-Way Join Aggregate
+11
+Thursday, August 30, 12
+
+11
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += SELECT SUM( ∂A * S.C)
+FROM
+S
+WHERE ∂B = S.B
+
+Materialize and Incrementally Maintain The Query
+12
+Thursday, August 30, 12
+
+12
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * SELECT SUM( S.C)
+FROM
+S
+WHERE ∂B = S.B
+
+(
+
+)
+
+Optimize
+13
+Thursday, August 30, 12
+
+13
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * SELECT SUM( S.C)
+FROM
+S
+WHERE ∂B = S.B
+
+(
+
+)
+
+Optimize
+13
+Thursday, August 30, 12
+
+13
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * SELECT S.B, SUM( S.C)
+FROM
+S
+GROUP BY S.B
+
+(
+
+)
+
+[ ∂B ]
+
+Optimize
+14
+Thursday, August 30, 12
+
+14
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * mR[ ∂B ]
+
+mR[B] := SELECT S.B, SUM( S.C)
+FROM
+S
+GROUP BY S.B
+Extract and Materialize The Delta View
+15
+Thursday, August 30, 12
+
+15
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * mR[ ∂B ]
+A Hash Map (indexed by S.B)
+mR[B] := SELECT S.B, SUM( S.C)
+FROM
+S
+GROUP BY S.B
+Extract and Materialize The Delta View
+15
+Thursday, August 30, 12
+
+15
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * mR[ ∂B ]
+ON +S(∂B, ∂C):
+mR[B] += SELECT ∂B, SUM( ∂C)
+
+Incrementally Maintain The Delta View
+16
+Thursday, August 30, 12
+
+16
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * mR[ ∂B ]
+ON +S(∂B, ∂C):
+mR[ ∂B] += ∂C
+
+Optimize
+17
+Thursday, August 30, 12
+
+17
+
+The Viewlet Transform
+ON +R(∂A, ∂B):
+q[] += ∂A * mR[ ∂B ]
+mS[ ∂B] += ∂A
+ON +S(∂B, ∂C):
+mR[ ∂B] += ∂C
+q[] += ∂C * mS[ ∂B ]
+Repeat for the Other Deltas of the Query
+18
+Thursday, August 30, 12
+
+18
+
+The Viewlet Transform
+
+19
+Thursday, August 30, 12
+
+19
+
+The Viewlet Transform
+• Take the Deltas
+• Optimize and Materialize Them
+• Take the Deltas
+• Optimize and Materialize Them
+• ...
+19
+Thursday, August 30, 12
+
+19
+
+The Viewlet Transform
+• Take the Deltas
+• Optimize and Materialize Them
+• Take the Deltas
+• Optimize and Materialize Them
+• ...
+19
+Thursday, August 30, 12
+
+19
+
+Performance
+(and how we got there)
+
+20
+Thursday, August 30, 12
+
+20
+
+• TPC-H Workload
+• Simulated Realtime Data Warehouse
+• Update Stream Derived from TPC-H Gen
+• Financial Benchmark
+• 24 hr Trace for an Actively Traded Stock.
+21
+Thursday, August 30, 12
+
+21
+
+TPCH: Q3
+Refresh Rate
+Refresh Rate (tuples/sec)
+
+(3-Way Join)
+
+40,000
+30,000
+20,000
+10,000
+0
+
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+0.9
+
+1.0
+
+Fraction of Trace Completed
+Naive Re-evaluation
+
+Traditional IVM
+
+DBToaster
+
+22
+Thursday, August 30, 12
+
+22
+
+TPCH: Q3
+Customer
+
+Lineitem
+Orders
+
+CustID
+
+OrderID
+
+23
+Thursday, August 30, 12
+
+23
+
+TPCH: Q3
+Customer
+
+Lineitem
+
+CustID
+
+OrderID
+
+The Δ for Orders
+23
+Thursday, August 30, 12
+
+23
+
+TPCH: Q3
+Materialize Each Separately
+Customer
+
+Lineitem
+
+CustID
+
+OrderID
+
+The Δ for Orders
+23
+Thursday, August 30, 12
+
+23
+
+Financial:VWAP
+Refresh Rate
+
+Refresh Rate (tuples/sec)
+
+(Self-join with Inequalitities)
+4,000
+3,000
+2,000
+1,000
+0
+
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+0.9
+
+1.0
+
+Fraction of Trace Completed
+Naive Re-evaluation
+
+Traditional IVM
+
+DBToaster
+
+24
+Thursday, August 30, 12
+
+24
+
+Financial:VWAP
+ON +BIDS(..., ∂price, ...)
+q[] += SELECT ...
+FROM BIDS b2
+WHERE ∂price > b2.price
+
+25
+Thursday, August 30, 12
+
+25
+
+Financial:VWAP
+ON +BIDS(..., ∂price, ...)
+q[] += mB[ ∂price ]
+
+mB[ ∂price ] := SELECT ...
+FROM BIDS b2
+WHERE ∂price > b2.price
+Option 1: Create a Cache (best for VWAP)
+26
+Thursday, August 30, 12
+
+26
+
+Financial:VWAP
+ON +BIDS(..., ∂price, ...)
+q[] += SELECT ...
+FROM mB[]
+WHERE ∂price > b2.price
+mB[] := SELECT ...
+FROM BIDS b2
+
+Option 2: Defer Conditions Over Unsafe Variables
+27
+Thursday, August 30, 12
+
+27
+
+Financial: Pricespread
+Refresh Rate
+
+Refresh Rate (tuples/sec)
+
+(Cross Product ‘variance’ Computation)
+40,000
+30,000
+20,000
+10,000
+0
+
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+0.9
+
+1.0
+
+Fraction of Trace Completed
+Naive Re-evaluation
+
+Traditional IVM
+
+DBToaster
+
+28
+Thursday, August 30, 12
+
+28
+
+Financial: Pricespread
+
+• 2-way Cross-Product with Nested Aggregates
+• IVM can’t do better than Repeated re-evaluation.
+• DBToaster wins on Data Representation Trickery!
+
+29
+Thursday, August 30, 12
+
+29
+
+Financial: Pricespread
+Sum <>; (R.A-S.B) (R ⋈ S)
+
+30
+Thursday, August 30, 12
+
+30
+
+Financial: Pricespread
+Sum <>; (R.A-S.B) (R ⋈ S)
+Sum <>; R.A (R ⋈ S) U Sum <>; -S.B (R ⋈ S)
+
+30
+Thursday, August 30, 12
+
+30
+
+Financial: Pricespread
+Sum <>; (R.A-S.B) (R ⋈ S)
+Sum <>; R.A (R ⋈ S) U Sum <>; -S.B (R ⋈ S)
+Sum<>; R.A(R) ⋈ Sum<>; 1(S)
+U
+Sum<>; 1(R) ⋈ Sum<>; S.B(S)
+30
+Thursday, August 30, 12
+
+30
+
+DBToaster vs Commercial Engines
+Refresh Rate (tuples/sec)
+
+DB X
+
+SP Y
+
+DBToaster
+
+1000000
+100000
+10000
+1000
+100
+10
+1
+
+Q3
+
+Q11 Q17 Q18 Q22 SSB4 BSV
+
+TPC-H Schema
+
+BSP AXF PSP MST VWAP
+
+Financial Benchmark
+31
+
+Thursday, August 30, 12
+
+31
+
+DBToaster vs Commercial Engines
+Refresh Rate (tuples/sec)
+
+DB X
+
+SP Y
+
+DBToaster
+
+1000000
+100000
+10000
+1000
+100
+10
+1
+
+Q3
+
+Q11 Q17 Q18 Q22 SSB4 BSV
+
+BSP AXF PSP MST VWAP
+
+DBToaster is consistently 3 OOM better!
+31
+Thursday, August 30, 12
+
+31
+
+Limitations of
+Commercial Systems
+• OLTP IVM is not designed for aggregating
+Low-Latency/Single-Tuple Updates.
+
+• OLTP IVM doesn’t support our full query
+workload.
+
+• Stream Processors are not designed for
+rapidly changing long-lived data.
+
+32
+Thursday, August 30, 12
+
+32
+
+Limitations of
+Commercial Systems
+• OLTP IVM is not designed for aggregating
+Low-Latency/Single-Tuple Updates.
+
+• OLTP IVM doesn’t support our full query
+workload.
+
+• Stream Processors are not designed for
+rapidly changing long-lived data.
+
+DBToaster opens entirely new application domains!
+32
+Thursday, August 30, 12
+
+32
+
+Conclusions
+• The Viewlet Transform generates auxiliary
+
+views that make incremental maintenance fast.
+
+• Materializing only part of an auxilliary view can
+sometimes be faster.
+
+• DBToaster is commonly 3 OoM faster than
+Commercial Systems.
+
+33
+Thursday, August 30, 12
+
+33
+
+Conclusions
+• The Viewlet Transform generates auxiliary
+
+views that make incremental maintenance fast.
+
+• Materializing only part of an auxilliary view can
+sometimes be faster.
+
+• DBToaster is commonly 3 OoM faster than
+Commercial Systems.
+
+Download Now: http://www.dbtoaster.org
+33
+Thursday, August 30, 12
+
+33
+
+Thanks!
+Oliver Kennedy
+
+Yanif Ahmad
+
+Daniel Lupei
+
+Christoph Koch
+
+Milos Nikolic
+
+Amir Shaikhha
+
+Andres Nötzli
+
+?
+
+?
+
+Download Now: http://www.dbtoaster.org
+34
+Thursday, August 30, 12
+
+34
+
+

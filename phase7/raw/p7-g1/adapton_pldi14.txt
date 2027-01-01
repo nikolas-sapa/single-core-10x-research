@@ -1,0 +1,1983 @@
+tifact *
+* Complete
+
+* Consi
+
+se
+eu
+
+cu m
+e
+
+* Easy to
+ed
+R
+nt
+
+alu
+
+*
+
+ll
+We
+
+st
+
+t
+en
+
+*
+
+PLDI *
+
+Ar
+
+*
+AECDo Ev
+
+A DAPTON: Composable, DemandDriven Incremental Computation
+
+at e d
+
+Matthew A. Hammer, Khoo Yit Phang, Michael Hicks, and Jeffrey S. Foster
+University of Maryland, College Park, USA
+
+Abstract
+Many researchers have proposed programming languages that support incremental computation (IC), which allows programs to be
+efficiently re-executed after a small change to the input. However,
+existing implementations of such languages have two important
+drawbacks. First, recomputation is oblivious to specific demands
+on the program output; that is, if a program input changes, all dependencies will be recomputed, even if an observer no longer requires certain outputs. Second, programs are made incremental as
+a unit, with little or no support for reusing results outside of their
+original context, e.g., when reordered.
+To address these problems, we present λcdd
+ic , a core calculus
+that applies a demand-driven semantics to incremental computation, tracking changes in a hierarchical fashion in a novel demanded
+computation graph. λcdd
+ic also formalizes an explicit separation between inner, incremental computations and outer observers. This
+combination ensures λcdd
+ic programs only recompute computations
+as demanded by observers, and allows inner computations to be
+reused more liberally. We present A DAPTON, an OCaml library
+implementing λcdd
+ic . We evaluated A DAPTON on a range of benchmarks, and found that it provides reliable speedups, and in many
+cases dramatically outperforms state-of-the-art IC approaches.
+
+38], and has even been used to address open problems, e.g., in
+computational geometry [7].
+IC systems work by recording traces of computations and then
+reusing portions of those traces as inputs change. Unfortunately,
+prior IC approaches have two major limitations in trace reuse. First,
+because traditional IC imposes a total ordering on traces (typically,
+because of reliance on the Dietz-Sleator order-maintenance data
+structure [9, 15]), several straightforward kinds of reuse are impossible. For example, consider using IC to implement a spreadsheet,
+so that visible formulae are minimally recomputed as spreadsheet
+cells are changed, hidden, and shown. Traditional IC omits three
+common reuse patterns:
+• Sharing, in which a computation is used in different contexts,
+
+e.g., F(A1..A100) appears as a subformula in two different
+computations or cells. Previous IC systems would recompute
+the second F(A1..A100) rather than reuse the previous result.
+• Swapping, in which the order of subcomputations is changed,
+
+e.g., changing F(A1..A100) + F(B1..B100) to F(B1..B100) ∗
+F(A1..A100). Previous IC systems would recompute F(A1..
+A100) or F(B1..B100) due to their reliance on a total ordering.
+• Switching, in which computations are toggled back and forth,
+
+Categories and Subject Descriptors D.3.1 [Programming Languages]: Formal Definitions and Theory; D.3.3 [Programming
+Languages]: Language Constructs and Features; F.3.2 [Logics
+and Meanings of Programs]: Semantics of Programming Languages
+
+e.g., a computation of F(A1..A50) is replaced by F(A51..A100),
+which is then replaced by F(A1..A100). Previous IC systems
+would recompute the F(A1..A50) results from scratch, even if
+that subcomputation could be reused.
+
+Keywords laziness, thunks, call-by-push-value (CBPV), demanded
+computation graph (DCG) incremental computation, self-adjusting
+computation
+
+A second major problem with prior IC approaches is that they are
+ill-suited to interactive computations, because they are inherently
+eager. When an input value is changed, all values derived from
+that input are updated. But in many interaction scenarios, users
+may not need such updates. For example, suppose cell S!B1 on
+spreadsheet S contains F(T !A1..T !A100); here S!Ai refers to cell
+Ai in spreadsheet S. Now suppose the user hides S and switches
+to T to edit A1 and other cells. Then there is no need to update
+S!B1 until the user switches back to S to display it. Yet standard IC
+recomputes dependencies on each change, regardless of demand.
+In this paper, we introduce A DAPTON, a new IC approach realized in a functional programming language, that addresses the
+limitations discussed above. The key insight behind A DAPTON is
+to combine traditional IC-style reuse with a mechanism for memoizing thunks, as in lazy computation. In A DAPTON, updates to mutable ref cells signal the potential need for recomputation, but such
+recomputation is delayed until thunk s accessing cells’ dependents
+are force d. Under the hood, both ref s and thunk s are implemented
+almost identically using a demanded computation graph (DCG).
+The DCG captures the partial order of which computation’s results are used in which other computations. As a result, A DAP TON provides very efficient support of the sharing, swapping, and
+switching patterns, since partial computations can be reused more
+
+1.
+
+Introduction
+
+Incremental computation (IC), a.k.a. self-adjusting computation, is
+a technique for efficiently recomputing a function after making a
+small change to its input. In recent years, researchers have shown
+that for certain algorithms, inputs, and classes of input changes, IC
+delivers large, even asymptotic speed-ups over full reevaluation [5,
+6]. IC has been developed in many different settings [11, 18, 20,
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than the
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission
+and/or a fee. Request permissions from permissions@acm.org.
+PLDI 2014, June 09–11 2014, Edinburgh, United Kingdom.
+Copyright is held by the owner/author(s). Publication rights licensed to ACM.
+ACM 978-1-4503-2784-8/14/06. . . $15.00.
+http://dx.doi.org/10.1145/2594291.2594324
+
+effectively. A DAPTON’s laziness avoids recomputing undemanded
+values. (Section 2 gives a high-level overview of A DAPTON.)
+We formalize A DAPTON as the core calculus λcdd
+ic . Following Levy’s call-by-push-value calculus [28], λcdd
+ic includes explicit
+thunk and force primitives, to make laziness apparent in the language, and adds ref , get , and set to model changeable state. A key
+feature of λcdd
+ic , and of A DAPTON , is that it explicitly separates inner computations—which may read but not write ref s—from outer
+computations, which can allocate and mutate ref s and thus potentially precipitate change propagation. We should note that, to our
+knowledge, this clear inner/outer separation is absent from previous treatments of IC. (Section 3 presents λcdd
+ic .)
+We formalize an incremental semantics for λcdd
+ic that captures
+the notion of prior knowledge, which consists of the demanded
+computation traces of prior computations. This semantics declaratively specifies the process of reusing traces from prior knowledge by (locally) patching their inconsistencies. We prove that the
+patching process is sound in that patched results will match what
+(re)computation from scratch would have produced. (Section 4.1
+presents our incremental semantics.)
+We have implemented A DAPTON as an OCaml library (Section 5). We compared A DAPTON’s performance against that of a
+traditional IC system using a range of standard subject programs
+from the IC literature, e.g., map, filter, sort, etc. We created microbenchmarks that invoke these programs with varying levels of demand (e.g., demand a single element vs. all elements) and with
+varying change patterns (e.g., swapping and switching).
+Our results show that A DAPTON greatly outperforms traditional
+IC for lazy interactions: where traditional IC gets 2× to 20×
+speedups over naive recomputation, A DAPTON gets 7× to 2000×
+speedups. For one program ( mergesort ), traditional IC actually
+incurs a 6.5× slowdown, whereas A DAPTON provides a 300×
+speedup. A DAPTON provides similarly significant speedups on the
+switching and swapping patterns, whereas traditional IC often incurs substantial (4× to 500×) slowdowns. A DAPTON does not perform as well as traditional IC when all output is demanded—it can
+be 1.5× to 3.5× slower—but still achieves a significant speedup
+over naive recomputation.
+As a more practical measure of A DAPTON’s utility, we developed the A DAPTON SpreadSheet (AS2 ), which uses A DAPTON as
+its recomputation engine. We found that A DAPTON successfully incrementalized the (stateless) specification for formulae evaluation;
+a pair of simple benchmarks showed speedups of up to 20× compared to naive recomputation. On the same benchmarks classic IC
+techniques performed poorly, always resulting in a slowdown (up
+to 100×). (Section 6 presents our experimental results.)
+While most prior work on IC requires a total ordering of events,
+which compromises reuse, Ley-Wild et al. have recently studied
+non-monotonic changes [29, 31]. Non-monotonic IC supports the
+swapping pattern mentioned above, but does not support sharing
+or switching. Moreover, non-monotonic IC has never been implemented, and is (in our opinion) far more complicated than A DAP TON . An increasingly popular computational paradigm related to
+IC is functional-reactive programming (FRP) [13, 14, 26]. FRP provides some reuse of computations under a changing signal, but is
+more specialized than A DAPTON (and IC in general). We have implemented an FRP library using A DAPTON; for space reasons we
+relegate discussion of it to our supplemental technical report [21].
+(Section 7 compares to IC, non-monotonic IC, and FRP in detail.)
+In sum, we believe that A DAPTON offers a compellingly
+simple, yet general approach for programming incremental, interactive computation. Our A DAPTON OCaml library, microbenchmarks, and AS2 are freely available at http://www.cs.umd.
+edu/projects/PL/adapton. Proofs for theorems stated in the paper are available in our supplemental technical report [21].
+
+2.
+
+Overview of A DAPTON
+
+We illustrate how A DAPTON works using a simple example inspired by a typical user interaction with a spreadsheet. A DAPTON’s
+programming model is based on an ML-like language with explicit
+primitives for thunks and mutable state, where changes to the latter
+eventually propagate to update previous results.
+Consider the following toy language for formulae in spreadsheet
+cells:
+type c e l l
+= M formula
+and formula = Num of i n t | Plus of c e l l × c e l l
+
+Values of type cell are formula addresses, i.e., mutable references
+containing a cell formula. Here the M constructor (for “mutable”)
+is equivalent to ref type constructor in ML. A formula consists of
+either an integer (Num) or the sum of two other cells ( Plus ).
+We begin by building an initial expression tree, illustrated to
+the right of the code below. Note that, since it is not otherwise
+indicated, all of this code runs at the outer layer, hence it is allowed
+to allocate new memory:
+l e t n1 :
+l e t n2 :
+l e t n3 :
+l e t p1 :
+l e t p2 :
+
+c e l l = r e f Num 1 in
+c e l l = r e f Num 2 in
+c e l l = r e f Num 3 in
+c e l l = r e f Plus n1 n2 in
+c e l l = r e f Plus p1 n3 in · · ·
+
+p2
+
++
++
+
+1
+
+3
+2
+
+Given a cell of interest, we can evaluate it using the obvious
+interpreter with a few extra calls for reuse:
+eval : c e l l → U i n t
+eval c = thunk ( inner ( case get c of
+| Num x
+⇒ x
+| Plus c1 c2 ⇒ force ( eval c1) + force ( eval c2) ) )
+
+Here thunk creates a suspended computation, which is typed by the
+U constructor, e.g., U int is equivalent to unit → int . Thunks are
+demanded by calling force , as in the recursive calls to eval . The
+body of the thunk is an expression wrapped in inner , indicating
+that expression occurs at the inner layer. Inner layer computations
+may only read ref cells—e.g., via the call to get above—and not
+allocate or change them. This restriction enables inner computations to be incrementally reused. Thus, in this example, each nested
+call to eval is a computation that can be updated and/or its results
+reused when ref s are modified at the outer layer. To illustrate how
+changes are made and propagated, consider the code shown at the
+top of Figure 1. Although written as a block of code, we envision
+the user entering this code a line at a time at an interactive top level.
+On lines 1 and 2, the user calls eval to produce a thunk that, when
+forced, will compute the values of p1 and p2, respectively. Then
+on lines 3 and 4, the user forces evaluation and displays the result
+using a function
+display : U i n t → unit
+
+(∗ force arg and display i t ∗)
+
+(In this example the user refreshes the display manually, rather than
+having it update automatically, to illustrate varying demand.) The
+computation on line 3 evaluates the formula of cell p1, which recursively forces the (trivial) evaluation of leaf cells n1 and n2. Next,
+line 4 computes the value of p2. Since p2 has p1 as a subexpression,
+we would like to reuse the prior computation of p1. A DAPTON accomplishes this reuse via demanded computation graphs (DCGs).
+Sharing. In A DAPTON, DCGs operate behind the scenes by
+recording inner layer computations. Figure 1a shows the DCG after
+evaluating line 4. Lines 1 and 2 only create thunks and otherwise
+do no computation, and line 3 essentially creates what is the left
+side of Figure 1a. We depict DCGs growing from the bottom of
+the INNER line upwards. We use a dotted line to identify operations performed at the outer layer that affect the inner layer graph,
+and color graph edges when they are touched as the result of that
+operation; edges are shown in blue when created or refreshed, and
+
+1
+2
+3
+4
+5
+6
+7
+8
+
+memo-matches the result of eval p1 previously computed when t1
+was forced on line 3; memo-matched expressions are depicted with
+a gray background. Prior IC implementations would not be able to
+reuse t2 ’s result in this manner because they enforce a monolithic,
+total order of events; in this case we are reusing (i.e., sharing) a
+previous computation in the event history.
+
+l e t t1 : U i n t = eval p1 in
+l e t t2 : U i n t = eval p2 in
+display t1 ;
+(∗ demands ( eval p1) ∗)
+display t2 ;
+(∗ memo matches ( eval p1) ∗)
+set n1 ← Num 5;
+(∗ mutate l e a f value ∗)
+display t1 ;
+(∗ does not re−eval p2 ∗)
+set p2 ← Plus n3 p1 ;
+(∗ swaps operand c e l l s ∗)
+display t2 ;
+(∗ memo matches twice ∗)
+n1
+
+n2
+
+get
+
+get
+
+Graph features
+
+n3
+
+thunk
+
+get
+
+p1
+
+ref
+dirty
+
+p2
+eval n1
+get
+
+eval n2
+force
+
+force
+
+eval n3
+get
+
+t1
+
+IC actions
+
+force
+
+memo match
+
+eval p2
+
+constructed/
+refreshed
+
+t2
+
+eval p1
+force
+
+INNER
+
+Dirtying and lazy change propagation Next, on line 5, the user
+decides to change the value of leaf n1, and on line 6, they demand and display the updated result. Since a ref cell changed, the
+memoized thunk valuations may be inconsistent, and hence A DAP TON needs to repair the computation. Figure 1b shows how this
+repair and recomputation is done via the DCG. When the outer
+layer mutates the ref on line 5, A DAPTON performs dirtying to
+mark nodes and edges that may need recomputation. As shown in
+the figure, A DAPTON traverses the graph from the mutated node
+downwards, dirtying the nodes and edges that (transitively) depend on the changed reference cell n1 (viz., the thunks for eval n1
+and eval p1). When the outer layer demands a computation on line
+6, A DAPTON performs propagation by selectively traversing dirty
+nodes and edges from the bottom upwards and left to right, repairing dirty graph components by reevaluating dirty thunk nodes,
+which in turn replace their graph components with up-to-date versions; in the figure, the refreshed nodes/edges are in blue. Importantly, this traversal order reflects evaluation (and demand) order,
+allowing change propagation to lazily avoid repair to components
+not currently under demand. In this example, line 6 re-demands the
+first result for t1 but since there is no demand of t2 , A DAPTON
+does not recompute its value.
+
+OUTER
+
+line 4
+
+force
+
+(a) Sharing
+n1
+
+n2
+
+p1
+
+INNER
+OUTER
+
+n3
+
+p2
+
+n1
+
+n2
+
+n3
+
+p1
+
+t1
+
+t2
+
+set
+
+line 5
+
+p2
+
+t2
+
+t1
+
+Swapping. Next, on line 7, the outer layer updates p2 by swapping its two subcomponents. This kind of structural change defeats
+traditional IC reuse, but DCGs support it naturally. In the figure,
+we can see that the outer layer update on line 7 dirties an additional
+node and edge. Then line 8 demands the result t2 , which initiates
+propagation to recompute the thunk eval p2. As shown in the figure, propagation is able to memo-match eval p1 (as in the original
+computation) and eval n3, even though they occur in a different
+order.
+
+line 6
+
+force
+
+(b) Dirtying and lazy change propagation
+n1
+
+p1
+
+n2
+
+n3
+
+p2
+
+n2
+
+p1
+t2
+
+t1
+
+INNER
+OUTER
+
+n1
+
+n3
+
+p2
+
+Switching. Finally, suppose the user updates expression p1 but
+then changes her mind and switches it back:
+
+t2
+
+t1
+
+9
+10
+
+set
+
+line 7
+
+force
+
+line 8
+
+(c) Swapping
+
+Figure 1: Spreadsheet example.
+
+pink when they are dirtied. Rather than draw outer layer edges for
+n1, t1 , p2, etc. to their respective nodes, we write the names in the
+nodes themselves, to avoid clutter.
+Each node in the DCG corresponds to a reference cell (depicted
+as a square) or a thunk (depicted as a circle). Edges that target reference cells are produced by get operations, and edges that target
+thunks are produced by force operations. Though not shown in the
+figure, each thunk node records a (suspended) expression and, once
+forced, its valuation; each reference node records the reference address and its content. Thunk nodes may have outgoing edges, where
+the leftmost edge was created first and the rightmost last. In the figure, the leftmost edge from t2 goes to p2 because t2 is the result
+of eval p2, which calls get on its argument. The rightmost edge
+corresponds to the forced recursive eval call that gets n3. One key
+feature of A DAPTON is that it tries to memo-match previously computed results whenever possible. Here, the middle edge out of t2
+
+set p1 ← Num 4;
+display t2 ;
+set p1 ← Plus n1 n2 ; display t2
+
+After line 9 the eval p1 thunk in the graph would be updated to
+point to a new thunk that evaluates Num 4, and would no longer
+point to the eval n1 and eval n2 thunks. However, these thunks
+are still available for reuse, and when the user switches back on
+line 10, the eval p1 thunk is restored to its original state, memomatching the previous eval n1 and eval n2 results. We call this
+pattern switching because it switches back to previously computed,
+but currently inactive, results; once again, traditional IC would fail
+to achieve reuse in this case.
+
+3.
+
+Core calculus
+
+We formalize A DAPTON as λcdd
+ic , a core calculus for incremental
+computation in a setting with lazy evaluation. λcdd
+is an extenic
+sion of Levy’s call-by-push-value (CBPV) calculus [27], which is
+a standard variant of the simply-typed lambda calculus with an explicit thunk primitive. It uses thunks as part of a mechanism to syntactically distinguish computations from values, and to make evaluation order syntactically explicit. λcdd
+ic adds reference cells to the
+CBPV core, along with notation for specifying inner- and outerlayer computations.
+As there exist standard translations from both call-by-value
+(CBV) and call-by-name (CBN) into CBPV, we intend λcdd
+ic to be
+
+in some sense canonical, regardless of whether the host language
+is lazy or eager. We give a translation from a CBV language variant
+of λcdd
+ic in the appendix of the supplemental technical report.
+3.1
+
+Values
+Comps
+
+x | () | (v1 , v2 ) | inji v | thunk e | a
+λx.e | e v | let x ← e1 in e2 | ret v
+| fix f .e | f | case (v, x1 .e1 , x2 .e2 )
+| split (v, x1 .x2 .e) | force` v | inner e
+
+::=
+::=
+
+v
+e
+
+Syntax, typing and basic semantics for λcdd
+ic
+
+The top of Figure 2 gives the formal syntax of λcdd
+ic , with new and/or
+specially-annotated features highlighted in yellow . Figure 3 gives
+λcdd
+ic ’s type system. As most of the type rules are standard we weave
+discussion of them into our presentation of the language.
+λcdd
+ic inherits most of its syntax from CBPV. Terms consist of
+value terms (written v) and computation terms (written e), which
+we alternatively call expressions. Types consist of value types
+(written A, B) and computation types (written C, D). Standard value
+types consist of those for unit values () (typed by 1), injective values inji v (typed as a sum A + B), pair values (v1 , v2 ) (typed as a
+product A × B) and thunk values thunk e (typed as a suspended
+computation U C).
+Standard computation types consist of functions (typed by arrow A → C, and introduced by λx.e), and value-producers (typed
+by connective F` A, and introduced by ret v). These two term
+forms are special in that they correspond to the two introduction
+forms for computation types, and also the two terminal computation forms, i.e., the possible results of computations.
+Other standard computation terms consist of function application (eliminates A → C), let binding (eliminates F` A), fixed point
+computations (fix f .e binds f recursively in its body e), pair splitting (eliminates A × B), case analysis (eliminates A + B), and thunk
+forcing (eliminates U C).
+Mutable stores and computation layers. The remaining (highlighted) forms are specific to λcdd
+ic ; they implement mutable stores
+and computation layers. Mutable (outer layer) stores S map addresses a to values v. Addresses a are values; they introduce the
+type connective M A , where A is the type of the value that they
+contain. The forms ref, get and set introduce, access and update
+store addresses, respectively.
+The two layers of a λcdd
+ic program, outer and inner, are ranged
+over by layer meta variable `. For informing the operational semantics and typing rules, layer annotations attach to force terms (viz.,
+force` v ) and the type connective for value-producing computations (viz., F` A). A term’s layer determines how it may interact
+with the store. Inner layer computations may read from the store, as
+per the typing rule T Y E- GET, while only outer layer computations
+may also allocate to it and mutate its contents, as enforced by typing
+rules T Y E- REF and T Y E- SET. As per type rule T Y E- INNER, inner
+layer computations e may be used in an outer context by applying
+the explicit coercion inner e ; the converse is not permitted. This
+rule employs the “layer coercion” function (C)` , defined in Figure 5, to enforce layer purity in a computation. It is also used to
+similar purpose in rules T Y E-I NNER and T Y E-F ORCE. The T Y EINNER rule employs the environment transformation |Γ |, which filters occurrences of recursive variables f from Γ , thus making the
+outer layer’s recursive functions unavailable to the inner layer.
+Operational Semantics. The basic reduction semantics for λcdd
+ic
+proves judgments of the form S1 ` e ⇓ S2 ; ẽ, read as “under S1 ,
+computation expression e reduces to terminal ẽ, producing store
+S2 .” For space reasons we omit the semantics; they can be found
+in the appendix of the supplemental technical report. Additionally,
+they can easily be recovered from the incremental semantics, given
+in the next section—where the incremental semantics uses a trace,
+the standard semantics uses a value that corresponds to the last
+element of the trace.
+
+| ref v | get v | set v1 ←v2
+Value types
+Comp. types
+Comp. layers
+Typing env.
+
+A, B
+C, D
+`
+Γ
+
+::=
+::=
+::=
+::=
+
+1|A+B|A×B|UC| MA
+A → C | F` A
+inner | outer
+ε | Γ, x:A | Γ, f :C | Γ, a:A
+
+Store
+Terminal comps
+
+S
+ẽ
+
+::=
+::=
+
+ε | S, a:v
+λx.e | ret v
+
+Figure 2: Values and computations: Term and type syntaxes.
+::=
+::=
+::=
+
+ε | K, T
+T1 ·T2 | t | ẽ
+forceeẽ [T] | getav
+
+Prior knowledge
+Traces
+Trace events
+
+K
+T
+t
+
+trm(T)
+
+trm(T1 ·T2 ) = trm(T2 )
+trm(forceeẽ [T]) = ẽ
+trm(getav ) = ret v
+trm(ẽ) = ẽ
+
+Figure 6: Traces and prior knowledge
+
+4.
+
+Incremental semantics
+
+In Figure 4, we give the incremental semantics of λcdd
+ic . It defines
+the reduction to traces judgment K; S1 ` e ⇓ S2 ; T, read as “under prior knowledge K and store S1 , expression e reduces to store
+S2 and trace T.” We refer to our traces as demanded computation
+traces (DCT) as they record what thunks and suspended expressions a computation has demanded; these are the analogue of the
+DCG presented in Section 2. Prior knowledge is simply a list of
+such traces. The first time we evaluate e we will have an empty
+store and no prior knowledge. As e evaluates, the traces of subcomputations will get added to the prior knowledge K under which
+subsequent sub-computations are evaluated. If the outer layer mutates the store, this knowledge may be used to support change propagation, written K; S ` T1 yprop T2 . The given rules are sound,
+but non-deterministic and non-algorithmic; a practical, deterministic algorithm is given in Section 5.2.
+4.1
+
+Trace structure and propagation semantics
+
+Prior knowledge and traces. Figure 6 defines our notions of prior
+knowledge and traces. Prior knowledge K consists of a list of traces
+from prior reductions. Traces T consist of sequences of trace events
+that end in a terminal expression. Trace events t record demanded
+computations. Traced events getav record the address a that was read
+and the value v to which it mapped. Traced events forceeẽ [T] record
+the thunk expression e that was forced, its terminal expression ẽ
+(i.e., the final term to which e originally reduced), and the trace
+T that was produced during its evaluation. Thus traces are hierarchical: trace events themselves contain traces which are locally
+consistent—there is no global ordering of all events. This allows
+change propagation to be more compositional, supporting, e.g.,
+the sharing, switching and swapping patterns shown in Figures 1a
+to 1c. DCTs are closely related to the DCGs shown and discussed
+in Section 2; the key difference between the two, as the names
+
+Γ `v:A
+
+(Under Γ , value v has value type A.)
+
+T Y V- VAR
+
+T Y V- INJ
+
+T Y V- UNIT
+
+Γ (x) = A
+Γ `x:A
+
+exists i in {1, 2}
+Γ ` v : Ai
+Γ ` inji v : A1 + A2
+
+Γ ` () : 1
+
+T Y V- PAIR
+
+T Y V- THUNK
+
+T Y V- REF
+
+Γ ` v1 : A1
+Γ ` v2 : A2
+Γ ` (v1 , v2 ) : A1 × A2
+
+Γ `e:C
+Γ ` thunk e : U C
+
+Γ ` a : MA
+
+Γ `e:C
+
+Γ (a) = A
+
+(Under Γ , expression e has computation type C.)
+
+T Y E- VAR
+
+T Y E- LAM
+
+T Y E- RET
+
+Γ (f ) = C
+Γ `f :C
+
+Γ, x:A ` e : C
+Γ ` λx.e : A → C
+
+Γ ` ret v : F` A
+
+T Y E- BIND
+
+T Y E- APP
+
+Γ `v:A
+
+T Y E- CASE
+
+T Y E- SPLIT
+
+Γ ` v : A1 + A2
+Γ, x1 :A1 ` e1 : C
+Γ, x2 :A2 ` e2 : C
+Γ ` case (v, x1 .e1 , x2 .e2 ) : C
+
+Γ ` v : A1 × A2
+Γ, x1 :A1 , x2 :A2 ` e : C
+Γ ` split (v, x1 .x2 .e) : C
+
+T Y E- FIX
+
+Γ, f :C ` e : C
+Γ ` fix f .e : C
+
+T Y E- GET
+
+T Y E- REF
+
+Γ, x:A ` e2 : (C)`
+
+Γ ` e1 : F` A
+
+Γ `e:A→C
+Γ `v:A
+Γ ` ev : C
+
+Γ ` let x ← e1 in e2 : (C)`
+
+T Y E- FORCE
+
+T Y E- INNER
+
+Γ ` v : U (C)`
+
+|Γ | ` e : (C)inner
+`
+
+Γ ` inner e : (C)`
+
+Γ ` force` v : (C)
+T Y E- SET
+
+Γ `v:A
+
+Γ `v: MA
+
+Γ ` ref v : Fouter M A
+
+Γ ` get v : F` A
+
+Γ ` v1 : M A
+
+Γ ` v2 : A
+
+Γ ` set v1 ←v2 : Fouter 1
+
+Figure 3: Typing semantics of λcdd
+ic
+
+K; S1 ` e ⇓ S2 ; T
+
+(Reduction to traces: “Under knowledge K and store S1 , e reduces, yielding S2 and trace T”.)
+I NCR - APP
+
+trm(T1 ) = λx.e2
+K; S1 ` e1 ⇓ S2 ; T1
+K, T1 ; S2 ` e2 [v/x] ⇓ S3 ; T2
+K; S1 ` e1 v ⇓ S3 ; T1 ·T2
+
+I NCR - TERM
+
+K; S ` ẽ ⇓ S; ẽ
+I NCR - CASE
+
+I NCR - BIND
+
+trm(T1 ) = ret v
+K; S1 ` e1 ⇓ S2 ; T1
+K, T1 ; S2 ` e2 [v/x] ⇓ S3 ; T2
+K; S1 ` let x ← e1 in e2 ⇓ S3 ; T1 ·T2
+
+I NCR - SPLIT
+
+K; S1 ` ei [v/xi ] ⇓ S2 ; T
+K; S1 ` case (inji v, x1 .e1 , x2 .e2 ) ⇓ S2 ; T
+
+I NCR - FIX
+
+K; S1 ` e[v1 /x1 ][v2 /x2 ] ⇓ S2 ; T
+K; S1 ` split ((v1 , v2 ), x1 .x2 .e) ⇓ S2 ; T
+
+K; S1 ` e[fix f .e/f ] ⇓ S2 ; T
+K; S1 ` fix f .e ⇓ S2 ; T
+
+I NCR - FORCE P ROP
+
+forceeẽ1 [T1 ] ∈ K
+K; S ` forceeẽ1 [T1 ] yprop forceeẽ2 [T2 ]
+
+I NCR - FORCE
+
+K; S1 ` e ⇓ S2 ; T
+
+trm(T) = ẽ
+
+K; S1 ` force` (thunk e) ⇓ S2 ; forceeẽ [T]
+
+I NCR - INNER
+
+K; S ` e ⇓ S; T
+
+K; S ` forceinner (thunk e) ⇓ S; forceeẽ2 [T2 ]
+I NCR - GET
+
+I NCR - REF
+
+a∈
+/ dom(S)
+
+S(a) = v
+
+K; S ` ref v ⇓ S, a:v; ret a
+
+K; S ` get a ⇓ S; getav
+
+K; S ` inner e ⇓ S; T
+
+I NCR - SET
+
+K; S ` set a ←v ⇓ S, a:v; ret ()
+
+Figure 4: Operational semantics of λcdd
+ic : Reduction (to traces), propagating incremental changes.
+
+(C)`
+
+( F`1 A)`2 = F`2 A
+
+Γ1 ` Γ2
+
+(Under Γ1 , context Γ2 is a consistent extension.)
+
+(A → C)` = A → (C)`
+
+E XT- CONS
+E XT- REFL
+
+Γ `Γ
+
+Γ1 ` Γ2
+a fresh for Γ2
+Γ1 ` Γ2 , a:A
+
+Γ ` S wf
+(Under Γ , store S is well-formed.)
+S WF - CONS
+
+S WF - EMP
+
+Γ ` ε wf
+Figure 5: Auxiliary typing judgements: Layer coercion, context extension and store typing.
+
+Γ ` S wf
+Γ ` a : MA
+Γ `v:A
+Γ ` S, a:v wf
+
+suggest, is that DCGs are graphs whereas DCTs are trees. Hence,
+DCTs do not explicitly represent the sharing found in DCGs, but
+are easier to define and reason about formally; a shared sub-graph
+in the DCG corresponds to a subtree in the DCT that is duplicated
+several times (one duplicate per use). Figure 6 also defines trm(T)
+as the rightmost element of trace T, i.e., its terminal element, equivalent to ẽ in the normal evaluation judgment. It also defines when
+prior knowledge is well-formed.
+Reduction to traces. Rules I NCR -A PP and I NCR -B IND are similar to a standard semantics, except that they use trm(T) to extract
+the lambda or return expression, respectively, and they add the trace
+T1 from the first sub-expression’s evaluation to the prior knowledge
+available to the second sub-expression. The traces produced from
+both are concatenated and returned from the entire computation.
+Rule I NCR -F ORCE produces a force event; notice that the expression e from the thunk annotates the event, along with the trace
+T and the terminal expression ẽ at its end. Rule I NCR -G ET similarly produces a get event with the expected annotations. Rules
+I NCR - TERM, I NCR - REF, and I NCR - SET all return the expected terminal expressions.
+Rule I NCR -F ORCE P ROP performs memoization of inner-layer
+forces by uses change propagation to repair the memoized trace.
+Importantly, we do not initiate change propagation at a set, and
+thus we delay change propagation until a computation’s result it is
+actually demanded. Rule I NCR -F ORCE P ROP non-deterministically
+chooses a prior trace of a force of the same expression e from K
+(that is, it chooses a memo match for the computation e) and
+recursively switches to the propagating judgement described below.
+The prior trace to choose as the memo match is the first of two nondeterministic decisions of the incremental semantics; the second
+concerns the propagating specification, below.
+Propagating changes by checking and patching. The change
+propagation judgment K; S ` T1 yprop T2 updates a trace T1 to
+be T2 according to knowledge K and the current store S.
+K; S ` T1 yprop T2
+
+(Change propagation)
+P ROP - PATCH
+K; S ` e ⇓ S 0 ; T 0
+
+P ROP - CHECKS
+√
+S`T
+K; S ` T yprop T
+
+patch
+
+T1 {e : T 0 } ; T2
+K, T 0 ; S ` T2 yprop T3
+K; S ` T1 yprop T3
+
+In the base case (rule P ROP - CHECKS), there are no changes
+remaining to propagate through the given trace, which is consistent
+with
+√ the given store, as determined by the checking judgment S `
+T
+(explained shortly). The recursive case (rule P ROP - PATCH)
+arbitrarily chooses an expression e and reduces it to a trace T 0
+under the current store S. (The choice of e is the second nondeterministic decision of this semantic specification.) This new
+subtrace is patched into the current trace according to the patching
+patch
+judgment T1 {e : T 0 } ; T2 . The patched trace T2 is processed
+recursively under prior knowledge expanded to include T 0 , until
+the trace is ultimately made consistent.
+√
+The checking judgement, written S ` T , ensures that a trace
+is consistent with a store.√
+C HECK - TRM
+C HECK - SEQ
+C HECK - FORCE
+C HECK - GET
+
+S ` ẽ
+√
+S ` T1 ·T2
+√
+e
+S ` forceẽ
+√[T]
+a
+S ` getv
+
+√
+√
+when S ` T1 and S ` T2 √
+when trm(T) = ẽ and S ` T
+when S(a) = v
+
+The interesting rules are C HECK - FORCE and C HECK - GET. The
+first checks that the terminal expression ẽ produced by each force is
+consistent with the one last observed and recorded in the trace; i.e.,
+it matches the terminal expression trm(T) of trace T. The second
+rule checks that the value retrieved from an address a is consistent
+with the current store.
+
+patch
+
+The patching judgement is written as T1 {e : T2 } ; T3 and read
+trace T1 with the new mapping of e to T2 results in (“patched”)
+trace T3 .
+patch
+
+ẽ{e : T2 } ; ẽ
+patch
+
+patch
+
+patch
+
+(T1 ·T2 ){e : T3 } ; T10 ·T20 when T1 {e : T3 } ; T10 , T2 {e : T3 } ; T20
+patch
+
+(forceeẽ [T1 ]){e : T2 } ; forceeẽ [T2 ]
+patch
+
+e
+
+e
+
+patch
+
+(forceẽ1 [T1 ]){e2 : T2 } ; forceẽ1 [T3 ] when T1 {e2 : T2 } ; T3 , e1 6= e2
+patch
+
+(getav ){e : T2 } ; getav
+
+Conceptually, patching a DCT T simulatenously replaces all occurrences of a forced thunk’s trace with an update-to-date version. The
+definition is above straightforward: All the rules are congruences
+except for the first force rule, which performs the actual patching.
+It substitutes the given trace for the existing trace of the forced
+expression in question, based on the syntactic equivalence of the
+forced expression e. This means that all force events whose forced
+computation is e will be updated “all at once,” simulating the sharing pattern of DCGs.
+In sum, the incremental semantics defined above is a declarative
+specification for an efficient implementation. Below, we prove that
+this specification is sound, in the sense that it always yields a result
+consistent with non-incremental evaluation. In the next section, we
+give an efficient algorithmic account of change propagation that
+conforms to this specification.
+Example. Figure 7 shows the traces for the program snippets in
+Figure 1 (in Section 2) as represented by the formal syntax of λcdd
+ic .
+We use two highlighting colors to indicate that a trace sub-structure
+is generated freshly or memo-matched from a previouslygenerated structure, via a use of rule I NCR - FORCE P ROP.
+4.2
+
+Meta theory of incremental semantics
+
+The following theorem says that trace-based runs under empty
+knowledge in the incremental semantics are equivalent to runs in
+the basic (non-incremental) semantics.
+Theorem 4.1 (Equivalence of blind evaluation).
+ε; S1 ` e ⇓ S2 ; T if and only if S1 ` e ⇓ S2 ; ẽ where ẽ = trm(T)
+Next, we introduce well-formed knowledge, defined as
+Γ ` K wf
+K WF - EMP
+
+Γ ` ε wf
+
+(Under Γ , knowledge K is well formed.)
+K WF - CONS
+
+Γ ` K wf Γ ` S1 wf ε; S1 ` e ⇓ S2 ; T
+Γ ` K, T wf
+
+We now state that the incremental semantics enjoys subject reduction.
+Theorem 4.2 (Subject reduction). Suppose that Γ ` K wf, Γ `
+S1 wf, Γ ` e : C, and K; S1 ` e ⇓ S2 ; T then there exists Γ 0 such
+that Γ ` Γ 0 , Γ 0 ` S2 wf, and Γ 0 ` trm(T) : C
+Finally, we state that the incremental semantics is sound: when
+seeded with (well-formed) prior knowledge, there exists a consistent run in the basic (non-incremental) semantics.
+Theorem 4.3 (Soundness). Suppose that Γ ` K wf and Γ ` S1 wf.
+Then K; S1 ` e ⇓ S2 ; T if and only if S1 ` e ⇓ S2 ; trm(T)
+This theorem establishes that every incremental reduction has
+a corresponding basic reduction, and vice versa. This correspondence establishes extensional consistency, i.e., the initial and final
+conditions of the runs are equivalent.
+
+Line
+3
+
+Command expression
+display t1
+
+Trace produced (where blue highlighting indicates fresh trace components, and grey highlighting indicates memo-matching).
+h
+i
+ eval n2 n2
+
+eval p1
+p1
+eval n1
+n1
+getPlus
+getNum
+getNum 2 ·ret 2 ·ret 3
+ret 3
+n n ·ret 1
+1 ·ret 1 ·ret 2
+1
+
+2
+
+
+
+4
+
+display t2
+
+5
+
+set n1 ← Num 5
+
+6
+
+display t1
+
+7
+
+set p2 ← Plus n3 p1
+
+8
+
+display t2
+
+h
+
+ eval n2 n2
+
+eval p2
+p2
+eval p1
+p1
+eval n1
+n1
+getPlus
+getPlus
+getNum
+getNum 2 ·ret 2 ·ret 3
+ret 6
+p1 n3 · ret 3
+n1 n2 ·ret 1
+1 ·ret 1 ·ret 2
+ret ()
+
+eval p1
+ret 7
+
+ret ()
+"
+eval p2
+ret 10
+
+ eval n2 n2
+
+p1
+eval n1
+n1
+getPlus
+getNum
+getNum 2 ·ret 2 ·ret 7
+n n · ret 5
+5 ·ret 5 · ret 2
+1
+
+i
+
+
+eval n 
+n
+·ret 3 3 get33 ·ret 3 ·ret 6
+
+
+
+2
+
+#
+
+
+ eval p1
+ eval n2 n2
+
+p1
+p2
+eval n3
+n3
+eval n1
+n1
+·ret
+3
+·
+get
+get
+getPlus
+·
+·
+get
+get
+·ret
+5
+·
+·ret
+2
+·ret
+7
+·ret
+10
+ret 7
+ret 5
+ret 2
+3
+Plus n n
+n p ret 3
+Num 5
+Num 2
+3
+
+1
+
+1
+
+2
+
+Figure 7: Spreadsheet example (Figure 1) in terms of formal trace syntax. We abbreviate instances of forceeẽ [T] as eẽ[T].
+type 'a aref
+val aref : 'a → 'a aref
+val get : 'a aref → 'a
+val set : 'a aref → 'a → unit
+type 'a athunk
+val force : 'a athunk → 'a
+val thunk : (unit → 'a) → 'a athunk
+val memo : ('fn → 'arg → 'a) → (('arg → 'a athunk) as 'fn)
+
+function dirty(node)
+foreach edge ∈ node.incomingset do
+3
+if ¬ edge.dirty then
+4
+edge.dirty ←− true;
+5
+dirty(edge.source);
+1
+2
+
+function propagate(node)
+foreach edge ∈ node.outgoinglist do
+8
+if edge.dirty then
+9
+edge.dirty ←− false;
+10
+if edge.target is athunk then
+11
+propagate(edge.target);
+6
+7
+
+Figure 8: Basic A DAPTON API
+
+5.
+
+OCaml library
+
+We have implemented A DAPTON as an OCaml library with the
+basic API shown in Figure 8. The fundamental data types are aref
+and athunk, corresponding to M A and U C in λcdd
+ic , respectively.
+The functions operating on aref and athunk are named after their
+counterparts in λcdd
+ic .
+5.1
+
+
+
+12
+13
+14
+15
+
+Algorithm 1: A DAPTON core pseudocode.
+
+A DAPTON knowledge base
+
+The formal specification of change propagation for λcdd
+ic represents
+prior knowledge K as a sequence of traces that record all prior execution (Section 4.1), and thusly, it potentially relates each evaluated
+subexpression to many prior traces. In our implementation, we represent a subset of this prior knowledge as a collection of memo
+tables that map closed terms e to their most recent prior trace Te .
+When change propagation re-evaluates a subexpression, it mutably
+repairs the old trace to make it consistent with the current store.
+The last function in Figure 8, memo, solves a practical implementation issue while fixing the memoization choice left open by
+cdd
+rule I NCR -F ORCE P ROP in λcdd
+ic (Figure 4). In λic , memoization
+is based on syntactic equality, and occurs implicitly at force, but
+we cannot perform syntactic equality checks in OCaml. As such,
+the memo function creates memoized thunk constructors, which are
+unary functions that return athunks. For example, we can define a
+memoized constructor that computes fibonacci:
+let memo fib = memo (fun memo fib n → if n <= 1 then 1 else
+force (memo fib (n − 1)) + force (memo fib (n − 2)));;
+print int (force (memo fib 10));; (∗ 89 ∗)
+memo takes a function of two arguments (here, memo fib and n). It
+returns a constructor (here, also called memo fib) that, when called
+with an argument (e.g., 10), first checks a memoization table to see
+if the constructor was previously called with the same argument.
+If not, the constructor creates an athunk that, when forced, computes its value by invoking the function with the constructor itself
+(to make recursive calls) and the argument passed to the construc-
+
+if edge.label 6= edge.target.value then
+node.outgoinglist ←− [];
+evaluate(node);
+return;
+
+tor (e.g., 10); this athunk is then stored in the memoization table
+and returned. Otherwise, the constructor returns the same athunk as
+before. This simple choice of returning the same athunk is equivalent to choosing the most recently patched occurrence of a trace
+from the prior knowledge in rule I NCR -F ORCE P ROP. To limit the
+size of memoization tables, we implement them using weak hash
+tables, relying on OCaml’s garbage collector to eventually remove
+athunks that are no longer reachable.
+5.2
+
+A DAPTON change propagation algorithm
+
+As described in Section 4.1, the specification of λcdd
+ic leaves open
+the choice of an expression e to patch in rule P ROP - PATCH, allowing several possible change propagation algorithms. A DAPTON
+implements an efficient change propagation algorithm that avoids
+re-evaluating thunks unnecessarily. To enable this efficiency, the
+knowledge base described above additionally associates information about inconsistencies (“dirtiness”) with each node in the memo
+table(s). When the store is modified at the outer layer (via set),
+we eagerly mark dependencies as “dirty”. 1 A DAPTON later repairs
+these inconsistencies with (demand-driven) change propagation.
+1 A DAPTON does not provide an equivalent to inner in λcdd , since OCaml’s
+ic
+
+type system makes it hard to enforce layer separation statically. In A DAP TON , an inner level computation implicitly begins when force is called and
+ends when the call returns. All other computation occurs at the outer layer.
+
+A DAPTON operates on an acyclic demanded computation graph
+(DCG), corresponding to demanded computation traces T. Similar to the visualization in Section 2, each node in the graph represents an aref or an athunk, and each directed edge represents a
+dependency pointing from an athunk to another aref or athunk. The
+DCG is initially empty at the beginning of the execution. Nodes are
+added to the DCG whenever a new aref or athunk is created via aref,
+athunk, or a memo constructor (when memoization misses). Edges
+are added when an athunk calls get or force; edges are labeled with
+the value returned by that call. We maintain edges bidirectionally:
+Each node stores an ordered list of outgoing edges that is appended
+by each call to get or force, as well as an unordered set of incoming
+edges. This allows us to traverse the DCG from caller to callee or
+vice-versa.
+As described in Section 2, the key to making A DAPTON efficient
+is to split change propagation into two phases—dirtying and propagation. Algorithm 1 lists the pseudocode for these two phases. The
+dirtying phase occurs when we make calls to set to update inputs
+to the incremental program. For each call to set, we traverse the
+DCG starting from the aref backward, marking all traversed edges
+as “dirty” (lines 1 to 5).
+The propagation phase occurs when we make calls to force to
+demand results from the incremental program. For each call to force
+on an athunk, we perform an inorder traversal starting from the
+athunk’s dirty outgoing edges, re-evaluating athunks as necessary.
+We check if we need to re-evaluate an athunk by iterating over its
+dirty outgoing edges in the order they were added (line 7). For each
+dirty edge, we first clean its dirty flag (line 9). If the target node
+is an athunk, we recursively check if we need to re-evaluate the
+target athunk (lines 10 to 11). Then, we compare the value of the
+target aref or athunk against the label of the outgoing edge (line 12).
+If the value is inconsistent, we know that at least one input to the
+athunk has changed, so we need to re-evaluate the athunk (line 14),
+and need not check its remaining outgoing edges (line 15). In fact,
+we first remove all its outgoing edges (line 13), since some edges
+may no longer be relevant due to the changed input; relevant edges
+will be re-added when get or force is called during re-evaluation.
+(We store incoming edges in weak hash tables, relying on OCaml’s
+garbage collector to remove irrelevant edges.)
+Note that, in both dirtying and propagation, we only traverse an
+edge if it is clean or dirty, respectively. We can do so because the
+above procedures maintain an invariant that, if an edge is dirty at the
+end of a dirtying or propagation phase, then all edges transitively
+reachable by traversing incoming edges beginning from the source
+node will also be dirty; dually, if an edge is clean, then all edges
+transitively reachable by traversing outgoing edges beginning from
+the target node will also be clean. This greatly improves efficiency
+by amortizing dirtying costs across consecutive calls to set, and
+propagation cost across consecutive calls to force.
+By traversing the DCG inorder, A DAPTON re-evaluates inconsistent nodes in the same order as a standard non-incremental lazy
+evaluator would force thunks. Therefore, A DAPTON avoids reevaluating nodes unnecessarily, such as athunks that were conditionally forced due to certain inputs, but may no longer be forced
+under updated inputs.
+
+6.
+
+Empirical evaluation
+
+This section evaluates A DAPTON’s performance against traditional
+IC on micro benchmarks and larger example modeling a spreadsheet. We find that A DAPTON provides reliable speedups over naive
+recomputation and often significantly outperforms traditional IC.
+6.1
+
+Micro-benchmark
+
+We ran a micro-benchmark to evaluate the effectiveness of A DAP TON in handling incremental programs that are lazy, as well as
+
+those that use the swapping and switching patterns. We also evaluate it on incremental batch programs, the target of traditional IC
+where there is no repetition in the input and the entire output is
+eagerly demanded.
+• For lazy programs, we include standard list-manipulating benchmarks from the IC literature: filter, map, quicksort, and mergesort. We run each program on a randomly generated list of inte-
+
+gers, and then demand the first item from the output list. Then
+we randomly remove or insert a single list item and re-demand
+the first item again.
+• For the swapping pattern, we use filter, map, fold applying min
+and sum, and exptree, an arithmetic expression tree evaluator
+
+similar to that in Section 2. We run each program on a randomly
+generated list of integers (or balanced expression tree) and
+demand the output. Then we randomly split the input into two
+lists (or pick two subtrees at the half the height), swap those
+parts, and re-demand the entire output.
+• For the switching pattern, we wrote two programs, updown1
+and updown2, that sort a list of integers in either ascending or
+descending order depending on another input. updown1 does the
+
+obvious thing, sorting the input list in one direction or the other,
+whereas updown2 first sorts the input list in both directions
+and then returns the appropriate one. (As we will show in the
+results, the odd structure of updown2 is necessary to achieve
+a speed-up in traditional IC.) After sorting an initial list of
+integers and demanding the first output, we randomly remove
+an item, randomly insert an item, toggle the sort direction, and
+then demand the first output again.
+• Finally, for batch programs, we use the same programs as the
+
+swapping pattern, but instead of swapping parts of the input,
+we randomly insert or remove a single list item (or replace a
+leaf node in an expression tree with a binary node with two leaf
+nodes or vice-versa) before demanding the entire output.
+We measure the time and memory it takes to run A DAPTON in
+comparison to other variants that implement the same API. First, to
+compare against prior IC work, we implemented EagerTotalOrder,
+which uses the traditional, totally ordered, monolithic form of IC
+(in particular, [2]). Second, as baseline, we compare against standard lazy programs with LazyNonInc, which wraps lazy values and
+does not provide incremental semantics or memoized construction.
+In particular, 'a aref and 'a athunk are simply records containing
+'a lazy and a unique ID, set throws an exception (thus requiring the
+program to recompute the results from scratch), and memo just calls
+thunk.
+We compile the micro-benchmarks using OCaml 4.00.1 and run
+them on an 8-core, 2.26 GHz Intel Mac Pro with 16 GB of RAM
+running Mac OS X 10.6.8. We run 2, 4, or 8 programs in parallel, depending on the memory usage of the particular program, to
+minimize total benchmarking time (it takes about a day to run in
+parallel). We do not believe resource contention to be a significant
+issue, as we’ve ensured that the total memory usage never exceeds
+available RAM, and furthermore, any small perturbations due to
+resource contention will be overwhelmed by the dramatic performance differences that we have observed between implementations
+(orders of magnitude in some cases). For most programs, we choose
+input sizes of 1e6 items. For quicksort and mergesort, we choose 1e5
+items, and for updown1 and updown2, we choose 4e4 items, since
+these programs use up to 6GB of memory under EagerTotalOrder.
+We report the average of 8 runs for each program using seeds 1–
+8 to initialize OCaml’s random number generator (to generate the
+input data, seed hash functions, etc.), and each run consists of an
+initial from-scratch computation followed by 250 incremental computations (i.e., updating the input and re-demanding the output) for
+
+0.0328
+0.0326
+
+8.63
+8.63
+
+22.4
+24.7
+
+14.0 0.00247
+13.8
+4.28
+
+batch
+
+updown1
+updown2
+filter
+map
+fold(min)
+fold(sum)
+exptree
+
+1e6
+1e6
+1e6
+1e6
+1e6
+
+0.629
+1.20
+1.43
+1.48
+0.308
+
+157
+232
+179
+180
+152
+
+2.04
+2.21
+4350
+1640
+497
+
+10.1
+6.9
+9.0
+9.1
+11.7
+
+Legend
+
+lazy
+swap
+
+filter
+map
+quicksort
+mergesort
+filter
+map
+fold(min)
+fold(sum)
+exptree
+
+input #
+
+switch
+
+4e4
+4e4
+
+pattern
+
+1e6
+1e6
+1e5
+1e5
+1e6
+1e6
+1e6
+1e6
+1e6
+
+A DAPTON
+baseline
+vs. LazyNonInc
+time mem time
+mem
+(s)
+(MB) spdup ovrhd
+1.16e-5 96.7 12.8
+2.7
+6.85e-6 96.7 7.80
+2.7
+0.0741 18.6 2020
+8.7
+0.346 50.8
+336
+7.8
+0.502 157 1.99
+10.1
+0.894 232 2.36
+6.9
+1.04 179
+472
+9.1
+1.11 180
+501
+9.1
+0.307 152
+667
+11.7
+LazyNonInc
+
+EagerTotalOrder
+vs. LazyNonInc
+
+time
+spdup
+2.24
+1.53
+22.9
+0.148
+0.143
+0.248
+0.123
+0.128
+10.1
+
+mem
+ovrhd
+8.0
+8.0
+144.1
+96.5
+17.3
+12.5
+33.9
+33.8
+11.9
+429.9
+245.7
+
+4.11
+3.32
+3090
+4220
+1490
+
+9.0
+6.6
+8.0
+8.0
+9.7
+
+time spdup: LazyNonInc time / X time
+mem ovrhd: X mem / LazyNonInc mem (OCaml GC max-heap)
+
+Table 1: A DAPTON micro-benchmark results.
+
+changes that do not affect the input size. For changes that do affect
+the input size, we run 250 pairs of incremental computations, e.g.,
+alternating between removing and inserting a list item, to ensure
+consistent input size.
+In our initial evaluation, we observed that EagerTotalOrder
+spends a significant portion of time in the garbage collector (sometimes more than 50%), which has also been observed in prior
+work [3]. To mitigate this issue, we tweak OCaml’s garbage collector under EagerTotalOrder, increasing the minor heap size from
+2MB to 16MB and major heap increment from 1MB to 32MB.
+Results. Table 1 summarizes the speed-up of A DAPTON and EagerTotalOrder when performing each incremental computation over
+LazyNonInc (which, for A DAPTON, include both dirtying and propagation time), as well as the memory overhead over LazyNonInc
+(based on the maximum heap size reported by OCaml’s garbage
+collector). We also highlight table cells in gray to indicate whether
+A DAPTON or EagerTotalOrder has a higher speed-up or lower
+memory overhead.
+We can see that A DAPTON provides a speed-up to all patterns
+and programs. Also, A DAPTON is faster than EagerTotalOrder for
+the lazy, swapping, and switching patterns, while using 3–98% the
+memory. These results validate the benefits of our approach.
+For the batch pattern, A DAPTON gets only about half the speedup of EagerTotalOrder, while using 103–120% the memory. This
+is expected, since EagerTotalOrder is optimized for the batch pattern by propagating changes to outputs unconditionally (since all
+outputs are demanded), whereas A DAPTON’s conditional change
+propagation adds extra overhead. Interestingly, A DAPTON is faster
+for fold(min), since single changes are not as likely to affect the result of the min operation as compared to other operations such as
+sum, and thus fewer thunks need to be updated.
+Conversely, EagerTotalOrder actually incurs a slowdown over
+LazyNonInc in many other cases. For lazy mergesort, EagerTotalOrder performs badly due to limited memoization between each
+internal recursion in mergesort. A DAPTON also suffers from this
+issue, though it is mitigated by laziness to a certain extent, i.e.,
+A DAPTON will eventually suffer a slowdown as more elements are
+demanded from the output of mergesort. Prior work solved this
+problem by asking programmers to manually modify mergesort
+
+using techniques such as adaptive memoization [3] or keyed allocation [17]; we are currently investigating alternative approaches.
+EagerTotalOrder also incurs slowdowns for swapping and switching, except for exptree and updown2. Unlike A DAPTON, EagerTotalOrder can only memo-match about half the input on average for
+changes considered by swapping due to its underlying total ordering assumption, and has to recompute the rest.
+For updown1 in particular, the structure of the computation trace
+is such that EagerTotalOrder cannot memo-match any prior computation at all, and has to re-sort the input list every time the flag input
+is toggled. updown2 works around this limitation by unconditionally sorting the input list in both directions before returning the
+appropriate one, but this effectively wastes half the computation. In
+contrast, A DAPTON is equally effective for updown1 and updown2:
+It is able to memo-match the computation in updown1 regardless of
+the flag input, and, due to laziness, incurs no cost to unconditionally
+sort the input list twice in updown2.
+Other experiments. Our supplemental technical report contains
+a more in-depth table that also compares A DAPTON to an eager,
+non-incremental baseline. Additionally, we also measured A DAP TON ’s overhead during the initial computation (prior to the first
+incremental computation), as well as performance over varying demand sizes. We briefly summarize these additional experiments.
+By its nature, IC trades a slower initial computation for faster
+subsequent computations. To characterize this tradeoff, we measured the overhead of the initial computation. The overhead varies
+depending on the micro-benchmark: We found that A DAPTON has
+less overhead than EagerTotalOrder for the lazy and switching patterns, but more overhead for for the swapping and batch patterns.
+We also measured the performance of A DAPTON on quicksort
+while varying the demand size (recall that in Table 1, one element
+is demanded for the lazy benchmarks). As expected, the speedup decreases as demand size increases, but A DAPTON still outperforms EagerTotalOrder when demanding up to 1.8% of the output
+for quicksort. We also observed that the dirtying cost increases with
+demand size. This is due to the interplay between dirtying and propagation phases: As more output is demanded, more edges will be
+cleaned by the propagation phase, and will have to be dirtied by the
+dirtying phase.
+6.2 AS2 : An experiment in stateless spreadsheet design
+As a more realistic case study of A DAPTON, we developed the
+A DAPTON SpreadSheet (AS2 ), which implements basic spreadsheet functionality and uses A DAPTON to handle all change propagation as cells are updated. This is in contrast to conventional
+spreadsheet implementations, which have custom caching and dependence tracking logic.
+In AS2 , spreadsheets are organized into a standard threedimensional coordinate system of sheets, rows and columns, and
+each spreadsheet cell contains a formula. The language of formulae extends that of Section 2 with support for cell coordinates,
+arbitrary-precision rational numbers and binary operations over
+them, and aggregate functions such as max, min and sum. It also
+adds a command language for navigation (among sheets, rows and
+columns), cell mutation and display. For instance, the following
+script simulates the interaction from Section 2:
+goto A1; =1; goto A2; =2; goto A3; =3;
+goto B1; =(A1 + A2); goto B2; =(A1 + A3);
+display B1; display B2; goto A1; =5; display B1;
+goto B2; =(A3 + B1); display B2;
+
+The explicit state of AS2 consists simply of a mutable mapping
+of three-dimensional coordinates to cell formulae. We empirically
+study different implementations of AS2 using a test script that
+
+Speedup (over Naive)
+
+%#"
+
+'!"
+)*+,-./"
+
+&"
+
+'()*+,-"
+
+%!"
+
+.)/012,+)341(01"
+
+0+1234.-+563*23"
+
+%"
+
+$#"
+
+$"
+
+$!"
+
+#"
+
+#"
+
+!"
+#"
+
+("
+
+'#"
+
+Num. Sheets (10 Changes)
+
+!"
+%"
+
+&"
+
+$%"
+
+$&"
+
+%%"
+
+%&"
+
+Num. Changes (15 Sheets)
+
+Figure 9: A DAPTON Spreadsheet (AS2 ) performance tests.
+simulates a user loading dense spreadsheet (with s sheets, ten rows
+and ten columns) and making a sequence of c random cell changes
+while observing the (entire) final sheet s:
+scramble-all; goto s!a1; print; repeat c{scramble-one; print}
+The scramble-all command initializes the formulae of each sheet
+such that sheet 1 holds random constants (uniformly in [0, 10k]),
+and for i > 1, sheet i consists of binary operations (drawn uniformly among {+, −, ÷, ×}) over two random coordinates in sheet
+i − 1. scramble-one changes a randomly chosen cell to a random
+constant.
+Figure 9 shows the performance of this test script. In the left
+plot, the number of sheets varies, and the number of changes is
+fixed at ten; in the right plot, the number of sheets is fixed at
+fifteen, and the number of changes varies. In both plots, we show
+the relative speedup/slowdown of A DAPTON and EagerTotalOrder
+to that of naive, stateless evaluation. The left plot shows that as the
+number of sheets grows, the benefit of A DAPTON increases. In fact,
+our measurements show that with only four sheets, the performance
+of the naive approach is overtaken by A DAPTON; the gap widens
+exponentially for more sheets. By contrast, EagerTotalOrder offers
+no incremental benefit, and the performance is always worse than
+the naive implementation, resulting in slowdowns that worsen as
+input sizes grow. We note that the speedups vary, depending on
+random choices made by both scramble-one and scramble-all.2
+The right plot shows that even for a fixed-sized spreadsheet, as
+the number of changes grows, the benefit of A DAPTON increases
+exponentially. As with the left plot, EagerTotalOrder again offers
+no incremental benefit, and always incurs a slowdown (e.g., at the
+right edges of each plot, we consistently measure slowdowns of
+100x or more).
+In both cases (more sheets and more changes), A DAPTON offers
+significant speedups over the naive stateless evaluator. These performance results makes sense: efficient AS2 evaluation relies critically on the ability to reuse results multiple times within a computation (the sharing pattern). While A DAPTON supports this incremental pattern with ease, EagerTotalOrder fundamentally lacks the
+ability to do so, and instead only incurs a large performance penalty
+for its dependence-tracking overhead.
+
+7.
+
+Related Work
+
+Incremental computation. The idea of memoization—improving
+efficiency by caching and reusing the results of pure computations—
+dates back to at least the late 1950’s [8, 33, 35]. Incremental computation (IC), which has also been studied for decades [1, 22, 32, 36,
+37], uses memoization to avoid unnecessary recomputation when
+input changes. Early IC approaches were promising, but many are
+limited to caching final results.
+2 We plot an average of eight randomized runs for each coordinate.
+
+Some prior IC work is motivated (at least in part) by being cognizant of demand. By contrast, in most prior IC techniques discussed below, change propagation processes input changes eagerly.
+Briefly, A DAPTON’s notion of “demand” is different from most
+prior work in that it is dynamically determined by an outer-layer
+computation, rather than pre-determined by the prior (inner) computation. Hoover and Teitelbaum optimize change propagation for
+attribute grammars based on keys “demanded” from an aggregate
+datastructure during a particular computation, but it is always the
+same (entire) computation that is (more efficiently) updated when
+the data structure is changed [24]. Field and Teitelbaum employ a
+lazy language to avoid some recomputation on update, as do we, but
+have no explicit notion of outer-layer demand [16]. Moreover, the
+sequence of changes to this original expression must be known a
+priori, unlike in A DAPTON. Hoover proposes a programming system (A LPHONSE), which includes demand-driven functions that,
+during change propagation, are only re-evaluated when called [23].
+However, the mechanism is potentially inefficient: demand-driven
+functions are sometimes unnecessarily re-evaluated, e.g., even if
+their inputs are unchanged. Hudson describes a lazy change propagation strategy similar to ours, and treats “demand” as coming from
+an external source as well [25], but applied to attribute grammars
+rather than general-purpose computation. His strategy also does not
+incorporate memoization, limiting reuse of prior computation.
+Self-adjusting computation is a recent approach to IC that uses a
+special form of memoization that caches and reuses portions of dynamic dependency graphs (DDGs) of a computation. These DDGs
+are generated from conventional-looking programs with general recursion and fine-grained data dependencies [4, 10]. As a result, selfadjusting computation tolerates store-based differences between
+the pending computation being matched and its potential matches
+in the memo table; change-propagation repairs any inconsistencies in the matched graph. Researchers later combined these dynamic graphs with a special form of memoization, making the approach even more efficient and broadly applicable [2]. More recently, researchers have studied ways to make self-adjusting programs easier to write and reason about [11, 12, 30] and better performing [19, 20].
+A DAPTON is similar to self-adjusting computation in that it
+applies to a conventional-looking language and tracks dynamic
+dependencies. However, as discussed in Sections 1 and 2, we
+make several advances over prior work in the setting of interactive, demand-driven computations. First, we formally characterize
+the semantics of the inner and outer layers working in concert,
+whereas all prior work simply ignored the outer layer (which is
+problematic for modeling interactivity). Second, we offer a compositional model that supports several key incremental patterns—
+sharing, switching, and swapping. All prior work on self-adjusting
+computation, which is based on maintaining a single totally ordered
+view of past computation, simply cannot handle these patterns.
+Ley-Wild et al. have recently studied non-monotonic changes
+(viz., what we call “swapping”), giving a formal semantics and preliminary algorithmic designs [29, 31]. However, these semantics
+still assume a totally ordered, monolithic trace representation and
+hence are still of limited use for interactive settings, as discussed in
+Section 1. For instance, their techniques explicitly assume the absence of sharing (they assume all function invocations have unique
+arguments), and they do not support laziness, which they leave for
+future work. Additionally, to our knowledge, their techniques have
+no corresponding implementations.
+Functional reactive programming (FRP). The chief aim of FRP
+is to provide a declarative means of specifying interactive and/or
+time-varying behavior [13, 14, 26]. FRP-based proposals share
+some commonalities with incremental computation; e.g., when an
+input signal is updated (due to an event like a key press, or simply
+
+the passage of time), dependent computations are updated as well,
+and this update process may take advantage of memoization.
+Many FRP systems employ a DAG-based dependence graph
+that roughly resembles that of A DAPTON’s demanded computation graph (DCG). For instance, F RT IME and F LAP JAX represent
+dataflow nodes as a DAG whose (eager, “push-based”) reevaluation
+is based on an explicit topological ordering [13, 34]. As with prior
+IC works discussed above, there is no explicit outer-layer demand,
+so all computations are updated. In doing so, dependents must be
+updated before the things they depend on (following a topological order). By contast, A DAPTON updates when the outer layer demands it, with required intermediate results recomputed according
+to the original evaluation order.
+Unlike general IC systems like A DAPTON, FRP’s notion of incremental change is implicit, as part of its evaluation model, rather
+than an explicit mechanism one can program with. While it may be
+possible, it is hard to imagine writing an efficient incremental sorting algorithm using FRP. On the other hand, IC would seem to be an
+appropriate mechanism for implementing an FRP engine. As such,
+we have begun to experiment with an IC-based implementation of
+FRP using A DAPTON’s abstractions, and plan further explorations
+in future work. More details about this FRP library are available in
+the appendix of our supplemental technical report.
+
+8.
+
+Conclusion
+
+Within the context of interactive, demand-driven scenarios, we
+identify key limitations in prior work on incremental computation.
+Specifically, we show that certain idiomatic patterns naturally arise
+that result in incremental computations being shared, switched and
+swapped, each representing in an “edge case” that past work cannot
+handle efficiently. These limitations are a direct consequence of
+past works’ tacit assumption that the maintained cache enabling
+incremental reuse is monolithic and totally-ordered.
+To overcome these problems, we give a new, more composable
+approach that naturally expresses lazy (ie., demand-driven) evaluation that uses the notion of a thunk to identify reusable units of
+computation. This new approach naturally supports the idioms that
+were previously problematic. We executed this new approach both
+formally, as a core calculus that we prove is always consistent with
+full-reevaluation, as well as practically, as an OCaml library (viz.,
+A DAPTON). We evaluated A DAPTON on a range of benchmarks,
+showing that it provides reliable speedups, and in many cases dramatically outperforms prior state-of-the-art IC approaches.
+Acknowledgements We would like to thank James Parker, Joshua
+Dunfield, Neelakantan R. Krishnaswami, Peter A. Jonsson and
+the anonymous reviewers of the PC and AEC for helpful feedback and discussions about this work. James Parker developed an
+FRP library prototype (A DAPTIME) based on A DAPTON. This research was supported in part by NSF awards CCF-0910530, CCF0915978, and CCF-1116740.
+
+References
+[1] M. Abadi, B. W. Lampson, and J.-J. Lévy. Analysis and caching of
+dependencies. In ICFP, 1996.
+[2] U. A. Acar, G. E. Blelloch, M. Blume, R. Harper, and K. Tangwongsan. A library for self-adjusting computation. ENTCS, 148(2),
+2006.
+[3] U. A. Acar, G. E. Blelloch, M. Blume, and K. Tangwongsan. An
+experimental analysis of self-adjusting computation. In PLDI, 2006.
+[4] U. A. Acar, G. E. Blelloch, and R. Harper. Adaptive functional
+programming. TOPLAS, 28(6), 2006.
+[5] U. A. Acar, A. Ihler, R. Mettu, and O. Sümer. Adaptive Bayesian
+inference. In NIPS, 2007.
+
+[6] U. A. Acar, G. E. Blelloch, K. Tangwongsan, and D. Türkoğlu. Robust
+kinetic convex hulls in 3D. In ESA, 2008.
+[7] U. A. Acar, A. Cotter, B. Hudson, and D. Türkoğlu. Dynamic wellspaced point sets. In SoCG, 2010.
+[8] R. Bellman. Dynamic Programming. Princeton Univ. Press, 1957.
+[9] M. A. Bender, R. Cole, E. D. Demaine, M. Farach-Colton, and J. Zito.
+Two simplified algorithms for maintaining order in a list. In ESA,
+2002.
+[10] M. Carlsson. Monads for incremental computing. In ICFP, 2002.
+[11] Y. Chen, J. Dunfield, M. A. Hammer, and U. A. Acar. Implicit selfadjusting computation for purely functional programs. In ICFP, 2011.
+[12] Y. Chen, J. Dunfield, and U. A. Acar. Type-directed automatic incrementalization. In PLDI, 2012.
+[13] G. H. Cooper and S. Krishnamurthi. Embedding dynamic dataflow in
+a call-by-value language. In ESOP, 2006.
+[14] E. Czaplicki and S. Chong. Asynchronous functional reactive programming for GUIs. In PLDI, 2013.
+[15] P. F. Dietz and D. D. Sleator. Two algorithms for maintaining order in
+a list. In STOC, 1987.
+[16] J. Field and T. Teitelbaum. Incremental reduction in the lambda
+calculus. In LFP, 1990.
+[17] M. Hammer and U. A. Acar. Memory management for self-adjusting
+computation. In ISMM, 2008.
+[18] M. Hammer, U. A. Acar, M. Rajagopalan, and A. Ghuloum. A
+proposal for parallel self-adjusting computation. In DAMP, 2007.
+[19] M. Hammer, G. Neis, Y. Chen, and U. A. Acar. Self-adjusting stack
+machines. In OOPSLA, 2011.
+[20] M. A. Hammer, U. A. Acar, and Y. Chen. CEAL: a C-based language
+for self-adjusting computation. In PLDI, 2009.
+[21] M. A. Hammer, Y. P. Khoo, M. Hicks, and J. S. Foster. Adapton: Composable, demand-driven incremental computation. Technical Report
+CS-TR-5027, Computer Science Department, University of Maryland,
+College Park, 2014.
+[22] A. Heydon, R. Levin, and Y. Yu. Caching function calls using precise
+dependencies. In PLDI, 2000.
+[23] R. Hoover. Alphonse: Incremental computation as a programming
+abstraction. In PLDI, 1992.
+[24] R. Hoover and T. Teitelbaum. Efficient incremental evaluation of
+aggregate values in attribute grammars. In CC, 1986.
+[25] S. E. Hudson. Incremental attribute evaluation: A flexible algorithm
+for lazy update. TOPLAS, 13(3), 1991.
+[26] N. R. Krishnaswami and N. Benton. A semantic model for graphical
+user interfaces. In ICFP, 2011.
+[27] P. Levy. Call-by-push-value: A subsuming paradigm. In TLCA, 1999.
+[28] P. B. Levy. Call-by-push-value: A Functional/imperative Synthesis.
+Springer, 2003.
+[29] R. Ley-Wild. Programmable Self-Adjusting Computation. PhD thesis, Computer Science Department, Carnegie Mellon University, Oct.
+2010.
+[30] R. Ley-Wild, U. A. Acar, and M. Fluet. A cost semantics for selfadjusting computation. In POPL, 2009.
+[31] R. Ley-Wild, U. A. Acar, and G. E. Blelloch. Non-monotonic selfadjusting computation. In ESOP, 2012.
+[32] Y. A. Liu and T. Teitelbaum. Systematic derivation of incremental
+programs. SOCP, 24(1), 1995.
+[33] J. McCarthy. A basis for a mathematical theory of computation. In
+P. Braffort and D. Hirschberg, editors, Computer Programming and
+Formal Systems. North-Holland, Amsterdam, 1963.
+[34] L. A. Meyerovich, A. Guha, J. Baskin, G. H. Cooper, M. Greenberg,
+A. Bromfield, and S. Krishnamurthi. Flapjax: A programming language for ajax applications. In OOPSLA, 2009.
+[35] D. Michie. “Memo” functions and machine learning. Nature, 218,
+1968.
+[36] W. Pugh and T. Teitelbaum. Incremental computation via function
+caching. In POPL, 1989.
+[37] G. Ramalingam and T. Reps. A categorized bibliography on incremental computation. In POPL, 1993.
+[38] A. Shankar and R. Bodik. DITTO: Automatic incrementalization of
+data structure invariant checks (in Java). In PLDI, 2007.
+
+
