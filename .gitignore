@@ -1,4 +1,16 @@
-bench_o0
-bench_o2
-*.o
-__pycache__/
+# Compiled experiment binaries (sources + raw data are committed)
+experiments/benchmarks/[a-z0-9_]*_o0
+experiments/benchmarks/[a-z0-9_]*_o2
+experiments/benchmarks/bench
+experiments/benchmarks/bench_o*
+experiments/benchmarks/e2f_O3
+experiments/benchmarks/chase_variants
+experiments/benchmarks/chase_variants_dram
+experiments/benchmarks/e2d_sweeps
+experiments/benchmarks/e2f_layout
+experiments/benchmarks/f3_c_graphblas
+experiments/benchmarks/x2_bfs_repr
+experiments/benchmarks/hashjoin_variants
+experiments/benchmarks/c1_ladder
+experiments/benchmarks/c2_comp
+experiments/benchmarks/c5_portfolio
