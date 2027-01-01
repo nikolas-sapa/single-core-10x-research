@@ -124,3 +124,4 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 Probe p6-test COMPLETED (capacity confirmed after plan-limit window passed).
 16 launched: d1-front1..d12-alt1 (12 divisions, worker 1/6 each), cd1..cd4.
 Statuses updated on completion notifications only.
+Phase 6 wave-1 progress (completion notifications): d6-algo1, d5-compiler1, d8-os1, d3-mem1, d10-xdom1, d7-data1, d1-front1, cd2, cd1 COMPLETED (9 of 16). Awaiting: d2-exec1, d4-semi1, d9-hist1, d11-auto1, d12-alt1, cd3, cd4.
