@@ -14,3 +14,14 @@ experiments/benchmarks/hashjoin_variants
 experiments/benchmarks/c1_ladder
 experiments/benchmarks/c2_comp
 experiments/benchmarks/c5_portfolio
+experiments/benchmarks/c4_comp
+experiments/benchmarks/e_cd1_ckpt_abort
+experiments/benchmarks/e_champ
+experiments/benchmarks/e_ev2s
+experiments/benchmarks/e_imv
+experiments/benchmarks/e_imv2
+experiments/benchmarks/e_law2x
+experiments/e30_census/__pycache__/
+experiments/e30_lite/kernels.o
+phase7/raw/e_bdl_driver
+phase7/raw/lib_e_bdl.dylib
