@@ -1,0 +1,1 @@
+SINKS OK sink=1127492788758233 hits=525037/2097152 (all 10 configs identical)
