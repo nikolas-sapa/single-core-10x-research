@@ -344,3 +344,27 @@ remains the best on-core datapoint; the Szafarczyk line is the highest-priority
 new lead for the campaign's central question. The four repairs (fix CG-OoO
 framing, correct the WHILE row, time-census a dense corpus, scope L1 to
 pointer-latency workloads) are queued as Phase-7 experiments.
+
+---
+
+## ADDENDUM 8 (Phase 7, RT-ext1) — closure-verdict hygiene
+
+External red-team findings, accepted:
+
+1. **The "canon closed" direction survives** (no post-2024 CPU single-core
+   ≥2× suite-wide mechanism found independently) but the closure VERDICTS
+   over-claimed: d6-algo6's own staged entries (EM tier, HNSW, Myers DP)
+   contradict its closing sentence as written; the "suite" was composed by
+   the campaign from probe-shaped kernels (true partly by construction).
+   Closure verdicts are re-issued as DATED, SCOPED, EXPIRING statements.
+2. **Citation repairs (all verified against primaries):** Balkesen TKDE'13's
+   2.5–3.5× radix-join numbers are MULTI-THREADED (Fig. 10, 8–64 threads) —
+   the single-thread booking is withdrawn; the "~7× Dijkstra" anchor is
+   untraceable (primary sources say 3–4×); the Siebert in-place-stable line
+   is a thrice-rejected preprint (its own footnote) and cannot back a
+   permanent closure — indeed Anchorsort (orlp, 2026-12-31) falsified the
+   "in-place stable = negative" closure a day after it was written;
+   Zhao SIGMOD'25 RPT geomean attribution corrected (JOB 1.46).
+3. **Lesson institutionalized:** closure verdicts expire; every "closed"
+   label in this campaign carries a date and scope, and the red-team may
+   reopen any of them with a specific counterexample.
