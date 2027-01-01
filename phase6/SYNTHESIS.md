@@ -250,3 +250,35 @@ where the deleted work is superlinear). The remaining path to a GENERAL 10×
 runs through measured work: per-workload work-deletion discovery (the F9D
 class), CD-EDGE for T3, and the unmeasured compositions listed in the model's
 _pending fields.
+
+---
+
+## ADDENDUM 5 (Phase 7, RT-ext4) — statistical audit corrections
+
+The external red-team (phase7/reports/RT-ext4.md) recomputed every headline
+statistic from raw CSVs. Findings, now canonical:
+
+1. **C5, C1, C4, e_imv: all reported numbers reproduce exactly** from raw
+   data (C5's Welch t=7.00/df=6.09 verified; permutation test p=6.6e-4).
+2. **C5's two biggest multipliers are protocol-sensitive:** the same-day
+   quiet cross-check (c4_provenance_c5_sameday.csv, CPU-time primary) gives
+   **S0/S1 = 4.64× (was 9.27×) and S0/S3 = 8.62× (was 14.78×)**, with hider
+   signs flipping. Neither rt-c5 nor c4-comp flagged this file. The
+   protocol-quiet numbers are now canonical: representation ~4.6×, composed
+   ~8.6× (still above the 2–5× general band on this kernel, but the margin
+   over 10× claims is gone).
+3. **e-champ's p-values are invalid** (pseudo-replication: pooled reps from
+   code-identical cells; true df 4.2–10.4 → p ≈ 8e-4…8e-3, not 1e-56-class).
+   The qualitative effect (champion region, 5/5 sign wins in 4/5 sessions)
+   survives; the stated statistics do not. Any future use must use per-cell
+   independent replicates.
+4. **Protocol drift documented:** C5 (USER_INTERACTIVE) vs C1–C4
+   (utility/CPU-time); cold controls absent in C5/C1; C1's ratio claims lack
+   CIs and n=7 is thin for 1.05–1.6× effects. All C1-ratio-class claims
+   downgraded to [MEASURED, single-session, no-CI].
+
+**Net effect on the campaign's headline:** unchanged in direction — the
+2–5×-general / regime-specific-10×+ answer survives (it was already based on
+the fair-baseline numbers) — but the "composed portfolio clears 10× on one
+kernel" claim is withdrawn: the best quiet-protocol composed measurement is
+8.62× (C5 same-day) and C4's on-class total is 4.33×.
