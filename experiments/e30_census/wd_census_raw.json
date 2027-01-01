@@ -1,0 +1,7337 @@
+{
+ "meta": {
+  "experiment": "F9D-05 work-deletion census (e-wdcensus, phase 6)",
+  "date": "2027-01-01",
+  "tool": "wd_census.py + wd_desugar.py (E3.0 census.py extended)",
+  "toolchain": "Polygeist cgeist, pinned submodule 26eb428, /Users/nikolassapalidis/p5build/psrc-build/bin/cgeist",
+  "method": "static MLIR structure census: raise C->MLIR (-O2, --raise-scf-to-affine), classify every loop per function; probe shapes = data-dependent-exit loops (scf.while) with comparison-driven exit; recompute candidates = loop-re-executed invariant mul/div ops (post-O2 residue, a lower bound), triangular nests (inner bound = outer IV = prefix/window recompute shape), carried-sweep nests. NO profile weights: loop counts, not time.",
+  "known_toolchain_issue": "cgeist SIGSEGV in MLIRScanner loop-condition lowering when a while/for condition contains a top-level &&; workaround: wd_desugar.py rewrites while(A&&B) -> while(A){if(!(B))break;...} (semantics-preserving, loop structure preserved; verified by differential test + minimal repros). SDK headers on this host can also trip cgeist; real-world programs are raised against a stub C library header set (signatures only, no bodies \u2014 loop structure of the target program is unaffected).",
+  "honest_limits": [
+   "static structure, not profile-weighted time; loop counts != time",
+   "recompute candidates measured at -O2 (compiler already hoisted some loop-invariant work) -> recompute share is a lower bound",
+   "polybench MLIR is the shipped old-dialect set (x86_64-linux provenance); structure is platform-independent",
+   "probe counts include utility loops in polybench (init/timer); per-function split lets kernel functions be separated",
+   "while-detection via scf.while: for-loops that cgeist lowers to while in the old shipped MLIR (init_array loops) count as while; kernel/kernel_*.c functions are separated by name where present"
+  ]
+ },
+ "polybench": {
+  "2mm": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/2mm/2mm.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 2,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 1,
+      "while": 7
+     },
+     "depth_hist": {
+      "0": 4,
+      "1": 4
+     },
+     "probe": {
+      "while_loops": 7,
+      "while_with_cmp": 7,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 4,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 28
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 4,
+      "stores_total": 6,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 6,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 6
+     },
+     "memops": {
+      "loads_in_loops": 7,
+      "loads_total": 7,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 1,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 1,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 1,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 4
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 6,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 1,
+     "while": 9
+    },
+    "probe": {
+     "while_loops": 9,
+     "while_with_cmp": 9,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 6,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 38
+    },
+    "memops": {
+     "loads_in_loops": 8,
+     "loads_total": 10,
+     "stores_in_loops": 8,
+     "stores_total": 10,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 7,
+     "1": 7,
+     "2": 2
+    }
+   }
+  },
+  "3mm": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/3mm/3mm.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 9,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 3,
+      "1": 3,
+      "2": 3
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 6
+     },
+     "memops": {
+      "loads_in_loops": 9,
+      "loads_total": 9,
+      "stores_in_loops": 6,
+      "stores_total": 6,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 6
+    },
+    "memops": {
+     "loads_in_loops": 9,
+     "loads_total": 9,
+     "stores_in_loops": 6,
+     "stores_total": 6,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 3,
+     "1": 3,
+     "2": 3
+    }
+   }
+  },
+  "adi": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/adi/adi.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 7,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 4
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 2,
+      "partial_invariant_in_loops": 8,
+      "invariant_ops_total": 2,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 34
+     },
+     "memops": {
+      "loads_in_loops": 18,
+      "loads_total": 18,
+      "stores_in_loops": 14,
+      "stores_total": 14,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 2,
+     "partial_invariant_in_loops": 8,
+     "invariant_ops_total": 2,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 34
+    },
+    "memops": {
+     "loads_in_loops": 18,
+     "loads_total": 18,
+     "stores_in_loops": 14,
+     "stores_total": 14,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 4
+    }
+   }
+  },
+  "atax": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/atax/atax.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 1,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 1,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 1,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 12
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "kernel_atax": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 5
+     },
+     "memops": {
+      "loads_in_loops": 6,
+      "loads_total": 6,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "print_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 1
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 1,
+      "while_with_cmp": 1,
+      "while_with_call": 1,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 1
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 1,
+     "while": 3
+    },
+    "probe": {
+     "while_loops": 3,
+     "while_with_cmp": 3,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 18
+    },
+    "memops": {
+     "loads_in_loops": 7,
+     "loads_total": 7,
+     "stores_in_loops": 6,
+     "stores_total": 6,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 5,
+     "1": 3
+    }
+   }
+  },
+  "bicg": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/bicg/bicg.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 5
+     },
+     "memops": {
+      "loads_in_loops": 5,
+      "loads_total": 5,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 5
+    },
+    "memops": {
+     "loads_in_loops": 5,
+     "loads_total": 5,
+     "stores_in_loops": 4,
+     "stores_total": 4,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 2,
+     "1": 1
+    }
+   }
+  },
+  "cholesky": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/cholesky/cholesky.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 7,
+      "scf_for_carried": 1,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 4,
+      "1": 5,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 15
+     },
+     "memops": {
+      "loads_in_loops": 4,
+      "loads_total": 4,
+      "stores_in_loops": 6,
+      "stores_total": 6,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 3,
+      "arith_ops_in_loops": 5
+     },
+     "memops": {
+      "loads_in_loops": 8,
+      "loads_total": 8,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 1,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 1,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 1,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 4
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 7,
+     "scf_for_carried": 1,
+     "while": 4
+    },
+    "probe": {
+     "while_loops": 4,
+     "while_with_cmp": 4,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 3,
+     "arith_ops_in_loops": 24
+    },
+    "memops": {
+     "loads_in_loops": 13,
+     "loads_total": 13,
+     "stores_in_loops": 10,
+     "stores_total": 10,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 6,
+     "1": 8,
+     "2": 2
+    }
+   }
+  },
+  "correlation": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/correlation/correlation.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 9,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 4,
+      "1": 4,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 11
+     },
+     "memops": {
+      "loads_in_loops": 15,
+      "loads_total": 15,
+      "stores_in_loops": 14,
+      "stores_total": 14,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 11
+    },
+    "memops": {
+     "loads_in_loops": 15,
+     "loads_total": 15,
+     "stores_in_loops": 14,
+     "stores_total": 14,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 4,
+     "1": 4,
+     "2": 1
+    }
+   }
+  },
+  "covariance": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/covariance/covariance.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 7,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 3,
+      "1": 3,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 7
+     },
+     "memops": {
+      "loads_in_loops": 9,
+      "loads_total": 9,
+      "stores_in_loops": 8,
+      "stores_total": 8,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 7
+    },
+    "memops": {
+     "loads_in_loops": 9,
+     "loads_total": 9,
+     "stores_in_loops": 8,
+     "stores_total": 8,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 3,
+     "1": 3,
+     "2": 1
+    }
+   }
+  },
+  "deriche": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/deriche/deriche.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 12,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 6,
+      "1": 6
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 18,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 32
+     },
+     "memops": {
+      "loads_in_loops": 24,
+      "loads_total": 24,
+      "stores_in_loops": 34,
+      "stores_total": 34,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 12,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 18,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 32
+    },
+    "memops": {
+     "loads_in_loops": 24,
+     "loads_total": 24,
+     "stores_in_loops": 34,
+     "stores_total": 34,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 6,
+     "1": 6
+    }
+   }
+  },
+  "doitgen": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/doitgen/doitgen.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 5,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 4,
+      "loads_total": 4,
+      "stores_in_loops": 3,
+      "stores_total": 3,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 2
+    },
+    "memops": {
+     "loads_in_loops": 4,
+     "loads_total": 4,
+     "stores_in_loops": 3,
+     "stores_total": 3,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 2,
+     "3": 1
+    }
+   }
+  },
+  "durbin": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/durbin/durbin.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 3
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 3,
+      "arith_ops_in_loops": 10
+     },
+     "memops": {
+      "loads_in_loops": 10,
+      "loads_total": 10,
+      "stores_in_loops": 7,
+      "stores_total": 7,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 3,
+     "arith_ops_in_loops": 10
+    },
+    "memops": {
+     "loads_in_loops": 10,
+     "loads_total": 10,
+     "stores_in_loops": 7,
+     "stores_total": 7,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 3
+    }
+   }
+  },
+  "fdtd-2d": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/fdtd-2d/fdtd-2d.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 8,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 4,
+      "2": 3
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 3,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 11
+     },
+     "memops": {
+      "loads_in_loops": 12,
+      "loads_total": 12,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 8,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 3,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 11
+    },
+    "memops": {
+     "loads_in_loops": 12,
+     "loads_total": 12,
+     "stores_in_loops": 4,
+     "stores_total": 4,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 4,
+     "2": 3
+    }
+   }
+  },
+  "floyd-warshall": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/floyd-warshall/floyd-warshall.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 3,
+      "loads_total": 3,
+      "stores_in_loops": 1,
+      "stores_total": 1,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 2
+    },
+    "memops": {
+     "loads_in_loops": 3,
+     "loads_total": 3,
+     "stores_in_loops": 1,
+     "stores_total": 1,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   }
+  },
+  "gemm": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/gemm/gemm.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 4
+     },
+     "memops": {
+      "loads_in_loops": 4,
+      "loads_total": 4,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "memops": {
+     "loads_in_loops": 4,
+     "loads_total": 4,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 1
+    }
+   }
+  },
+  "gemver": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/gemver/gemver.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 7,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 4,
+      "1": 3
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 11
+     },
+     "memops": {
+      "loads_in_loops": 13,
+      "loads_total": 13,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 11
+    },
+    "memops": {
+     "loads_in_loops": 13,
+     "loads_total": 13,
+     "stores_in_loops": 4,
+     "stores_total": 4,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 4,
+     "1": 3
+    }
+   }
+  },
+  "gesummv": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/gesummv/gesummv.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 2,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 7
+     },
+     "memops": {
+      "loads_in_loops": 7,
+      "loads_total": 7,
+      "stores_in_loops": 5,
+      "stores_total": 5,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 2,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 7
+    },
+    "memops": {
+     "loads_in_loops": 7,
+     "loads_total": 7,
+     "stores_in_loops": 5,
+     "stores_total": 5,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1
+    }
+   }
+  },
+  "gramschmidt": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/gramschmidt/gramschmidt.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 6,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 3,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 7
+     },
+     "memops": {
+      "loads_in_loops": 10,
+      "loads_total": 10,
+      "stores_in_loops": 7,
+      "stores_total": 7,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 6,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 7
+    },
+    "memops": {
+     "loads_in_loops": 10,
+     "loads_total": 10,
+     "stores_in_loops": 7,
+     "stores_total": 7,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 3,
+     "2": 2
+    }
+   }
+  },
+  "heat-3d": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/heat-3d/heat-3d.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 7,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 8,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 26
+     },
+     "memops": {
+      "loads_in_loops": 14,
+      "loads_total": 14,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 8,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 26
+    },
+    "memops": {
+     "loads_in_loops": 14,
+     "loads_total": 14,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 2,
+     "3": 2
+    }
+   }
+  },
+  "jacobi-1d": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/jacobi-1d/jacobi-1d.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 6
+     },
+     "memops": {
+      "loads_in_loops": 6,
+      "loads_total": 6,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 6
+    },
+    "memops": {
+     "loads_in_loops": 6,
+     "loads_total": 6,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2
+    }
+   }
+  },
+  "jacobi-2d": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/jacobi-2d/jacobi-2d.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 5,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 10
+     },
+     "memops": {
+      "loads_in_loops": 10,
+      "loads_total": 10,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 10
+    },
+    "memops": {
+     "loads_in_loops": 10,
+     "loads_total": 10,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 2
+    }
+   }
+  },
+  "lu": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/lu/lu.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 5,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 4,
+      "arith_ops_in_loops": 5
+     },
+     "memops": {
+      "loads_in_loops": 8,
+      "loads_total": 8,
+      "stores_in_loops": 3,
+      "stores_total": 3,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 4,
+     "arith_ops_in_loops": 5
+    },
+    "memops": {
+     "loads_in_loops": 8,
+     "loads_total": 8,
+     "stores_in_loops": 3,
+     "stores_total": 3,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 2
+    }
+   }
+  },
+  "ludcmp": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/ludcmp/ludcmp.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 9,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 3,
+      "1": 4,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 6,
+      "arith_ops_in_loops": 10
+     },
+     "memops": {
+      "loads_in_loops": 22,
+      "loads_total": 22,
+      "stores_in_loops": 12,
+      "stores_total": 12,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 6,
+     "arith_ops_in_loops": 10
+    },
+    "memops": {
+     "loads_in_loops": 22,
+     "loads_total": 22,
+     "stores_in_loops": 12,
+     "stores_total": 12,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 3,
+     "1": 4,
+     "2": 2
+    }
+   }
+  },
+  "mvt": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/mvt/mvt.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 2
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 4
+     },
+     "memops": {
+      "loads_in_loops": 6,
+      "loads_total": 6,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "memops": {
+     "loads_in_loops": 6,
+     "loads_total": 6,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 2,
+     "1": 2
+    }
+   }
+  },
+  "nussinov": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/nussinov/nussinov.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 2,
+      "arith_ops_in_loops": 9
+     },
+     "memops": {
+      "loads_in_loops": 13,
+      "loads_total": 13,
+      "stores_in_loops": 5,
+      "stores_total": 5,
+      "affine_apply_in_loops": 3
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 9
+    },
+    "memops": {
+     "loads_in_loops": 13,
+     "loads_total": 13,
+     "stores_in_loops": 5,
+     "stores_total": 5,
+     "affine_apply_in_loops": 3
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   }
+  },
+  "seidel-2d": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/seidel-2d/seidel-2d.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 9
+     },
+     "memops": {
+      "loads_in_loops": 9,
+      "loads_total": 9,
+      "stores_in_loops": 1,
+      "stores_total": 1,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 9
+    },
+    "memops": {
+     "loads_in_loops": 9,
+     "loads_total": 9,
+     "stores_in_loops": 1,
+     "stores_total": 1,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   }
+  },
+  "symm": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/symm/symm.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 4,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 12
+     },
+     "memops": {
+      "loads_in_loops": 9,
+      "loads_total": 9,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 4,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 12
+    },
+    "memops": {
+     "loads_in_loops": 9,
+     "loads_total": 9,
+     "stores_in_loops": 4,
+     "stores_total": 4,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   }
+  },
+  "syr2k": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/syr2k/syr2k.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 3,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 2,
+      "arith_ops_in_loops": 7
+     },
+     "memops": {
+      "loads_in_loops": 6,
+      "loads_total": 6,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 3,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 7
+    },
+    "memops": {
+     "loads_in_loops": 6,
+     "loads_total": 6,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 1
+    }
+   }
+  },
+  "syrk": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/syrk/syrk.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 2,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 2,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 2,
+      "arith_ops_in_loops": 4
+     },
+     "memops": {
+      "loads_in_loops": 4,
+      "loads_total": 4,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 4
+    },
+    "memops": {
+     "loads_in_loops": 4,
+     "loads_total": 4,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 2,
+     "2": 1
+    }
+   }
+  },
+  "trisolv": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/trisolv/trisolv.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 2,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 3
+     },
+     "memops": {
+      "loads_in_loops": 6,
+      "loads_total": 6,
+      "stores_in_loops": 3,
+      "stores_total": 3,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 2,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 3
+    },
+    "memops": {
+     "loads_in_loops": 6,
+     "loads_total": 6,
+     "stores_in_loops": 3,
+     "stores_total": 3,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1
+    }
+   }
+  },
+  "trmm": {
+   "source": "/Users/nikolassapalidis/p5build/Polygeist/tools/polymer/example/polybench/EXTRALARGE/trmm/trmm.mlir",
+   "kind": "mlir_direct",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "init_array": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_start": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 1,
+      "arith_ops_in_loops": 3
+     },
+     "memops": {
+      "loads_in_loops": 4,
+      "loads_total": 4,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "polybench_timer_stop": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 3
+    },
+    "memops": {
+     "loads_in_loops": 4,
+     "loads_total": 4,
+     "stores_in_loops": 2,
+     "stores_total": 2,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   }
+  }
+ },
+ "our_kernels": {
+  "e30_lite_kernels": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/e30_lite/kernels.c",
+   "kind": "raised_from_c",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "k1_chase": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 1,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "k2_batch": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 2,
+      "loads_total": 2,
+      "stores_in_loops": 1,
+      "stores_total": 1,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "k3_sum": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 1,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "k4_probe": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 1
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 1,
+      "while_with_cmp": 1,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 2,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 1
+    },
+    "probe": {
+     "while_loops": 1,
+     "while_with_cmp": 1,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "memops": {
+     "loads_in_loops": 5,
+     "loads_total": 5,
+     "stores_in_loops": 1,
+     "stores_total": 1,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 4,
+     "1": 1,
+     "2": 1
+    }
+   }
+  },
+  "hashjoin_variants": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/benchmarks/hashjoin_variants.c",
+   "kind": "raised_from_c",
+   "desugared_conds": 0,
+   "n_functions": 2,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 4,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 5,
+      "1": 4,
+      "2": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 5,
+      "shr_in_loop": 3
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 1,
+      "partial_invariant_in_loops": 4,
+      "invariant_ops_total": 1,
+      "outer_sweep_nests": 2,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 34
+     },
+     "memops": {
+      "loads_in_loops": 24,
+      "loads_total": 32,
+      "stores_in_loops": 20,
+      "stores_total": 20,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "clock_gettime": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 4,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 2
+    },
+    "probe": {
+     "while_loops": 2,
+     "while_with_cmp": 2,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 5,
+     "shr_in_loop": 3
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 4,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 2,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 34
+    },
+    "memops": {
+     "loads_in_loops": 24,
+     "loads_total": 32,
+     "stores_in_loops": 20,
+     "stores_total": 20,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 5,
+     "1": 4,
+     "2": 1
+    }
+   }
+  },
+  "chase_variants": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/benchmarks/chase_variants.c",
+   "kind": "raised_from_c",
+   "desugared_conds": 0,
+   "n_functions": 2,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 3,
+      "affine_carried": 3,
+      "scf_for": 3,
+      "scf_for_carried": 3,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 5,
+      "1": 4,
+      "2": 3
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 2,
+      "shr_in_loop": 2
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 7,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 3,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 41
+     },
+     "memops": {
+      "loads_in_loops": 26,
+      "loads_total": 32,
+      "stores_in_loops": 15,
+      "stores_total": 21,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "clock_gettime": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 3,
+     "scf_for": 3,
+     "scf_for_carried": 3,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 2,
+     "shr_in_loop": 2
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 7,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 3,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 41
+    },
+    "memops": {
+     "loads_in_loops": 26,
+     "loads_total": 32,
+     "stores_in_loops": 15,
+     "stores_total": 21,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 5,
+     "1": 4,
+     "2": 3
+    }
+   }
+  },
+  "e2f_layout": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/benchmarks/e2f_layout.c",
+   "kind": "raised_from_c",
+   "desugared_conds": 0,
+   "n_functions": 2,
+   "functions": {
+    "main": {
+     "loops": {
+      "affine_dfg": 11,
+      "affine_carried": 6,
+      "scf_for": 1,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 11,
+      "1": 7,
+      "2": 2
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 7,
+      "shr_in_loop": 3
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 1,
+      "partial_invariant_in_loops": 7,
+      "invariant_ops_total": 1,
+      "outer_sweep_nests": 3,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 47
+     },
+     "memops": {
+      "loads_in_loops": 42,
+      "loads_total": 57,
+      "stores_in_loops": 29,
+      "stores_total": 31,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "clock_gettime": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 11,
+     "affine_carried": 6,
+     "scf_for": 1,
+     "scf_for_carried": 0,
+     "while": 2
+    },
+    "probe": {
+     "while_loops": 2,
+     "while_with_cmp": 2,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 7,
+     "shr_in_loop": 3
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 7,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 3,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 47
+    },
+    "memops": {
+     "loads_in_loops": 42,
+     "loads_total": 57,
+     "stores_in_loops": 29,
+     "stores_total": 31,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 11,
+     "1": 7,
+     "2": 2
+    }
+   }
+  },
+  "c1_ladder": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/benchmarks/c1_ladder.c",
+   "kind": "raise_error",
+   "error": "raise_failed rc=-5: ist                   0x000000010321dac0 clang::FrontendAction::Execute() + 104 | 28 cgeist                   0x0000000100f6624c main + 10084 | 29 dyld                     0x000000018e373e80 start + 6688 | ",
+   "desugared_conds": 4
+  },
+  "e_imv": {
+   "source": "/Users/nikolassapalidis/single-core-10x-research/experiments/benchmarks/e_imv.c",
+   "kind": "raise_error",
+   "error": "raise_failed rc=-5: ist                   0x0000000106a79ac0 clang::FrontendAction::Execute() + 104 | 32 cgeist                   0x00000001047c224c main + 10084 | 33 dyld                     0x000000018e373e80 start + 6688 | ",
+   "desugared_conds": 1
+  }
+ },
+ "real_world": {
+  "jsmn": {
+   "source": "github.com/zserge/jsmn jsmn.h (MIT), via driver",
+   "kind": "real_world_open_source",
+   "desugared_conds": 0,
+   "n_functions": 5,
+   "functions": {
+    "jsmn_parse": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 4,
+      "while": 1
+     },
+     "depth_hist": {
+      "0": 2,
+      "1": 3
+     },
+     "probe": {
+      "while_loops": 1,
+      "while_with_cmp": 1,
+      "while_with_call": 1,
+      "decision_ifs_in_loops": 34,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 44
+     },
+     "memops": {
+      "loads_in_loops": 35,
+      "loads_total": 37,
+      "stores_in_loops": 12,
+      "stores_total": 12,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "jsmn_alloc_token": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 4,
+      "stores_in_loops": 0,
+      "stores_total": 6,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "jsmn_parse_string": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 1,
+      "1": 1
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 1,
+      "decision_ifs_in_loops": 16,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 27
+     },
+     "memops": {
+      "loads_in_loops": 20,
+      "loads_total": 21,
+      "stores_in_loops": 13,
+      "stores_total": 15,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "jsmn_parse_primitive": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 1
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 1,
+      "while_with_cmp": 1,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 3,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 5
+     },
+     "memops": {
+      "loads_in_loops": 2,
+      "loads_total": 7,
+      "stores_in_loops": 2,
+      "stores_total": 10,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "jsmn_init": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 3,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 0,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 4,
+     "while": 4
+    },
+    "probe": {
+     "while_loops": 4,
+     "while_with_cmp": 4,
+     "while_with_call": 2,
+     "decision_ifs_in_loops": 53,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 76
+    },
+    "memops": {
+     "loads_in_loops": 57,
+     "loads_total": 69,
+     "stores_in_loops": 27,
+     "stores_total": 46,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 4,
+     "1": 4
+    }
+   }
+  },
+  "sha256": {
+   "source": "github.com/B-Con/crypto-algorithms sha256.c (BSD-3)",
+   "kind": "real_world_open_source",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "sha256_transform": {
+     "loops": {
+      "affine_dfg": 1,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 2
+     },
+     "depth_hist": {
+      "0": 3
+     },
+     "probe": {
+      "while_loops": 2,
+      "while_with_cmp": 2,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 2,
+      "shr_in_loop": 12
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 71
+     },
+     "memops": {
+      "loads_in_loops": 10,
+      "loads_total": 10,
+      "stores_in_loops": 2,
+      "stores_total": 2,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "sha256_init": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "sha256_update": {
+     "loops": {
+      "affine_dfg": 1,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "sha256_final": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 4
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 8
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 18
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 8,
+      "stores_total": 8,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 6,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 2
+    },
+    "probe": {
+     "while_loops": 2,
+     "while_with_cmp": 2,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 3,
+     "shr_in_loop": 20
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 91
+    },
+    "memops": {
+     "loads_in_loops": 11,
+     "loads_total": 11,
+     "stores_in_loops": 10,
+     "stores_total": 10,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 8
+    }
+   }
+  },
+  "md5": {
+   "source": "github.com/B-Con/crypto-algorithms md5.c (BSD-3)",
+   "kind": "real_world_open_source",
+   "desugared_conds": 0,
+   "n_functions": 4,
+   "functions": {
+    "md5_transform": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 64,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "md5_init": {
+     "loops": {
+      "affine_dfg": 0,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {},
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 0
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "md5_update": {
+     "loops": {
+      "affine_dfg": 1,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 1
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 1,
+      "shr_in_loop": 0
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 0,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 2
+     },
+     "memops": {
+      "loads_in_loops": 1,
+      "loads_total": 1,
+      "stores_in_loops": 0,
+      "stores_total": 0,
+      "affine_apply_in_loops": 0
+     }
+    },
+    "md5_final": {
+     "loops": {
+      "affine_dfg": 4,
+      "affine_carried": 0,
+      "scf_for": 0,
+      "scf_for_carried": 0,
+      "while": 0
+     },
+     "depth_hist": {
+      "0": 4
+     },
+     "probe": {
+      "while_loops": 0,
+      "while_with_cmp": 0,
+      "while_with_call": 0,
+      "decision_ifs_in_loops": 0,
+      "shr_in_loop": 4
+     },
+     "recompute": {
+      "invariant_muldiv_in_loops": 0,
+      "partial_invariant_in_loops": 1,
+      "invariant_ops_total": 0,
+      "outer_sweep_nests": 0,
+      "triangular_nests": 0,
+      "arith_ops_in_loops": 9
+     },
+     "memops": {
+      "loads_in_loops": 0,
+      "loads_total": 0,
+      "stores_in_loops": 4,
+      "stores_total": 4,
+      "affine_apply_in_loops": 0
+     }
+    }
+   },
+   "totals": {
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 4
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 11
+    },
+    "memops": {
+     "loads_in_loops": 1,
+     "loads_total": 65,
+     "stores_in_loops": 4,
+     "stores_total": 4,
+     "affine_apply_in_loops": 0
+    },
+    "depth_hist": {
+     "0": 5
+    }
+   }
+  }
+ },
+ "real_world_blocked": {
+  "sqlite3_amalgamation_3_45_1": "cgeist SIGILL (rc -4) during lowering, zero clang errors; reproduces without --raise-scf-to-affine; global-initializer patch did not help",
+  "sqlite_shell_c": "SIGSEGV in MLIRScanner (VisitMemberExpr/IfStmt) after desugaring 57 loop conditions, zero clang errors",
+  "cJSON": "SIGSEGV in MLIRScanner after global-error VarDecl, zero clang errors; global-initializer patch did not help",
+  "inih": "SIGSEGV in MLIRScanner WhileStmt region after desugar+stub fixes; minimized repros pass, full file fails",
+  "tinyexpr": "SIGSEGV, zero clang errors after stubbing",
+  "base64_aes_crypto": "cgeist emits invalid MLIR (arith.addi/xori operand-type mismatch); -O1 and no-affine fallbacks fail",
+  "our_c1_ladder_e_imv": "crash on arm_neon.h inclusion (rc -5)"
+ },
+ "summary": {
+  "polybench": {
+   "2mm": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 6,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 1,
+     "while": 9
+    },
+    "total_loops": 16,
+    "probe": {
+     "while_loops": 9,
+     "while_with_cmp": 9,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 6,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 38
+    },
+    "probe_loop_share_pct": 56.2
+   },
+   "3mm": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 9,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 6
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "adi": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 7,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 2,
+     "partial_invariant_in_loops": 8,
+     "invariant_ops_total": 2,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 34
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "atax": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 1,
+     "while": 3
+    },
+    "total_loops": 8,
+    "probe": {
+     "while_loops": 3,
+     "while_with_cmp": 3,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 18
+    },
+    "probe_loop_share_pct": 37.5
+   },
+   "bicg": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 5
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "cholesky": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 7,
+     "scf_for_carried": 1,
+     "while": 4
+    },
+    "total_loops": 16,
+    "probe": {
+     "while_loops": 4,
+     "while_with_cmp": 4,
+     "while_with_call": 1,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 3,
+     "arith_ops_in_loops": 24
+    },
+    "probe_loop_share_pct": 25.0
+   },
+   "correlation": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 9,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 1,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 11
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "covariance": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 7,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 7
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "deriche": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 12,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 12,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 18,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 32
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "doitgen": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 5,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 2
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "durbin": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 4,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 3,
+     "arith_ops_in_loops": 10
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "fdtd-2d": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 8,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 8,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 3,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 11
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "floyd-warshall": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 2
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "gemm": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 4,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "gemver": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 7,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 11
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "gesummv": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 2,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 2,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 7
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "gramschmidt": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 6,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 6,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 7
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "heat-3d": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 7,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 7,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 8,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 26
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "jacobi-1d": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 6
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "jacobi-2d": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 5,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 10
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "lu": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 5,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 5,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 4,
+     "arith_ops_in_loops": 5
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "ludcmp": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 9,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 9,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 6,
+     "arith_ops_in_loops": 10
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "mvt": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 4,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "nussinov": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 9
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "seidel-2d": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 9
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "symm": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 4,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 12
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "syr2k": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 4,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 3,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 7
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "syrk": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 4,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 2,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 2,
+     "arith_ops_in_loops": 4
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "trisolv": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 2,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 2,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 3
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "trmm": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 0,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 0
+    },
+    "total_loops": 3,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 1,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 1,
+     "arith_ops_in_loops": 3
+    },
+    "probe_loop_share_pct": 0.0
+   }
+  },
+  "our_kernels": {
+   "e30_lite_kernels": {
+    "n_functions": 4,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 2,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 1
+    },
+    "total_loops": 6,
+    "probe": {
+     "while_loops": 1,
+     "while_with_cmp": 1,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 0,
+     "shr_in_loop": 0
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 0,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 0,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 4
+    },
+    "probe_loop_share_pct": 16.7
+   },
+   "hashjoin_variants": {
+    "n_functions": 2,
+    "loops": {
+     "affine_dfg": 4,
+     "affine_carried": 4,
+     "scf_for": 0,
+     "scf_for_carried": 0,
+     "while": 2
+    },
+    "total_loops": 10,
+    "probe": {
+     "while_loops": 2,
+     "while_with_cmp": 2,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 5,
+     "shr_in_loop": 3
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 4,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 2,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 34
+    },
+    "probe_loop_share_pct": 20.0
+   },
+   "chase_variants": {
+    "n_functions": 2,
+    "loops": {
+     "affine_dfg": 3,
+     "affine_carried": 3,
+     "scf_for": 3,
+     "scf_for_carried": 3,
+     "while": 0
+    },
+    "total_loops": 12,
+    "probe": {
+     "while_loops": 0,
+     "while_with_cmp": 0,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 2,
+     "shr_in_loop": 2
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 0,
+     "partial_invariant_in_loops": 7,
+     "invariant_ops_total": 0,
+     "outer_sweep_nests": 3,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 41
+    },
+    "probe_loop_share_pct": 0.0
+   },
+   "e2f_layout": {
+    "n_functions": 2,
+    "loops": {
+     "affine_dfg": 11,
+     "affine_carried": 6,
+     "scf_for": 1,
+     "scf_for_carried": 0,
+     "while": 2
+    },
+    "total_loops": 20,
+    "probe": {
+     "while_loops": 2,
+     "while_with_cmp": 2,
+     "while_with_call": 0,
+     "decision_ifs_in_loops": 7,
+     "shr_in_loop": 3
+    },
+    "recompute": {
+     "invariant_muldiv_in_loops": 1,
+     "partial_invariant_in_loops": 7,
+     "invariant_ops_total": 1,
+     "outer_sweep_nests": 3,
+     "triangular_nests": 0,
+     "arith_ops_in_loops": 47
+    },
+    "probe_loop_share_pct": 10.0
+   },
+   "c1_ladder": {
+    "error": "raise_failed rc=-5: ist                   0x000000010321dac0 clang::FrontendAction::Execute() + 104 | 28 cgeist         "
+   },
+   "e_imv": {
+    "error": "raise_failed rc=-5: ist                   0x0000000106a79ac0 clang::FrontendAction::Execute() + 104 | 32 cgeist         "
+   }
+  }
+ }
+}
