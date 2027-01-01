@@ -85,6 +85,41 @@ miss volume (~1.26 M one-shots/rep ≈ 63% load), not to C; filter state
 persists across reps like cache state (first settle pass establishes it).
 No measurement has been made at the time of this amendment.
 
+## AMENDMENT 2 (2027-01-01 13:1x EET, still BEFORE first measurement)
+
+Implementation bugfixes found during smoke testing (no timing data seen, no
+design-point or decision-rule change): (1) `cf_alt` alternate-bucket hash was
+unmasked and could index outside the filter array — masked; (2) the B-arms'
+victim-frequency peek ran during the fill phase, where a nearly-empty CLOCK
+table made the victim scan cycle — admission now applies only at full
+occupancy (fill-phase inserts unconditional in ALL arms); (3) watchdog guards
+(bounded loops, exit 4) added to every probe/victim/filter loop so any
+structural pathology fails closed instead of hanging. Official protocol
+unchanged.
+
+## AMENDMENT 3 (2027-01-01 13:2x EET, after smoke run, BEFORE official measurement)
+
+Smoke data (NPROBE=2^20, 2 reps, tag=smoke, discarded — not official data)
+showed ~23-29 ns/probe end-to-end, far below any DRAM-class miss cost. Cause
+identified: the prereg's UNTIMED SETTLE PASS touches exactly the backing lines
+the timed pass re-walks (same pregenerated stream), pre-warming them in
+L2/SLC and collapsing the measured miss cost to LLC latency — a direct
+confound on the hit/miss cost ratio R that the whole OA-5 translation rests
+on. Fix, still pre-official-measurement: the settle pass is REMOVED. Per
+timed rep: COLD phase = 256 MB scrub then timed pass (primary; matches the
+c4 cold convention; backing misses pay true post-scrub latency); WARM phase =
+no scrub, back-to-back timed passes (secondary; logical cache state persists
+across reps in both phases, so both measure steady-state occupancy; warm's
+~98 MB/pass miss working set still exceeds L2+SLC, so misses remain mostly
+DRAM-class there too). Decision rule applies to the COLD phase as primary;
+warm reported as the R-sensitivity secondary. Arms, workload, sketch/filter
+parameters, and thresholds unchanged. Smoke observations logged for
+transparency: hit rates at C=2^13 were A 27%, B1 47.5%, B2 46%, C 29%;
+B1's hit-path sketch tax ~3 ns/access; one implementation bug fixed
+(arm-B victim peek during fill phase cycled an empty CLOCK table — admission
+now applies only at full occupancy; cf_alt index mask; watchdog guards added,
+exit 4).
+
 ## Decision rule (fixed before measurement)
 
 Primary metric: CPU time (getrusage) ns/access; wall secondary; per-rep

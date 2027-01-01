@@ -40,10 +40,14 @@
 // Protocol: one thread; launched under `taskpolicy -c utility` (D8/EV-1
 // clamp; no in-process QOS override so the clamp is not fought). CPU time
 // (getrusage) is the PRIMARY metric, wall + loadavg recorded per rep; quiet
-// threshold loadavg < 12. Per timed rep: 256 MB scrub, one UNTIMED settle
-// pass (restores steady-state cache/sketch/filter occupancy), then the timed
-// pass. Arm order rotated per rep (stride coprime with 4). Raw CSV per
-// session; paired per-rep log-ratio geomeans analyzed offline.
+// threshold loadavg < 12. Two phases per regime: COLD (PRIMARY) = 256 MB
+// scrub before every timed rep (c4 convention; backing misses pay true
+// post-scrub latency); WARM (secondary) = no scrub, back-to-back timed reps.
+// Logical cache/sketch/filter state persists across all reps and phases;
+// there is NO untimed settle pass (it pre-warmed the exact backing lines the
+// timed pass re-walks -- confound removed per prereg Amendment 3). Arm order
+// rotated per rep (stride coprime with 4). Raw CSV per session; paired
+// per-rep log-ratio geomeans analyzed offline.
 // No Sattolo traversal claim: probe order is Fisher-Yates placement, no
 // permutation cycle is walked (c4/e_imv2 convention note).
 //
@@ -109,7 +113,8 @@ static void backing_build(void) {
 
 static inline u32 backing_lookup(u32 tk) {
     u32 j = bk_hash(tk);
-    while (1) {
+    for (u64 guard = 0; ; guard++) {
+        if (guard > (u64)BMASK + 1) { fprintf(stderr, "WATCHDOG: backing_lookup runaway\n"); exit(4); }
         u32 s = bkk[j];
         if (s == tk) return bkv[j];
         if (s == 0) { backing_misses++; return 0; }
@@ -149,7 +154,8 @@ static void cache_init(cache_t *c, unsigned cap) {
 
 static inline int cache_probe(const cache_t *c, u32 tk) {
     unsigned j = chash(tk, c->cbits);
-    while (1) {
+    for (u64 guard = 0; ; guard++) {
+        if (guard > (u64)c->mask + 1) { fprintf(stderr, "WATCHDOG: cache_probe runaway tk=%u\n", tk); exit(4); }
         u32 s = c->ck[j];
         if (s == tk) return (int)j;
         if (s == 0) return -1;
@@ -158,7 +164,9 @@ static inline int cache_probe(const cache_t *c, u32 tk) {
 }
 
 static unsigned clock_victim(cache_t *c) {   // clears ref bits up to victim
+    u64 guard = 0;
     while (1) {
+        if (++guard > 4ULL * c->slots) { fprintf(stderr, "WATCHDOG: clock_victim runaway\n"); exit(4); }
         unsigned j = c->hand;
         if (c->ck[j] == 0) { c->hand = (j + 1) & c->mask; continue; }
         if (c->cref[j]) { c->cref[j] = 0; c->hand = (j + 1) & c->mask; }
@@ -168,7 +176,11 @@ static unsigned clock_victim(cache_t *c) {   // clears ref bits up to victim
 
 static void cache_place(cache_t *c, u32 tk, u32 v) {   // fill phase
     unsigned j = chash(tk, c->cbits);
-    while (c->ck[j]) j = (j + 1) & c->mask;
+    for (u64 guard = 0; ; guard++) {
+        if (guard > (u64)c->mask + 1) { fprintf(stderr, "WATCHDOG: cache_place runaway\n"); exit(4); }
+        if (!c->ck[j]) break;
+        j = (j + 1) & c->mask;
+    }
     c->ck[j] = tk; c->cv[j] = v; c->cref[j] = 1; c->occ++;
 }
 static void cache_evict_place(cache_t *c, u32 tk, u32 v) {
@@ -217,7 +229,7 @@ static void cf_insert(u8 *cf, u32 k) {
         u8 of = base[s]; base[s] = f; f = of;
         b = cf_alt(b, f);
     }
-    cf[4 * cf_b1(k) + (xs() & 3)] = f;   // declared fallback: overwrite
+    fprintf(stderr, "WATCHDOG: cf_insert exhausted kicks (filter over-full)\n"); exit(4);
 }
 
 // ---- arm bodies (identical except the admission decision on miss) ----------
@@ -246,14 +258,18 @@ static runstats_t run_arm(cache_t *c, int arm, const u32 *probes) {
                 c->since_reset = 0;
                 for (unsigned q = 0; q < 4u * c->W; q++) c->sk[q] >>= 1;
             }
-            unsigned cand = sk_est(c, k);
-            unsigned vj = clock_victim(c);             // peek: clears ref bits (declared)
-            unsigned vest = sk_est(c, UNKVAL(c->ck[vj]));
-            if (cand > vest) {
-                if (c->occ < c->cap) cache_place(c, tk, v);
-                else { c->ck[vj] = tk; c->cv[vj] = v; c->cref[vj] = 1; c->hand = (vj + 1) & c->mask; }
+            if (c->occ < c->cap) {                     // fill phase: admission moot
+                cache_place(c, tk, v);
+            } else {
+                unsigned cand = sk_est(c, k);
+                unsigned vj = clock_victim(c);         // peek: clears ref bits (declared)
+                unsigned vest = sk_est(c, UNKVAL(c->ck[vj]));
+                if (cand > vest) {
+                    c->ck[vj] = tk; c->cv[vj] = v; c->cref[vj] = 1;
+                    c->hand = (vj + 1) & c->mask;
+                }
+                // else: rejected, cache untouched, hand stays at vj (declared)
             }
-            // else: rejected, cache untouched, hand stays at vj (declared)
         } else {                                       // C: cuckoo doorkeeper
             if (cf_contains(c->cf, k)) {
                 if (c->occ < c->cap) cache_place(c, tk, v);
@@ -346,7 +362,7 @@ int main(int argc, char **argv) {
     for (int a = 0; a < NARM; a++) cache_alloc(&ca[a], CREG[2]);
 
     printf("# e_tinylfu P7-X-TINYLFU: tag=%s seed=%llu reps=%d; CPU time PRIMARY\n", tag, (unsigned long long)seed, reps);
-    printf("tag,seed,C,arm,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
+    printf("tag,seed,C,arm,phase,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
 
     for (int g = 0; g < 3; g++) {
         unsigned cap = CREG[g];
@@ -354,6 +370,7 @@ int main(int argc, char **argv) {
 
         // pre-timing verification pass: every arm once, gated (fail-closed)
         for (int a = 0; a < NARM; a++) {
+            fprintf(stderr, "regime C=%u: verify arm %s ...\n", cap, ARM_NAMES[a]); fflush(stderr);
             backing_misses = 0;
             runstats_t st = run_arm(&ca[a], a, probes);
             if (st.sink != oracle_sink || st.hits + st.misses != NPROBE || backing_misses) {
@@ -365,23 +382,25 @@ int main(int argc, char **argv) {
         fprintf(stderr, "regime C=%u: verification pass OK (all %d arms == oracle)\n", cap, NARM);
 
         for (int r = 0; r < reps; r++) {
-            for (int v = 0; v < NARM; v++) {           // rotated order (D8)
-                int a = (v + r) % NARM;
-                scrub_cache();
-                run_arm(&ca[a], a, probes);            // untimed settle pass (steady state)
-                backing_misses = 0;
-                double c0 = cpu_ms(), w0 = wall();
-                runstats_t st = run_arm(&ca[a], a, probes);
-                double w1 = wall(), c1 = cpu_ms();
-                if (st.sink != oracle_sink || st.hits + st.misses != NPROBE || backing_misses) {
-                    fprintf(stderr, "SINK DRIFT regime %d arm %s rep %d (fail-closed)\n", g, ARM_NAMES[a], r);
-                    return 2;
+            for (int phase = 0; phase < 2; phase++) {         // 0=warm (secondary), 1=cold (PRIMARY)
+                for (int v = 0; v < NARM; v++) {              // rotated order (D8)
+                    int a = (v + r) % NARM;
+                    if (phase == 1) scrub_cache();
+                    backing_misses = 0;
+                    double c0 = cpu_ms(), w0 = wall();
+                    runstats_t st = run_arm(&ca[a], a, probes);
+                    double w1 = wall(), c1 = cpu_ms();
+                    if (st.sink != oracle_sink || st.hits + st.misses != NPROBE || backing_misses) {
+                        fprintf(stderr, "SINK DRIFT regime %d arm %s rep %d (fail-closed)\n", g, ARM_NAMES[a], r);
+                        return 2;
+                    }
+                    printf("%s,%llu,%u,%s,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
+                           tag, (unsigned long long)seed, cap, ARM_NAMES[a],
+                           phase == 1 ? "cold" : "warm", r,
+                           c1 - c0, (w1 - w0) / 1e6, st.hits, st.misses, load1());
                 }
-                printf("%s,%llu,%u,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
-                       tag, (unsigned long long)seed, cap, ARM_NAMES[a], r,
-                       c1 - c0, (w1 - w0) / 1e6, st.hits, st.misses, load1());
+                fflush(stdout);
             }
-            fflush(stdout);
         }
     }
     fclose(out);

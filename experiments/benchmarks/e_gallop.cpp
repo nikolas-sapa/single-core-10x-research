@@ -290,6 +290,68 @@ static NOINLINE sz xLinCtrl(const u32* big, sz nbig, const u32* small, sz nsmall
     return cnt;
 }
 
+// ---------------------------------------------------- unified arms
+// Addendum 2: ONE function body containing both paths; a volatile-loaded
+// flag selects gallop vs continue-linear after the shared 8-step prefix.
+// Same machine code, different flag value => the delta IS the mechanism.
+static volatile int g_uniOn = 1;
+
+static NOINLINE sz xUni(const u32* big, sz nbig, const u32* small, sz nsmall, u32* out) {
+    const int on = g_uniOn; // volatile load: compiler cannot fold
+    sz cur = 0, cnt = 0;
+    for (sz i = 0; i < nsmall; ++i) {
+        u32 x = small[i];
+        if (cur >= nbig) break;
+        u32 bv = big[cur];
+        if (bv > x) continue;
+        if (bv == x) { out[cnt++] = x; ++cur; continue; }
+        sz lim = (cur + 8 < nbig) ? cur + 8 : nbig;
+        sz j = cur + 1;
+        while (j < lim && big[j] < x) ++j;
+        if (j < lim) {
+            if (big[j] == x) { out[cnt++] = x; cur = j + 1; }
+            else cur = j;
+        } else if (on) {
+            cur = gallopLowerFrom(big, nbig, j - 1, x);
+            if (cur < nbig && big[cur] == x) { out[cnt++] = x; ++cur; }
+        } else {
+            while (j < nbig && big[j] < x) ++j;
+            cur = j;
+            if (cur < nbig && big[cur] == x) { out[cnt++] = x; ++cur; }
+        }
+    }
+    return cnt;
+}
+
+// Naive-form uni pair: gallop on EVERY advance (no 8-step prefix) vs pure
+// linear — measures the raw-galloping insurance with clean codegen.
+static NOINLINE sz xUniNaive(const u32* big, sz nbig, const u32* small, sz nsmall, u32* out) {
+    const int on = g_uniOn;
+    sz cur = 0, cnt = 0;
+    for (sz i = 0; i < nsmall; ++i) {
+        u32 x = small[i];
+        if (cur >= nbig) break;
+        u32 bv = big[cur];
+        if (bv < x) {
+            if (on) {
+                cur = gallopLowerFrom(big, nbig, cur, x);
+                if (cur < nbig && big[cur] == x) { out[cnt++] = x; ++cur; }
+            } else {
+                while (cur < nbig && big[cur] < x) ++cur;
+                if (cur < nbig && big[cur] == x) { out[cnt++] = x; ++cur; }
+            }
+        } else if (bv == x) {
+            out[cnt++] = x; ++cur;
+        }
+    }
+    return cnt;
+}
+
+static sz xUniOn(const u32* b, sz nb, const u32* s, sz ns, u32* o)  { g_uniOn = 1; return xUni(b, nb, s, ns, o); }
+static sz xUniOff(const u32* b, sz nb, const u32* s, sz ns, u32* o) { g_uniOn = 0; return xUni(b, nb, s, ns, o); }
+static sz xNaiveOn(const u32* b, sz nb, const u32* s, sz ns, u32* o)  { g_uniOn = 1; return xUniNaive(b, nb, s, ns, o); }
+static sz xNaiveOff(const u32* b, sz nb, const u32* s, sz ns, u32* o) { g_uniOn = 0; return xUniNaive(b, nb, s, ns, o); }
+
 // ------------------------------------------------------- merge arms
 // Oracle + baseline: hand-written two-pointer merge.
 static NOINLINE void mOracle(const u32* a, sz na, const u32* b, sz nb, u32* out) {
@@ -352,6 +414,42 @@ static NOINLINE void mTrim(const u32* a, sz na, const u32* b, sz nb, u32* out) {
     std::copy(b + hiB, b + nb, o);
 }
 
+// B5/B6 (addendum 2): unified gallop-merge — one body, volatile flag
+// selects MIN_GALLOP=7 (gallop live) vs INT_MAX (gallop unreachable).
+static NOINLINE void mUni(const u32* a, sz na, const u32* b, sz nb, u32* out) {
+    const int on = g_uniOn;
+    const int MIN_GALLOP = on ? 7 : (1 << 30);
+    sz i = 0, j = 0, k = 0;
+    int mode = 0; // 0 = linear, 1 = b winning (gallop in b), 2 = a winning
+    int bWin = 0, aWin = 0;
+    while (i < na && j < nb) {
+        if (mode == 0) {
+            if (b[j] < a[i]) {
+                out[k++] = b[j++];
+                if (++bWin >= MIN_GALLOP) { mode = 1; bWin = 0; aWin = 0; }
+                else aWin = 0;
+            } else {
+                out[k++] = a[i++];
+                if (++aWin >= MIN_GALLOP) { mode = 2; bWin = 0; aWin = 0; }
+                else bWin = 0;
+            }
+        } else if (mode == 1) {
+            sz idx = (b[j] >= a[i]) ? j : gallopLowerFrom(b, nb, j, a[i]);
+            while (j < idx) out[k++] = b[j++];
+            mode = 0;
+        } else {
+            sz idx = (a[i] > b[j]) ? i : gallopLowerFrom(a, na, i, b[j]);
+            while (i < idx) out[k++] = a[i++];
+            mode = 0;
+        }
+    }
+    while (i < na) out[k++] = a[i++];
+    while (j < nb) out[k++] = b[j++];
+}
+
+static void mUniOn(const u32* a, sz na, const u32* b, sz nb, u32* o)  { g_uniOn = 1; mUni(a, na, b, nb, o); }
+static void mUniOff(const u32* a, sz na, const u32* b, sz nb, u32* o) { g_uniOn = 0; mUni(a, na, b, nb, o); }
+
 // ------------------------------------------------------------ driver
 static const int REPS = 7;
 static const int WARM = 2;
@@ -365,6 +463,10 @@ static const XArm XARMS[] = {
     {"gallop",     xGallop},
     {"gallop_hyb", xGallopHyb},
     {"lin_ctrl",   xLinCtrl},
+    {"uni_gallop", xUniOn},
+    {"uni_lin",    xUniOff},
+    {"uni_gallop_naive", xNaiveOn},
+    {"uni_lin_naive",    xNaiveOff},
 };
 struct MArm { const char* name; void (*fn)(const u32*, sz, const u32*, sz, u32*); };
 static const MArm MARMS[] = {
@@ -372,6 +474,8 @@ static const MArm MARMS[] = {
     {"gallop",   mGallop},
     {"trim_bin", mTrim},
     {"lin_ctrl", mOracle}, // B4: same-code-style linear control (addendum 1)
+    {"uni_gallop", mUniOn},
+    {"uni_lin",    mUniOff},
 };
 
 int main(int argc, char** argv) {

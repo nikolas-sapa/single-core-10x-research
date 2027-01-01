@@ -39,20 +39,23 @@ ARMS=(
 N=${#ARMS[@]}
 
 echo "arm,rep,cpu_ms,wall_ms"
-REFSINK=""
+HJREF=""; BFSREF=""   # per-harness sink gates (different workloads)
 for ((r=0; r<REPS; r++)); do
   for ((i=0; i<N; i++)); do
     a=$(( (i + r) % N ))                      # rotate order per rep (D8 rule)
     IFS='|' read -r name bin arg <<< "${ARMS[$a]}"
     RES=$("$bin" "$arg" "$r" 2>"$OUT/sink.tmp")
     SINK=$(sed 's/sink=//' "$OUT/sink.tmp")
-    if [ -z "$REFSINK" ]; then REFSINK=$SINK; fi
-    if [ "$SINK" != "$REFSINK" ]; then
-      echo "SINK MISMATCH: arm $name rep $r sink $SINK expected $REFSINK" >&2
-      exit 1
-    fi
+    case "$name" in
+      hj_*) if [ -z "$HJREF" ]; then HJREF=$SINK; fi
+            if [ "$SINK" != "$HJREF" ]; then
+              echo "SINK MISMATCH: arm $name rep $r sink $SINK expected $HJREF" >&2; exit 1; fi ;;
+      bfs_*) if [ -z "$BFSREF" ]; then BFSREF=$SINK; fi
+             if [ "$SINK" != "$BFSREF" ]; then
+               echo "SINK MISMATCH: arm $name rep $r sink $SINK expected $BFSREF" >&2; exit 1; fi ;;
+    esac
     echo "$name,$r,$SINK" >> "$SINKLOG"
-    echo "$RES"
+    echo "$name,$(echo "$RES" | cut -d, -f2-)"
   done
 done
-echo "sink gate OK: all $((REPS * N)) reps sink=$REFSINK" >&2
+echo "sink gate OK: all $((REPS * N)) reps, per-harness gates passed" >&2

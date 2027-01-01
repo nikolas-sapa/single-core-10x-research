@@ -147,3 +147,43 @@ record; the CONTROL RUN (e_gallop_sA2/sB2.csv) is the primary evidence
 for the verdict. Crossover prediction restated against the
 like-for-like pair: A3 overtakes A5 when mean A-gap ≳ 8–64; below it
 A3 ≤ A5 (gallop pays probe overhead with no payout).
+
+## ADDENDUM 2 (appended BEFORE any unified-arm measurement)
+
+The m_alt anomaly (gallop arm 2.4× faster than every other arm with
+zero gallop firings, not reproducible when the same loop is compiled
+standalone) isolates a CODEGEN confound: Apple clang specializes the
+linear path differently depending on whether gallop branches are
+present in the function body, and that codegen swing (~2.5×) is larger
+than the claimed galloping effect. Arm-level comparisons vs stdlib or
+vs separately-compiled linear controls are therefore NOT mechanism
+evidence on this compiler. The attribution-critical comparison is the
+UNIFIED ARM PAIR: one function body containing both the linear path
+and the gallop path, with a runtime flag (volatile-loaded, immune to
+constant folding) selecting which path executes after the shared
+8-step prefix:
+  - `uni_gallop` (A6/B5): flag ON — exhaustive-8 prefix then
+    exponential search (intersection) / streak-triggered gallop
+    (merge, MIN_GALLOP=7).
+  - `uni_lin` (A7/B6): flag OFF — same shared prefix, then the linear
+    scan continues to completion (intersection) / streaks never
+    trigger (merge, threshold INT_MAX).
+Both arms are the SAME machine code with different flag values;
+branch predictor and icache state are identical by construction.
+The delta between them IS the galloping mechanism, nothing else.
+
+DECISION RULE (final, amends Addendum 1): the mechanism verdict is
+made on the uni pairs ONLY:
+  - Mechanism SUPPORTED iff uni_gallop ≥ 1.30× vs uni_lin on at least
+    one skewed intersection config AND on at least one presorted-merge
+    config (m_k* or m_cluster), with 95% log-t CIs excluding 1.0 in
+    BOTH control sessions, AND uni_gallop ≤ 1.05× (≤5% insurance) on
+    x_unif_r1 and on m_alt/m_nat (no-fire/low-fire cases).
+  - Mechanism FALSIFIED iff in BOTH sessions uni_gallop ≥ 1.0 nowhere
+    (never beats the identical-code linear), or insurance > 5%.
+  - GRAY otherwise. Arm-level (stdlib etc.) results are reported as
+    deployment context with the codegen caveat attached, and never
+    used for the verdict.
+Crossover (prediction 1) likewise read from the uni pair across the
+ovl_p sweep and the m_k sweep. Sessions A3/B3 (new code) are primary;
+A/B and A2/B2 are retained as the codegen-artifact record.
