@@ -96,3 +96,20 @@ coordinator). MLIR toolchain confirmed installed (llvm 23.1.8, 17 mlir tools).
   baselines*, not with tuned CSR kernels. Representation wins on graphs come
   from the CSR conversion itself (the X2 ≈5,300× edge-list→CSR result), not
   from a sparse-linear-algebra runtime.
+
+## EV-2 — kperf PMU cycle accounting [BLOCKED — environment, honestly recorded]
+
+- **Status (2027-01-01):** BLOCKED on this machine. Evidence: `kperf` CLI absent
+  (`command not found`), no full Xcode (`xcrun xctrace` → "not a developer tool"),
+  CommandLineTools has no xctrace/instruments, `sudo` requires a password (no
+  passwordless root for ktrace/kperf). Apple Silicon PMU counters are not
+  reachable from user space without one of these.
+- **Unlock paths (any one suffices):** (1) install full Xcode → `xctrace record
+  --template Counters`; (2) a sudo session for `ktrace`-based kperf collection;
+  (3) rerun the harness on Linux with `perf stat -e cycles,instructions,
+  branch-misses,cache-misses,LLC-load-misses`.
+- **Honest consequence:** all current speedup claims rest on wall-clock timing
+  (mach_absolute_time, CLOCK_MONOTONIC) + sink verification, not counter
+  attribution. Mechanism-level claims (which stall class a technique removes)
+  remain [MODEL]-graded until EV-2 or a Linux rerun lands. No claim in
+  FINDINGS_MAP.md depends on counter data alone.
