@@ -25,3 +25,5 @@ experiments/e30_census/__pycache__/
 experiments/e30_lite/kernels.o
 phase7/raw/e_bdl_driver
 phase7/raw/lib_e_bdl.dylib
+experiments/benchmarks/p7cr6_router
+experiments/benchmarks/p7ord_comp
