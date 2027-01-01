@@ -44,3 +44,25 @@ claims are credible in kind — bad-representation penalties are astronomical;
 in real software wherever code sits nearer the edge-list end than the CSR end;
 (3) this is T1/T2-class (representation change = software change); it does not
 help T3 binaries. Raw: phase3/raw/x2_run1.txt (and this file).
+
+## X4 — ODeSSy/UJOpt falsifier [RESOLVED cheaply, negative-for-our-kernels]
+
+- ODeSSy-class (proof-gated *safety-check* elimination + guard-synthesized
+  cloning): our W1/W2 C kernels contain no safety checks — nothing to eliminate.
+  The opportunity class lives in bounds-checked/managed code (Julia/Swift/Java).
+  Logged as NOT-APPLICABLE to C kernels rather than "tested and won".
+- UJOpt-class (automated unroll-and-jam/batching): X1 already showed -O3 does
+  not discover the batch form; the pass remains the designed-but-unbuilt
+  BatchedDependentLoad (D4). Compilers-as-shipped: negative.
+
+## X5 — Sattolo correction applied campaign-wide [MEASURED]
+
+All chain benchmarks corrected to single-cycle permutations (see
+phase5/audit_rho.md). Corrected headline numbers: layout result ~5.2× (was 4.2×),
+batch-32 recovery ~13.7× (was 10.3×). Code carries SATTOLO comments; old raw
+data preserved for provenance.
+
+## E3.0 status
+
+Polygeist clone + cmake + build started in background (process log via
+coordinator). MLIR toolchain confirmed installed (llvm 23.1.8, 17 mlir tools).
