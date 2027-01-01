@@ -1,0 +1,13 @@
+arm,cache,n,mean_ms,min_ms,p25_ms,median_ms,iqr_pct
+A_hash_aos_scalar,warm,21,51.699,29.557,36.170,48.066,45.8
+A_hash_aos_scalar,cold,21,51.818,26.666,41.206,50.867,41.4
+B_hash_soa_scalar,warm,21,45.105,28.381,35.853,39.643,41.2
+B_hash_soa_scalar,cold,21,43.357,25.243,33.627,42.630,36.3
+C_hash_soa_simd,warm,21,61.416,40.960,47.846,52.710,48.4
+C_hash_soa_simd,cold,21,62.605,32.620,53.730,60.720,27.3
+D_hash_soa_simd_batch32_pf,warm,21,69.637,47.595,55.440,66.786,34.4
+D_hash_soa_simd_batch32_pf,cold,21,68.262,38.182,49.200,67.077,49.9
+E_perfect_direct_scalar,warm,21,30.520,8.695,11.577,16.732,87.0
+E_perfect_direct_scalar,cold,21,20.877,8.197,12.443,19.549,76.2
+F_perfect_direct_batch32_pf,warm,21,33.257,18.263,25.350,30.486,43.6
+F_perfect_direct_batch32_pf,cold,21,28.552,14.554,21.587,25.349,43.3

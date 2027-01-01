@@ -1,0 +1,91 @@
+comparison,cache,statistic,value
+A/C portfolio core,warm,geomean,0.825
+A/C portfolio core,warm,median,0.809
+A/C portfolio core,warm,ci95_lo,0.706
+A/C portfolio core,warm,ci95_hi,1.034
+A/C portfolio core,warm,min_ratio,0.706
+A/C portfolio core,cold,geomean,0.823
+A/C portfolio core,cold,median,0.836
+A/C portfolio core,cold,ci95_lo,0.759
+A/C portfolio core,cold,ci95_hi,0.886
+A/C portfolio core,cold,min_ratio,0.759
+C/D batch marginal,warm,geomean,0.876
+C/D batch marginal,warm,median,0.865
+C/D batch marginal,warm,ci95_lo,0.789
+C/D batch marginal,warm,ci95_hi,0.989
+C/D batch marginal,warm,min_ratio,0.789
+C/D batch marginal,cold,geomean,0.925
+C/D batch marginal,cold,median,0.942
+C/D batch marginal,cold,ci95_lo,0.761
+C/D batch marginal,cold,ci95_hi,1.099
+C/D batch marginal,cold,min_ratio,0.761
+A/E total (PH vs baseline),warm,geomean,2.322
+A/E total (PH vs baseline),warm,median,2.706
+A/E total (PH vs baseline),warm,ci95_lo,0.508
+A/E total (PH vs baseline),warm,ci95_hi,3.585
+A/E total (PH vs baseline),warm,min_ratio,0.508
+A/E total (PH vs baseline),cold,geomean,2.746
+A/E total (PH vs baseline),cold,median,2.693
+A/E total (PH vs baseline),cold,ci95_lo,1.689
+A/E total (PH vs baseline),cold,ci95_hi,4.524
+A/E total (PH vs baseline),cold,min_ratio,1.689
+C/E PH marginal on SoA+SIMD,warm,geomean,2.815
+C/E PH marginal on SoA+SIMD,warm,median,3.150
+C/E PH marginal on SoA+SIMD,warm,ci95_lo,0.491
+C/E PH marginal on SoA+SIMD,warm,ci95_hi,4.914
+C/E PH marginal on SoA+SIMD,warm,min_ratio,0.491
+C/E PH marginal on SoA+SIMD,cold,geomean,3.335
+C/E PH marginal on SoA+SIMD,cold,median,3.151
+C/E PH marginal on SoA+SIMD,cold,ci95_lo,2.211
+C/E PH marginal on SoA+SIMD,cold,ci95_hi,5.947
+C/E PH marginal on SoA+SIMD,cold,min_ratio,2.211
+D/E PH marginal on full portfolio,warm,geomean,3.212
+D/E PH marginal on full portfolio,warm,median,3.670
+D/E PH marginal on full portfolio,warm,ci95_lo,0.587
+D/E PH marginal on full portfolio,warm,ci95_hi,5.788
+D/E PH marginal on full portfolio,warm,min_ratio,0.587
+D/E PH marginal on full portfolio,cold,geomean,3.605
+D/E PH marginal on full portfolio,cold,median,3.431
+D/E PH marginal on full portfolio,cold,ci95_lo,2.224
+D/E PH marginal on full portfolio,cold,ci95_hi,5.484
+D/E PH marginal on full portfolio,cold,min_ratio,2.224
+F/E batch on PH (redundancy test),warm,geomean,1.491
+F/E batch on PH (redundancy test),warm,median,1.799
+F/E batch on PH (redundancy test),warm,ci95_lo,0.323
+F/E batch on PH (redundancy test),warm,ci95_hi,2.236
+F/E batch on PH (redundancy test),warm,min_ratio,0.323
+F/E batch on PH (redundancy test),cold,geomean,1.465
+F/E batch on PH (redundancy test),cold,median,1.297
+F/E batch on PH (redundancy test),cold,ci95_lo,1.054
+F/E batch on PH (redundancy test),cold,ci95_hi,2.292
+F/E batch on PH (redundancy test),cold,min_ratio,1.054
+F/D PH+batch vs portfolio+batch,warm,geomean,0.464
+F/D PH+batch vs portfolio+batch,warm,median,0.464
+F/D PH+batch vs portfolio+batch,warm,ci95_lo,0.375
+F/D PH+batch vs portfolio+batch,warm,ci95_hi,0.584
+F/D PH+batch vs portfolio+batch,warm,min_ratio,0.375
+F/D PH+batch vs portfolio+batch,cold,geomean,0.406
+F/D PH+batch vs portfolio+batch,cold,median,0.388
+F/D PH+batch vs portfolio+batch,cold,ci95_lo,0.343
+F/D PH+batch vs portfolio+batch,cold,ci95_hi,0.524
+F/D PH+batch vs portfolio+batch,cold,min_ratio,0.343
+A/B layout,warm,geomean,1.124
+A/B layout,warm,median,1.103
+A/B layout,warm,ci95_lo,0.993
+A/B layout,warm,ci95_hi,1.445
+A/B layout,warm,min_ratio,0.993
+A/B layout,cold,geomean,1.189
+A/B layout,cold,median,1.216
+A/B layout,cold,ci95_lo,1.050
+A/B layout,cold,ci95_hi,1.269
+A/B layout,cold,min_ratio,1.050
+B/C SIMD after layout,warm,geomean,0.734
+B/C SIMD after layout,warm,median,0.737
+B/C SIMD after layout,warm,ci95_lo,0.640
+B/C SIMD after layout,warm,ci95_hi,0.842
+B/C SIMD after layout,warm,min_ratio,0.640
+B/C SIMD after layout,cold,geomean,0.692
+B/C SIMD after layout,cold,median,0.689
+B/C SIMD after layout,cold,ci95_lo,0.612
+B/C SIMD after layout,cold,ci95_hi,0.821
+B/C SIMD after layout,cold,min_ratio,0.612
