@@ -884,3 +884,16 @@ GATE FAIL s1 b1000000 rep0 try1 nsink=1 wallcpu_viol=2 load=3.05
 arm=A batch=1000000 rep=0 cpu_ms=3071.86 reps=1
 arm=B batch=1000000 rep=0 cpu_ms=16167.06 reps=1
 arm=C batch=1000000 rep=0 cpu_ms=21364.39 reps=1
+arm=C batch=1000000 rep=0 cpu_ms=10100.93 reps=1
+arm=B batch=1000000 rep=0 cpu_ms=12143.17 reps=1
+arm=A batch=1000000 rep=0 cpu_ms=4981.23 reps=1
+GATE FAIL s1 b1000000 rep0 try2 nsink=1 wallcpu_viol=4 load=8.90
+arm=A batch=1000000 rep=0 cpu_ms=6092.46 reps=1
+arm=B batch=1000000 rep=0 cpu_ms=10928.14 reps=1
+arm=C batch=1000000 rep=0 cpu_ms=4704.28 reps=1
+arm=C batch=1000000 rep=0 cpu_ms=8832.33 reps=1
+arm=B batch=1000000 rep=0 cpu_ms=10667.20 reps=1
+arm=A batch=1000000 rep=0 cpu_ms=5110.51 reps=1
+GATE FAIL s1 b1000000 rep0 try3 nsink=1 wallcpu_viol=4 load=38.22
+arm=A batch=1000000 rep=0 cpu_ms=4927.13 reps=1
+arm=B batch=1000000 rep=0 cpu_ms=9169.67 reps=1

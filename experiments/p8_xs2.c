@@ -415,6 +415,10 @@ int main(int argc,char**argv){
     q1=xm((size_t)NV*4,"q1"); q2=xm((size_t)NV*4,"q2");
     fq=xm((size_t)NV*4,"fq"); fqstamp=xm((size_t)NV*sizeof(unsigned),"fqstamp");
     brkv=xm((size_t)NV*sizeof(int),"brk"); inse=xm((size_t)NV*sizeof(int),"inse"); insv=xm((size_t)NV*sizeof(int),"insv");
+    ea0=xm(EMAX,"ea0"); rt0=xm(EMAX,"rt0");
+    dst0=xm(EMAX*4,"dst0"); enx0=xm(EMAX*4,"enx0"); ehd0=xm((size_t)NV*4,"ehd0");
+    d0=xm((size_t)NV*4,"d0"); p0=xm((size_t)NV*4,"p0");
+
 
     const unsigned long long seed =
         0x50385238ULL*2654435761ULL

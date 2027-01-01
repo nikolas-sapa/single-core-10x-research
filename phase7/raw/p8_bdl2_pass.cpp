@@ -27,7 +27,9 @@
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Dominators.h"
+#include "llvm/IR/GetElementPtrTypeIterator.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
@@ -104,15 +106,22 @@ static bool isItemScopedAccumulator(PHINode *P, Loop *O, BasicBlock *OLatch) {
     return false;
   if (!P->getType()->isIntegerTy())
     return false;
-  if (!isa<ConstantInt>(P->getIncomingValueForBlock(O->getLoopPreheader())))
+  BasicBlock *OPre = O->getLoopPreheader();
+  if (!OPre || !OLatch)
+    return false;
+  // Defensive: the phi may not even be an outer-header phi (the scanner
+  // probes every loop's phis); getBasicBlockIndex is checked, never OOB.
+  if (P->getBasicBlockIndex(OPre) < 0 || P->getBasicBlockIndex(OLatch) < 0)
+    return false;
+  auto *PreC =
+      dyn_cast<ConstantInt>(P->getIncomingValueForBlock(OPre));
+  if (!PreC)
     return false;
   Value *LatchV = P->getIncomingValueForBlock(OLatch);
   auto *BO = dyn_cast_or_null<BinaryOperator>(
       dyn_cast<Instruction>(LatchV));
   if (!BO || !O->contains(BO->getParent()))
     return false;
-  auto *PreC = cast<ConstantInt>(P->getIncomingValueForBlock(
-      O->getLoopPreheader()));
   switch (BO->getOpcode()) {
   case Instruction::Add:
   case Instruction::Or:
@@ -436,7 +445,7 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
                                           N.StartInstrs.end());
   SmallPtrSet<Instruction *, 32> MergeSet(N.MergeInstrs.begin(),
                                           N.MergeInstrs.end());
-  SmallPtrSet<Instruction *, 64> LoopSet;
+  SmallPtrSet<Instruction *, 32> LoopSet;
   for (BasicBlock *BB : N.LoopBlocks)
     for (Instruction &I : *BB)
       LoopSet.insert(&I);
