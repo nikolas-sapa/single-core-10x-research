@@ -1,0 +1,2 @@
+perfect-table build: 2.9 ms (untimed in reps)
+SINKS OK sum=1390882729966931 hits=524288/2097152 (all 6 arms identical)
