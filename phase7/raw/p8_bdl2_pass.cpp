@@ -765,7 +765,6 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
       // clones every instruction into its block; phase 2 remaps operands,
       // phi incomings, and rewires terminators — cross-block forward
       // references resolve in phase 2).
-      DenseMap<BasicBlock *, BasicBlock *> BMap;
       for (BasicBlock *BB : N.LoopBlocks) {
         if (BB == N.H)
           continue;
@@ -833,18 +832,12 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
     BasicBlock *FirstDiamond =
         FuseSelect ? nullptr : BMap.lookup(BodyBB);
     assert((FuseSelect || FirstDiamond) && "body clone missing");
-    if (FuseSelect) {
-      BasicBlock *Hop = *HopForLane;
-      if (N.BodyEdgeOnFalse)
-        BranchInst::Create(MgB[j], Hop, CondC, CkB[j]);
-      else
-        BranchInst::Create(Hop, MgB[j], CondC, CkB[j]);
-    } else {
-      if (N.BodyEdgeOnFalse)
-        BranchInst::Create(MgB[j], FirstDiamond, CondC, CkB[j]);
-      else
-        BranchInst::Create(FirstDiamond, MgB[j], CondC, CkB[j]);
-    }
+    if (N.BodyEdgeOnFalse)
+      BranchInst::Create(MgB[j], FuseSelect ? Hop : FirstDiamond, CondC,
+                         CkB[j]);
+    else
+      BranchInst::Create(FuseSelect ? Hop : FirstDiamond, MgB[j], CondC,
+                         CkB[j]);
 
     // lane merge: one phi per header phi (advanced vs idle-unchanged)
     for (unsigned p = 0; p < N.HPhis.size(); ++p) {
