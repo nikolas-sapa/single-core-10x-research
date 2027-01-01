@@ -1,0 +1,29 @@
+=== PAIRED SPEEDUP (naive/arm, CPU time), 14 obs (2 sessions x 7 reps) ===
+arm             median               IQR  geomean        95% CI (log-t)
+hj_sel           1.055   [0.970,1.297]     1.125   [0.954,1.325]
+hj_manual8       1.365   [1.223,1.638]     1.432   [1.185,1.731]
+hj_manual16      1.474   [1.223,2.091]     1.570   [1.321,1.866]
+hj_canon         1.146   [0.993,1.520]     1.227   [1.071,1.406]
+hj_canonp        0.485   [0.443,0.629]     0.534   [0.457,0.624]
+hj_bdlp8         0.921   [0.787,1.133]     0.944   [0.790,1.127]
+hj_bdlp16        1.019   [0.889,1.317]     1.043   [0.893,1.219]
+
+bfs_pf           1.198   [1.110,1.237]     1.174   [1.096,1.258]
+bfs_batch8       1.080   [1.031,1.099]     1.069   [1.030,1.110]
+bfs_batch16      1.085   [0.996,1.124]     1.061   [0.987,1.141]
+bfs_gather8      0.952   [0.915,1.008]     0.926   [0.842,1.019]
+bfs_gather16     1.031   [0.912,1.046]     0.974   [0.875,1.085]
+bfs_bdlg8        0.999   [0.938,1.027]     0.962   [0.900,1.029]
+bfs_bdlg16       1.048   [0.950,1.078]     0.990   [0.911,1.076]
+
+=== PASS EFFECT ON PREDICATED FORM: bdlp/K vs canonp (isolates the pass) ===
+hj_bdlp8         1.772   [1.678,1.888]     1.767   [1.652,1.889]
+hj_bdlp16        2.028   [1.760,2.125]     1.953   [1.778,2.146]
+
+=== MANUAL vs PASS at same K on real probe ===
+hj_manual8   /hj_bdlp8    0.687   [0.650,0.719]     0.659   [0.590,0.736]
+hj_manual16  /hj_bdlp16   0.661   [0.540,0.796]     0.664   [0.583,0.758]
+
+=== per-session medians (absolute cpu ms; NOT cross-session comparable) ===
+-- main: bfs_batch16=3.4  bfs_batch8=3.5  bfs_bdlg16=3.6  bfs_bdlg8=3.9  bfs_gather16=3.7  bfs_gather8=3.8  bfs_naive=3.7  bfs_pf=3.1  hj_bdlp16=102.9  hj_bdlp8=116.5  hj_canon=77.9  hj_canonp=209.3  hj_manual16=60.8  hj_manual8=66.3  hj_naive=91.0  hj_sel=81.5
+-- rep2: bfs_batch16=3.6  bfs_batch8=3.7  bfs_bdlg16=3.8  bfs_bdlg8=3.9  bfs_gather16=3.8  bfs_gather8=4.1  bfs_naive=3.8  bfs_pf=3.2  hj_bdlp16=110.9  hj_bdlp8=128.8  hj_canon=106.4  hj_canonp=237.6  hj_manual16=82.7  hj_manual8=89.1  hj_naive=140.7  hj_sel=125.1

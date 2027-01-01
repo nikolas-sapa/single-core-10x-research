@@ -235,10 +235,18 @@ static void cf_insert(u8 *cf, u32 k) {
 // ---- arm bodies (identical except the admission decision on miss) ----------
 typedef struct { u64 sink; u64 hits, misses; } runstats_t;
 
-static runstats_t run_arm(cache_t *c, int arm, const u32 *probes) {
+// mode: 0 = batch (independent probes, C4-faithful); 1 = serial (synchronous
+// request-response shape: the next probe index depends on the previous
+// lookup's value through a volatile-zero mask -- logically a no-op on the
+// stream, physically forces the miss to resolve before the next probe is
+// fetched; prereg Amendment 4).
+static runstats_t run_arm(cache_t *c, int arm, const u32 *probes, int serial) {
     runstats_t st = { 0, 0, 0 };
+    volatile u32 zmask = 0;
+    u32 acc = 0;
     for (u64 i = 0; i < NPROBE; i++) {
-        u32 k = probes[i], tk = KVAL(k);
+        u32 k = serial ? probes[i + (acc & zmask)] : probes[i];
+        u32 tk = KVAL(k);
         int j = cache_probe(c, tk);
         if (j >= 0) {                                  // cache HIT (hot path)
             c->cref[j] = 1;
@@ -276,6 +284,7 @@ static runstats_t run_arm(cache_t *c, int arm, const u32 *probes) {
                 else cache_evict_place(c, tk, v);
             } else cf_insert(c->cf, k);                // record, reject
         }
+        acc = (u32)st.sink;
     }
     return st;
 }
@@ -362,40 +371,42 @@ int main(int argc, char **argv) {
     for (int a = 0; a < NARM; a++) cache_alloc(&ca[a], CREG[2]);
 
     printf("# e_tinylfu P7-X-TINYLFU: tag=%s seed=%llu reps=%d; CPU time PRIMARY\n", tag, (unsigned long long)seed, reps);
-    printf("tag,seed,C,arm,phase,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
+    printf("tag,seed,C,mode,arm,phase,rep,cpu_ms,wall_ms,cache_hits,cache_misses,load1\n");
 
     for (int g = 0; g < 3; g++) {
         unsigned cap = CREG[g];
         for (int a = 0; a < NARM; a++) cache_init(&ca[a], cap);
 
-        // pre-timing verification pass: every arm once, gated (fail-closed)
+        // pre-timing verification pass: every arm x mode once, gated (fail-closed)
+        for (int md = 0; md < 2; md++)
         for (int a = 0; a < NARM; a++) {
-            fprintf(stderr, "regime C=%u: verify arm %s ...\n", cap, ARM_NAMES[a]); fflush(stderr);
+            fprintf(stderr, "regime C=%u: verify mode=%s arm %s ...\n", cap, md ? "serial" : "batch", ARM_NAMES[a]); fflush(stderr);
             backing_misses = 0;
-            runstats_t st = run_arm(&ca[a], a, probes);
+            runstats_t st = run_arm(&ca[a], a, probes, md);
             if (st.sink != oracle_sink || st.hits + st.misses != NPROBE || backing_misses) {
-                fprintf(stderr, "VERIFY FAIL regime %d arm %s: sink %llu vs %llu, hits %llu + misses %llu, bmiss %llu\n",
-                        g, ARM_NAMES[a], st.sink, oracle_sink, st.hits, st.misses, backing_misses);
+                fprintf(stderr, "VERIFY FAIL regime %d mode %d arm %s: sink %llu vs %llu, hits %llu + misses %llu, bmiss %llu\n",
+                        g, md, ARM_NAMES[a], st.sink, oracle_sink, st.hits, st.misses, backing_misses);
                 return 2;
             }
         }
-        fprintf(stderr, "regime C=%u: verification pass OK (all %d arms == oracle)\n", cap, NARM);
+        fprintf(stderr, "regime C=%u: verification pass OK (all %d arms x 2 modes == oracle)\n", cap, NARM);
 
         for (int r = 0; r < reps; r++) {
+            for (int md = 0; md < 2; md++)
             for (int phase = 0; phase < 2; phase++) {         // 0=warm (secondary), 1=cold (PRIMARY)
                 for (int v = 0; v < NARM; v++) {              // rotated order (D8)
                     int a = (v + r) % NARM;
                     if (phase == 1) scrub_cache();
                     backing_misses = 0;
                     double c0 = cpu_ms(), w0 = wall();
-                    runstats_t st = run_arm(&ca[a], a, probes);
+                    runstats_t st = run_arm(&ca[a], a, probes, md);
                     double w1 = wall(), c1 = cpu_ms();
                     if (st.sink != oracle_sink || st.hits + st.misses != NPROBE || backing_misses) {
                         fprintf(stderr, "SINK DRIFT regime %d arm %s rep %d (fail-closed)\n", g, ARM_NAMES[a], r);
                         return 2;
                     }
-                    printf("%s,%llu,%u,%s,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
-                           tag, (unsigned long long)seed, cap, ARM_NAMES[a],
+                    printf("%s,%llu,%u,%s,%s,%s,%d,%.3f,%.3f,%llu,%llu,%.2f\n",
+                           tag, (unsigned long long)seed, cap, md ? "serial" : "batch", ARM_NAMES[a],
                            phase == 1 ? "cold" : "warm", r,
                            c1 - c0, (w1 - w0) / 1e6, st.hits, st.misses, load1());
                 }

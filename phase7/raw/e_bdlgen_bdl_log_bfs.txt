@@ -1,0 +1,30 @@
+[bdl] rejected loop '' in @main: no parent (outer) loop
+[bdl] rejected loop '' in @build_graph: store/call/atomic in inner loop
+[bdl] rejected loop '' in @build_graph: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_naive: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_naive: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_pf: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_pf: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_batch: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: outer loop has other subloops
+[bdl] rejected loop '' in @bfs_gather: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_gather: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_gather: inner loop is not {header, body}
+[bdl] transformed nest: outer='' inner='' K=8
+[bdl] rejected loop '' in @main: no parent (outer) loop
+[bdl] rejected loop '' in @build_graph: store/call/atomic in inner loop
+[bdl] rejected loop '' in @build_graph: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_naive: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_naive: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_pf: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_pf: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_batch: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_batch: outer loop has other subloops
+[bdl] rejected loop '' in @bfs_gather: no parent (outer) loop
+[bdl] rejected loop '' in @bfs_gather: inner loop is not {header, body}
+[bdl] rejected loop '' in @bfs_gather: inner loop is not {header, body}
+[bdl] transformed nest: outer='' inner='' K=16
