@@ -1,0 +1,110 @@
+# PHASE 6 SYNTHESIS — The Massive Discovery Swarm
+
+**Date:** 2027-01-01. **Input:** 58 research workers + 2 DB editors across 4
+waves (all launched, all completed, ledger-verified in `phase5/AGENT_LEDGER.md`);
+323-entry novelty DB (`phase6/NOVELTY_DB.md`); 5 measured experiment programs
+(C1, C2, C3, C5, F3, E3.0 census) with raw data under `phase5/raw/`.
+
+---
+
+## 1. What Phase 6 changed in the campaign's answer
+
+### 1.1 The 10× existence proof was red-teamed and came back honest
+C5's composed portfolio measured **14.78× median** vs the chained-strawman
+baseline — but rt-c5 added a fair open-addressing baseline (8.00× faster than
+the strawman) and the honest composed gain became **~1.5–2.7× warm /
+~3.3–5.9× DRAM-regime**, with the CSR conversion cost unamortized at short
+episodes. All three composition laws survived every attack. **Consequence:**
+layout+SIMD+batch alone does not clear 10× from fair baselines; the
+algorithm lane must supply the rest.
+
+### 1.2 The algorithm lane supplied it — as work DELETION
+C2 measured **perfect-hash probe deletion: 4.58× marginal on top of the full
+portfolio** (4.27× total), batch subsumed after deletion (0.98×). This is a
+Law-3 class mechanism: delete work, don't hide latency. Combined honestly:
+fair-baseline portfolio ~2–6× × work-deletion ~4× → **the 10× target is
+reachable on representation-friendly workloads**, consistent with the X2
+5,300× extreme. The censused boundary: workloads where most time is
+enumeration/probing/recomputation.
+
+### 1.3 The dataflow hypothesis is closed — by measurement
+E3.0 (from-source Polygeist, 30 PolyBench kernels, 181 loops): **86% of
+dense-numeric loops are fully DFG-extractable, 0% loop-carried** — extraction
+is not the bottleneck; graph-ILP is (DiAG 1.18×, CG-OoO 0.93×, d9-hist2's
+mapper-capture ~20% re-base). The E3.0-lite llvm-mca census agrees statically
+(5.3 vs 0.7–1.2 IPC). The central Phase-1/2 open question is answered:
+**automatic mapping is feasible; automatic SPEEDUP from mapping is not.**
+
+### 1.4 New measured composition laws (beyond Phase 4's three)
+- **Law 4 (residency):** batch-k multiplies the residency requirement of a
+  locality layout ~k×; hugepage×batch composes at ~1.2×, not multiplicatively
+  (C3, 28 reps/cell, CPU-time protocol).
+- **Law 5 (amendment to Law 1):** the layout-unlocks-SIMD interaction
+  coefficient is NOT constant — it scales with the vectorizable fraction of
+  the post-layout loop (KV 1.52–1.61×, BFS 1.08–1.12×); at LF 0.5 KV SIMD
+  measured NEGATIVE (−0.10–0.13×) (C1, C2).
+- **Law 6 (ordering):** issue-then-use (batch) beats round-robin interleave
+  at high k: 10.6× vs 7.3× at k=32 (X3 pinned re-run, n=7).
+- **De-rating law (fidelity):** published single-core numbers degrade ~30%
+  under pinned QoS re-measurement (13.8→10.6×) — every external number in the
+  DB now carries a pinned-rerun flag.
+
+### 1.5 Front-end and execution floors clarified
+- Zen 5's "8-wide decode" is an SMT-pair figure; single-thread sustains
+  4-wide; decode-b width buys ~1.1–1.2× (Michaud–Seznec–Jourdan law) (d1-front2).
+- Perfect indirect prediction = 10.8% IPC ceiling (d1-front4) — the front-end
+  lane is ~1.0× for T1/T2 memory-bound kernels and T3-concentrated otherwise.
+- Memory-dependence prediction is already harvested in shipping silicon
+  (Conroe MDP + Apple LAP): ~1.0× residual (d2-exec3).
+- CD-EDGE (the one unbuilt checkpointed-dataflow hybrid) now has a complete,
+  priced hardware bill: 80–120 KB window state, net energy-neutral to −15% vs
+  today's OoO windows (d2-exec1 + d2-exec3 + d2-exec4) — the only latency
+  lever left that serves T3 without recompilation.
+
+### 1.6 Semiconductor levers re-quantified
+Backside power +6–10% measured (not ~5%); FIVR +44% core-burst record;
+adaptive clocking 1.05–1.10×; T2 steady-state single-thread ≈1.26–1.33×
+nominal; cold CMOS 77K the only ≥2× physical path (1.3–1.8× sustained,
+MODEL); stacked SRAM carries a dual cost (+20% latency AND −6–16% boost
+clock) (d4-semi2/3/4).
+
+## 2. Revised honest answer to "how far can one core go?"
+
+| lever class | T2 honest band | evidence |
+|---|---|---|
+| representation/layout (fair baseline) | 1.5–2.7× warm, 3.3–5.9× DRAM | C5+rt-c5 [MEASURED] |
+| work deletion (algorithms: perfect hash, CH/HL, incremental, pricing loops) | 2–5× per adoption | C2 [MEASURED], F9D-02/ACADEMIC |
+| batching/latency decoupling (max-composed) | up to ~10.6× on serial chases; ≤2× on real apps | X3 [MEASURED], d3-mem2 |
+| compressed execution | 2–4× | d6-algo4 census [MEASURED/ACADEMIC] |
+| managed-runtime tax recovery | 1.05–1.25× steady-state | d8-os3 [MEASURED] |
+| frequency/physical | 1.05–1.33× steady-state | d4-semi4 [MEASURED] |
+| on-core dataflow/CD-EDGE | ≤1.5× band (T3-only value) | E3.0 + DiAG + CG-OoO |
+
+**Composition (laws 1–6, max() per bottleneck, no double-counting):**
+representation-friendly T2 workloads plausibly reach 10–30× (representation ×
+work-deletion × per-bottleneck latency levers); the general legacy T3 floor
+stays ~3.5–4.5×; the serial pointer-chain endgame is bounded by
+predictable-stall fraction 40–70% (d3-mem2) × CD-EDGE ≤1.9×.
+
+## 3. What is still open (ranked)
+
+1. **E3.0b** — time-weighted census (profile-weighted extractable fraction on
+   a real app suite, not just loop counts).
+2. **DRAM-regime pinned re-measurement** of the batch family (16 MiB+ tables)
+   — the 14.8×/18.2× numbers predate pinning discipline.
+3. **IMV falsifier** — SIMD-probing × prefetch interleave claim contradicts
+   Law 2's measured 0.96×; 2-day test at exactly 32 MB (d7-data3).
+4. **Work-deletion census** — what fraction of T2-suite time is
+   enumerate/probe/recompute-shaped (F9D-05 gate; decides the F9D class's
+   portfolio entry).
+5. **CD-EDGE stage-1 falsifier** — 1-day abort-overhead probe (d2-exec1 §F).
+6. **Champ-5** — the 50-cell combination-space bandit, costed 5–6 days
+   (d11-auto4).
+7. **EV-2** — PMU attribution (environment-blocked; unlock paths recorded).
+
+## 4. Provenance
+
+Every number above traces to a committed raw CSV or a cited primary source in
+the per-worker reports; the 323-entry DB carries evidence labels, deconfliction
+appendices, and ~90 dropped-thread records. Phase 1–5 content is preserved
+untouched; amendments are dated and attributed.
