@@ -143,3 +143,4 @@ Phase 6 wave-5 progress: d1-front5, d2-exec5, d3-mem5, d4-semi5, d5-compiler5, d
 Phase 6 wave-5 FINAL: 15/15 COMPLETED (last: e-wdcensus after detector fix; F9D-05 gate PASS-conditional - work-deletion class is workload-predicated on probe-shaped segments).
 Phase 6 wave 5b (launched): e-law2x (independent falsifier for the candidate Law-2 exception: successor-prefetch x batch), e-e30b (time-weighted E3.0 census via /usr/bin/sample). Statuses on completion notifications only.
 Phase 6 wave-5b: e-law2x COMPLETED (qualified Law-2 exception E1 admitted; e-champ envelope corrected). e-e30b in progress. db-merge4 merged wave-5 (DB 413 entries + ELAW-1 = 414).
+Phase 6 wave 6 (launched; FINAL planned worker per division + the decisive composition experiment): d1-front6..d12-alt6 (closure audits), c4-comp (work-deletion measured ON the hash-join class - the 19.6x-if-transfer decisive test). Statuses on completion notifications only.
