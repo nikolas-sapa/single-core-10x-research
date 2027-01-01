@@ -9,7 +9,11 @@ potential band, and the cheapest falsifier carried through. Nothing else in the
 repo was touched; the source reports remain the prose record and this file is
 the entry record. Wave-1 content below is untouched; the wave-2 merge is one
 clearly-marked appended section (entries), plus wave-2 rows added to
-Appendix A/B, the ledger, and the counts table.
+Appendix A/B, the ledger, and the counts table. The wave-3 and wave-4
+merges append in the same style (twelve division reports each, plus the
+measured-lane reports `c2-comp.md`/`c3-comp.md` and the E3.0 census;
+the rt-c5 red-team amendments are applied in place to the C5-1 entry
+and recorded in the appendix additions).
 
 **Date of merge:** 2027-01-01.
 **Deconfliction inputs:** `AGENTS.md`, `FINDINGS_MAP.md`, `phase4/NOVELTY_DB.md`,
@@ -24,6 +28,17 @@ Appendix A/B, the ledger, and the counts table.
 `c1-comp.md`, `c5-comp.md`, `d1-front2.md`, `d2-exec2.md`, `d3-mem2.md`,
 `d4-semi2.md`, `d5-compiler2.md`, `d6-algo2.md`, `d7-data2.md`, `d8-os2.md`,
 `d9-hist2.md`, `d10-xdom2.md`, `d11-auto2.md`, `d12-alt2.md`.
+
+**Source reports, wave 3 (12):**
+`d1-front3.md`, `d2-exec3.md`, `d3-mem3.md`, `d4-semi3.md`, `d5-compiler3.md`,
+`d6-algo3.md`, `d7-data3.md`, `d8-os3.md`, `d9-hist3.md`, `d10-xdom3.md`,
+`d11-auto3.md`, `d12-alt3.md`.
+
+**Source reports, wave 4 (16):**
+`d1-front4.md`, `d2-exec4.md`, `d3-mem4.md`, `d4-semi4.md`, `d5-compiler4.md`,
+`d6-algo4.md`, `d7-data4.md`, `d8-os4.md`, `d9-hist4.md`, `d10-xdom4.md`,
+`d11-auto4.md`, `d12-alt4.md`, `c2-comp.md`, `c3-comp.md`, `rt-c5.md`,
+`e30_census.md`.
 
 ## NOVELTY LEDGER (one line per merge)
 
@@ -197,6 +212,187 @@ merged D12b-4   from d12-alt2         — unchanged (negative + niche)
 merged D12b-5   from d12-alt2         — unchanged (quantified negative)
 merged D12b-6   from d12-alt2         — unchanged (historical bound)
 merged D12b-7   from d12-alt2         — merged-with-D12b-1
+
+--- wave 3 merges (2027-01-01) ---
+merged D1F3-1   from d1-front3        — unchanged
+merged D1F3-2   from d1-front3        — unchanged
+merged D1F3-3   from d1-front3        — unchanged
+merged D1F3-4   from d1-front3        — unchanged
+merged D1F3-5   from d1-front3        — unchanged
+merged D1F3-6   from d1-front3        — unchanged
+merged D1F3-7   from d1-front3        — unchanged
+merged D2E3-1   from d2-exec3         — unchanged
+merged D2E3-2   from d2-exec3         — unchanged
+merged D2E3-3   from d2-exec3         — unchanged
+merged D2E3-4   from d2-exec3         — unchanged
+merged D2E3-5   from d2-exec3         — unchanged
+merged D2E3-6   from d2-exec3         — unchanged
+merged D2E3-7   from d2-exec3         — unchanged
+merged D3M3-1   from d3-mem3          — unchanged
+merged D3M3-2   from d3-mem3          — unchanged
+merged D3M3-3   from d3-mem3          — edited (amendment note; superseded framing cross-ref)
+merged D3M3-4   from d3-mem3          — edited (amended by C3-1, wave 4)
+merged D3M3-5   from d3-mem3          — unchanged
+merged D3M3-6   from d3-mem3          — unchanged
+merged D3M3-7   from d3-mem3          — unchanged
+merged D3M3-8   from d3-mem3          — unchanged
+merged D4S3-01  from d4-semi3         — unchanged
+merged D4S3-02  from d4-semi3         — unchanged
+merged D4S3-03  from d4-semi3         — unchanged
+merged D4S3-04  from d4-semi3         — unchanged
+merged D4S3-05  from d4-semi3         — unchanged
+merged D4S3-06  from d4-semi3         — unchanged
+merged D4S3-07  from d4-semi3         — unchanged
+merged D5W3-1   from d5-compiler3     — unchanged
+merged D5W3-2   from d5-compiler3     — unchanged
+merged D5W3-3   from d5-compiler3     — unchanged
+merged D5W3-4   from d5-compiler3     — unchanged
+merged D5W3-5   from d5-compiler3     — unchanged
+merged D5W3-6   from d5-compiler3     — unchanged (boundary)
+merged D5W3-7   from d5-compiler3     — unchanged
+merged D5W3-8   from d5-compiler3     — unchanged (pointer)
+merged D5W3-9   from d5-compiler3     — unchanged (negative anchor)
+merged D6c-1    from d6-algo3         — unchanged
+merged D6c-2    from d6-algo3         — unchanged
+merged D6c-3    from d6-algo3         — unchanged
+merged D6c-4    from d6-algo3         — unchanged
+merged D6c-5    from d6-algo3         — unchanged
+merged D6c-6    from d6-algo3         — unchanged
+merged D6c-7    from d6-algo3         — unchanged
+merged D6c-8    from d6-algo3         — unchanged (portfolio rule)
+merged D6c-9    from d6-algo3         — unchanged (negative)
+merged D7c-1    from d7-data3         — unchanged
+merged D7c-2    from d7-data3         — unchanged
+merged D7c-3    from d7-data3         — unchanged
+merged D7c-4    from d7-data3         — unchanged
+merged D7c-5    from d7-data3         — merged-with-D3M4-1 (disposition stub)
+merged D7c-6    from d7-data3         — merged-with-D3M4-2 (disposition stub)
+merged D7c-7    from d7-data3         — unchanged
+merged D7c-8    from d7-data3         — unchanged
+merged D8-OS3-1 from d8-os3           — unchanged
+merged D8-OS3-2 from d8-os3           — unchanged
+merged D8-OS3-3 from d8-os3           — unchanged
+merged D8-OS3-4 from d8-os3           — unchanged
+merged D8-OS3-5 from d8-os3           — edited (absorbs d5-compiler4's D5W4-4)
+merged D8-OS3-6 from d8-os3           — unchanged
+merged D8-OS3-7 from d8-os3           — unchanged
+merged D9H3-1   from d9-hist3         — unchanged
+merged D9H3-2   from d9-hist3         — unchanged
+merged D9H3-3   from d9-hist3         — unchanged
+merged D9H3-4   from d9-hist3         — unchanged
+merged D9H3-5   from d9-hist3         — unchanged
+merged D9H3-6   from d9-hist3         — unchanged
+merged D10C-01  from d10-xdom3        — unchanged
+merged D10C-02  from d10-xdom3        — unchanged
+merged D10C-03  from d10-xdom3        — unchanged
+merged D10C-04  from d10-xdom3        — unchanged
+merged D10C-05  from d10-xdom3        — unchanged
+merged D10C-06  from d10-xdom3        — unchanged
+merged D10C-07  from d10-xdom3        — unchanged
+merged D10C-08  from d10-xdom3        — unchanged
+merged D11C-1   from d11-auto3        — unchanged
+merged D11C-2   from d11-auto3        — unchanged
+merged D11C-3   from d11-auto3        — unchanged
+merged D11C-4   from d11-auto3        — unchanged
+merged D11C-5   from d11-auto3        — unchanged
+merged D11C-6   from d11-auto3        — unchanged (spec summary)
+merged D12c-1   from d12-alt3         — unchanged
+merged D12c-2   from d12-alt3         — unchanged
+merged D12c-3   from d12-alt3         — unchanged
+merged D12c-4   from d12-alt3         — unchanged
+merged D12c-5   from d12-alt3         — unchanged
+merged D12c-6   from d12-alt3         — unchanged
+merged D12c-7   from d12-alt3         — unchanged
+merged D12c-8   from d12-alt3         — unchanged
+
+--- wave 4 merges (2027-01-01) ---
+merged D1F4-1   from d1-front4        — unchanged
+merged D1F4-2   from d1-front4        — unchanged
+merged D1F4-3   from d1-front4        — unchanged
+merged D1F4-4   from d1-front4        — unchanged
+merged D1F4-5   from d1-front4        — unchanged
+merged D1F4-6   from d1-front4        — unchanged
+merged D2E4-1   from d2-exec4         — unchanged
+merged D2E4-2   from d2-exec4         — unchanged
+merged D2E4-3   from d2-exec4         — unchanged
+merged D2E4-4   from d2-exec4         — unchanged (amends phase5 N1)
+merged D2E4-5   from d2-exec4         — unchanged (purity-flagged)
+merged D2E4-6   from d2-exec4         — unchanged (upper-bound)
+merged D2E4-7   from d2-exec4         — unchanged (negative)
+merged D2E4-8   from d2-exec4         — unchanged (analysis)
+merged D3M4-1   from d3-mem4          — unchanged (absorbs d7-data3's D3-5)
+merged D3M4-2   from d3-mem4          — unchanged (absorbs d7-data3's D3-6)
+merged D3M4-3   from d3-mem4          — unchanged
+merged D3M4-4   from d3-mem4          — unchanged
+merged D3M4-5   from d3-mem4          — unchanged (protocol)
+merged D4S4-1   from d4-semi4         — unchanged
+merged D4S4-2   from d4-semi4         — unchanged
+merged D4S4-3   from d4-semi4         — unchanged
+merged D4S4-4   from d4-semi4         — unchanged
+merged D4S4-5   from d4-semi4         — unchanged
+merged D4S4-6   from d4-semi4         — unchanged
+merged D5W4-1   from d5-compiler4     — unchanged
+merged D5W4-2   from d5-compiler4     — unchanged
+merged D5W4-3   from d5-compiler4     — unchanged
+merged D5W4-4   from d5-compiler4     — merged-with-D8-OS3-5 (disposition stub)
+merged D5W4-5   from d5-compiler4     — unchanged
+merged D5W4-6   from d5-compiler4     — unchanged
+merged D5W4-7   from d5-compiler4     — unchanged (family extension)
+merged D5W4-8   from d5-compiler4     — unchanged
+merged D5W4-9   from d5-compiler4     — unchanged
+merged D5W4-10  from d5-compiler4     — unchanged
+merged D6d-1    from d6-algo4         — unchanged
+merged D6d-2    from d6-algo4         — unchanged
+merged D6d-3    from d6-algo4         — unchanged
+merged D6d-4    from d6-algo4         — unchanged
+merged D6d-5    from d6-algo4         — unchanged
+merged D6d-6    from d6-algo4         — unchanged
+merged D6d-7    from d6-algo4         — unchanged
+merged D6d-8    from d6-algo4         — unchanged
+merged D6d-9    from d6-algo4         — unchanged (boundary)
+merged D7e-1    from d7-data4         — unchanged
+merged D7e-2    from d7-data4         — unchanged
+merged D7e-3    from d7-data4         — unchanged
+merged D7e-4    from d7-data4         — unchanged
+merged D7e-5    from d7-data4         — unchanged
+merged D7e-6    from d7-data4         — unchanged
+merged D7e-7    from d7-data4         — unchanged
+merged D7e-8    from d7-data4         — unchanged
+merged D8-OS4-1 from d8-os4           — unchanged
+merged D8-OS4-2 from d8-os4           — unchanged
+merged D8-OS4-3 from d8-os4           — unchanged
+merged D8-OS4-4 from d8-os4           — unchanged
+merged D8-OS4-5 from d8-os4           — unchanged
+merged D9H4-1   from d9-hist4         — unchanged
+merged D9H4-2   from d9-hist4         — unchanged
+merged D9H4-3   from d9-hist4         — unchanged (cross-ref D9H3-5)
+merged D9H4-4   from d9-hist4         — unchanged
+merged D9H4-5   from d9-hist4         — unchanged
+merged D9H4-6   from d9-hist4         — unchanged
+merged D9H4-7   from d9-hist4         — unchanged
+merged D10D-1   from d10-xdom4        — unchanged (addendum to D10B-1)
+merged D10D-2   from d10-xdom4        — unchanged (addendum to D10B-1)
+merged D10D-3   from d10-xdom4        — unchanged
+merged D10D-4   from d10-xdom4        — unchanged
+merged D10D-5   from d10-xdom4        — unchanged
+merged D11D-1   from d11-auto4        — unchanged
+merged D11D-2   from d11-auto4        — unchanged
+merged D11D-3   from d11-auto4        — unchanged
+merged D12d-1   from d12-alt4         — unchanged
+merged D12d-2   from d12-alt4         — unchanged
+merged D12d-3   from d12-alt4         — unchanged
+merged D12d-4   from d12-alt4         — unchanged
+merged D12d-5   from d12-alt4         — unchanged
+merged D12d-6   from d12-alt4         — unchanged
+merged D12d-7   from d12-alt4         — unchanged
+merged D12d-8   from d12-alt4         — unchanged
+merged D12d-9   from d12-alt4         — unchanged
+merged C2-1     from c2-comp          — unchanged (measured)
+merged C2-2     from c2-comp          — unchanged (measured)
+merged C3-1     from c3-comp          — unchanged (measured; amends D3M3-4)
+merged C3-2     from c3-comp          — unchanged (measured)
+merged C3-3     from c3-comp          — unchanged (measured)
+merged E30-1    from e30_census       — unchanged (measured census)
 ```
 
 **Entry counts per division** (staged → merged; "merged" = final entries in this file):
@@ -221,6 +417,37 @@ merged D12b-7   from d12-alt2         — merged-with-D12b-1
 | **Total** | | **70 staged** | **69 merged** | | **97 staged** | **93 merged (incl. 2 absorbed into wave-1 entries)** |
 
 **New DB total after wave-2 merge: 69 + 93 = 162 entries.**
+
+**Wave-3/wave-4 counts** (staged → merged; "merged" = final entries in this
+file; division entries per the sections below):
+
+| Division / section | Wave-3 staged | W3 merged | Wave-4 staged | W4 merged |
+|---|---|---|---|---|
+| 1 — Front end / fetch | 7 | 7 | 6 | 6 |
+| 2 — Execution models | 7 | 7 | 8 | 8 |
+| 3 — Memory | 8 | 8 | 5 | 5 |
+| 4 — Semiconductors | 7 | 7 | 6 | 6 |
+| 5 — Compiler | 9 | 9 | 10 | 9 (D5W4-4 merged into D8-OS3-5) |
+| 6 — Algorithms | 9 | 9 | 9 | 9 |
+| 7 — Data structures | 8 | 6 (D7c-5/-6 merged into D3M4-1/-2) | 8 | 8 |
+| 8 — OS / runtime | 7 | 7 | 5 | 5 |
+| 9 — History / graveyard | 6 | 6 | 7 | 7 |
+| 10 — Cross-domain physics | 8 | 8 | 5 | 5 |
+| 11 — Auto-discovery | 6 | 6 | 3 | 3 |
+| 12 — Alternative computing | 8 | 8 | 9 | 9 |
+| Measured-lane reports (c2/c3/e30) | — | — | 6 | 6 |
+| **Total** | **83 staged** | **81 merged (2 disposition stubs)** | **81 staged** | **80 merged (1 disposition stub)** |
+
+**New DB total after waves 1–4: 162 + 81 + 80 = 323 entries.**
+
+**Wave-3/4 deconfliction status:** checked at merge time against phase4/5 DBs
+and the merged wave-1/2 entries above. No pure restatements; the cross-report
+merges are D7c-5/D7c-6 → D3M4-1/D3M4-2 (prefetch-distance anchors, staged
+twice) and D5W4-4 → D8-OS3-5 (escape analysis, one mechanism two reports).
+Closely-related staged items are consolidated into single entries where the
+reports staged them separately (D11D infrastructure/heuristic groups); the
+grouping is stated in each entry. Worker-dropped threads are in Appendix B
+(wave-3/4 additions).
 
 **Deconfliction status vs phase4/5 DBs:** no wave-1 staged entry was a pure
 restatement of an existing DB entry — all fourteen workers pre-deconflicted
@@ -989,6 +1216,30 @@ campaign's EV-1/D8 discipline. Raw data: `phase5/raw/c1_ladder_kv_bfs_runs.csv`
 - **Single-core:** fully (one thread; the only concurrency is the MLP the laws price).
 - **Band:** 11.1–14.8× on the hash-join probe; dominates the *systemic* evidence for the whole portfolio.
 - **Cheapest falsifier:** re-run at POOL=2^25 (DRAM-resident) to test the max() shift; BFS-kernel ladder for law transfer; EV-2 accounting of the residual 1/14.78.
+
+**Amendment (rt-c5 red team, 2027-01-01 — supersedes the headline and mechanism
+claims above; measured on the rebuilt harnesses, `/tmp/rtc5/` artifacts):**
+
+- **Headline corrected:** the median-of-medians 14.78× lands on mismatched
+  modes of two bimodal distributions (fast/slow S0 vs S3 modes). The honest
+  central estimate is the paired per-rep figure: **~11× (paired geomean 11.12×,
+  95% CI 8.0–15.5×)** — the report's own paired numbers, re-derived exactly.
+- **Baseline corrected:** S0 is a pointer-chained bucket table (avg chain 8);
+  against the reasonable open-addressing baseline the composed gain is
+  **~1.5–2.7×** (measured warm, this footprint; the DRAM-resident arm
+  ~3.3–5.9×). The 9.27× "representation term" is real but measures
+  chained-vs-OA, not free headroom.
+- **Conversion amortization:** CSR conversion = **59.8 ms**; break-even
+  ~0.6M probes/episode vs the OA baseline; fine for the measured 1M-probe
+  episodes, material at DRAM scale (conversion does not amortize there at
+  1M-probe episodes).
+- **The "largely L2-resident" mechanism claim is wrong:** the probe working
+  set is ~33 MB against a 16 MB P-core L2; the S4/S5 prefetch arms are
+  uninformative by construction (they prefetch already-resident `row[]`
+  lines, not the bucket payload). Law-2's *operational* conclusion (measure
+  both hiders, take max, never multiply) survives unchanged.
+- **Verdict:** arithmetic/sinks CONFIRMED; the 14.78×/10×-cleared framing is
+  amended to the numbers above; the laws-ordering conclusions stand.
 
 ---
 
@@ -1772,6 +2023,798 @@ D12b-1. Co-processor consistency rule (D12a-08) governs D12b-3.
 
 ---
 
+# ═══ WAVE 3 MERGE (2027-01-01) ═══
+
+The twelve wave-3 division reports (`d1-front3` … `d12-alt3`) merge below in the
+same entry format as waves 1–2. Wave-1 and wave-2 content above is untouched.
+Every entry carries: worker attribution · evidence label · tier · mechanism ·
+evidence · single-core assessment · potential band · cheapest falsifier. All
+twelve workers pre-deconflicted against phase4/phase5 DBs, the compendium, and
+the merged waves-1/2 DB; the check was re-run at merge time against the full
+1,887-line DB plus `phase4/NOVELTY_DB.md` and `phase5/NOVELTY_DB.md`. Cross-wave
+duplicates found at merge time: d7-data3's Chen/Ailamaki prefetch anchor (D3-5)
+and production-prefetch-distance entry (D3-6) duplicate d3-mem4's deeper
+treatments (staged wave 4) — merged into `D3M4-1`/`D3M4-2` with disposition
+stubs below. No pure restatements of phase4/5 entries were found (one
+evidence-update: d3-mem3 on IMPICA). Worker-dropped threads are in Appendix B
+(wave-3 additions).
+
+## Division 1 (wave 3) — d1-front3: instruction supply beyond BTB/decode, redirect latency, LSD-vs-µop-cache, JIT-code I-cache, compressed fetch
+
+Lane context: front-end lane still f1a-failed; wave-3 front worker covers
+supply/redirect/dispatch-side sub-lanes not owned by d1-front1 (bandwidth) or
+d1-front2 (organizations). Shared falsifier: the front-lanes' single EV-2 PMU
+topdown. Division verdict: the lane is empty at T1/T2 (front-end fraction f ≈ 0
+on chase/BFS/hash-join, verified against top-down methodology literature);
+everything here is T3-concentrated.
+
+### D1F3-1 — Multi-block-ahead prediction shipped: Zen 5's 2-ahead predictor (Seznec ASPLOS'96 → 2024 silicon)
+- **Staged by:** d1-front3 (staged as N-F3-1). **Label:** [MEASURED, third-party silicon analysis; ACADEMIC primary]. **Tier:** T3.
+- **Mechanism:** dual-ported predictor returns the addresses of the next two basic blocks per cycle (Zen 5, Chips and Cheese Jul 2024), removing taken-branch fetch bubbles — the shipped answer to the one-block-per-cycle limit that D1F2-2's sqrt law identifies as binding. Idea is Seznec's multi-block-ahead predictors (ASPLOS 1996); ISCA 2025 (Cai et al., UT Austin) bounds ahead-prediction depth vs energy — line still unfilled beyond depth 2.
+- **Evidence:** Zen 5 2-ahead BU (third-party silicon analysis); Seznec ASPLOS'96; ISCA'25 energy constraints.
+- **Single-core:** perfect (per-core fetch). **Band:** ~5–8% class on taken-branch-dense T3 code; ~1.0× on T1/T2 (µop-cache-resident tight loops). Family max() with D1F2-7/D1F2-6 — no summing.
+- **Cheapest falsifier:** taken-branch-dense vs straight-line IPC microbench, Zen 5 vs Zen 4 class (½ day; partially done by third party).
+
+### D1F3-2 — FDIP re-baselining family (ISPASS'21 industry perspective; Twig; Entangling/wrong-path; miss-regions)
+- **Staged by:** d1-front3 (N-F3-2). **Label:** [SIMULATED, peer-reviewed] + [ACADEMIC]. **Tier:** T3 + methodology.
+- **Mechanism:** (a) ISPASS'21 (Ishii et al., IBM/Arm lineage) establishes FDIP + multi-level FTB as the production baseline and shows late-prefetch/mispredict-path misses survive — invalidating pre-2019 I-prefetch numbers measured against weaker baselines; (b) Twig: profile-guided BTB prefetch; (c) Entangling (ISCA'19) + wrong-path-aware TACO'23: >99% wrong-path-pollution elimination, 98.9% of ideal, +1.8%; (d) IEICE'23 "miss regions" as the decoupled-front-end theory unit.
+- **Evidence:** ISPASS 2021; ISCA 2019; IEEE TACO 2023; IEICE Trans. Inf. & Syst. (Dec 2023).
+- **Single-core:** perfect. **Band:** methodological — discount pre-2019 fetch-prefetch numbers ~10–30% [MODEL]; Twig-class ~2–5% on large-footprint binaries; ~1.0× on T1/T2.
+- **Cheapest falsifier:** shared front-lane EV-2 topdown (<5% front-bound ⇒ family bounded); optional ChampSim re-baselining of one pre-FDIP paper (~2 days).
+
+### D1F3-3 — LSD-vs-µop-cache measured verdict: industry dropped the loop buffer (counter-amendment to D1F2-4)
+- **Staged by:** d1-front3 (N-F3-3). **Label:** [MEASURED, third-party + vendor; SIMULATED (Revolver); MEASURED embedded]. **Tier:** amendment/T2 (power only).
+- **Mechanism:** AMD disabled Zen 4's loop buffer by microcode and Zen 5 shipped without it (µop cache absorbed the role; LSD a non-factor in gaming workloads) — measured industry retreat contradicting D1F2-4's SMT-off upsizing hypothesis. Revolver (HPCA'14): execution-capture loop buffers get 5.3–18.3% EDP over instruction-capture alone; NEORV32 (2026): 35.5% energy, 83.3% of fetches eliminated (embedded).
+- **Evidence:** Zen 4/5 third-party + Hot Chips'24; Revolver HPCA'14; arXiv:2607.22792.
+- **Single-core:** perfect. **Band:** IPC ≈ 1.0× on wide cores (measured verdict); power-only lever (+5–15% energy on loop-dominated phases if re-added without µop-cache redundancy).
+- **Cheapest falsifier:** front2's µop-cache-reach census + µop-cache-miss counters; <1% of dynamic instructions outside µop-cache reach closes the IPC thread permanently.
+
+### D1F3-4 — Memory-side predecode: scoped NEGATIVE (no primary literature exists)
+- **Staged by:** d1-front3 (N-F3-4). **Label:** [MEASURED historical + PATENT + absence-result]. **Tier:** negative.
+- **Mechanism:** predecode-at-fill is CPU-side (US 5,845,101 / 6,049,863 / 6,367,006 / 7,840,786 B2); "predecode in the memory controller" returned no paper/dissertation/credible patent in 18 searches. Extends front2's predecode negative (D1F2-5) to the memory side and adds the fill-time-amortization patent mechanism (the one part of the P6 design that survived).
+- **Single-core:** vacuous. **Band:** 1.0×. **Cheapest falsifier:** none (absence result; reopen only on a peer-reviewed near-memory-decode paper).
+
+### D1F3-5 — JIT-wrapped code I-cache lane: recompile-as-you-measure code layout
+- **Staged by:** d1-front3 (N-F3-5). **Label:** [MEASURED + SIMULATED, old hardware]. **Tier:** T3.
+- **Mechanism:** DCR (ISMM'06, Blackburn et al., IBM/Jikes RVM) reorders code at every JIT recompilation from the dynamic call graph — up to 16% (sim), ~6% measured (P4-era); JVM phase studies: JIT-mode I-cache misses up to ~12% of runtime (can be worse than interpreted mode). JITServer (ATC'22) 77–87% warmup figures delimited as warm-up economics, not IPC. The dynamic analogue of BOLT; uncatalogued.
+- **Single-core:** perfect. **Band:** 5–15% on managed-runtime T3 workloads; 1.0× on native T1/T2.
+- **Cheapest falsifier:** L1I MPKI on one modern managed workload vs its AOT equivalent; <2% delta closes the lane (~1 day).
+
+### D1F3-6 — Compressed-instruction fetch for fixed-width delivery
+- **Staged by:** d1-front3 (N-F3-6). **Label:** [MEASURED thesis/silicon + ACADEMIC]. **Tier:** T3 / design-space.
+- **Mechanism:** RVC cuts fetch traffic ~25% (Waterman thesis); SonicBOOM (CARRV'20) shows mixed 16/32-bit fetch must be designed for or superscalar fetch caps; HAT (CASES'01) proves variable-length + wide fetch compatible; HEART'19 FPGA +21.8% fetch. x86's density edge over fixed-length is only ~15%.
+- **Single-core:** perfect but ISA-level (new designs only; 1.0× on shipping ISAs for campaign kernels). **Band:** ~1.05–1.2× on footprint-limited T3 in a hypothetical design space; I-cache-footprint channel primarily.
+- **Cheapest falsifier:** D7-CPI-model thought experiment with −25% fetch traffic/footprint; ΔCPI < 1% kills it (~2 h).
+
+### D1F3-7 — Fetch-redirect latency: banked-BTB patents, Apple-M2 BTB reverse-engineering, Alternate-Path Fetch
+- **Staged by:** d1-front3 (N-F3-7). **Label:** [PATENT] + [MEASURED reverse-eng, non-flagship venue] + [SIMULATED]. **Tier:** T3; sibling row of D1F2-7 (no summing).
+- **Mechanism:** (a) banked BTB patents (US 6,757,815; US 10,452,400 B2) — parallel bank lookup for redirect latency; (b) Apple M2 BTB organization reverse-engineered (Electronics 14(23):4686, 2025) — the only public silicon-level BTB measurement of a performance core; (c) Alternate Path Fetch (ISCA'24): parallel fetch path for hard-to-predict branches, ~13 cycles of correct-path progress recovered in one, ~5% over 8-wide OoO.
+- **Single-core:** perfect. **Band:** ~5% (APF, mispredict-heavy code); otherwise inside the BTB-family envelope (+5–20% BTB-bound regimes); 1.0× on T1/T2.
+- **Cheapest falsifier:** mispredict-recovery-length distribution added to the shared EV-2 run (~2 h rider).
+
+## Division 2 (wave 3) — d2-exec3: memory-dependence prediction, CRIB follow-ups, CD-EDGE's hardware bill
+
+Lane context: fills the entire memory-dependence-prediction (MDP) literature gap (the phase-4 header's two words "memory rename/disambiguation" had zero entries/numbers) plus the CRIB follow-up record and the checkpoint-recovery cost literature for CD-EDGE (D2E-3). Value-prediction exclusion respected (MDP predicts *order*, not values); helper-thread pre-execution purity-flagged, not staged.
+
+### D2E3-1 — Store sets (Chrysos & Emer, ISCA'98): the catalogued phrase with no catalogued paper
+- **Staged by:** d2-exec3. **Label:** [ACADEMIC, primary PDF read]. **Tier:** enabler (CD-EDGE cost basis).
+- **Mechanism:** SSIT (4K, store-PC→set-ID) + LFST (128) + per-load accumulator: a load waits only on its predicted last store; violations grow the set. Near-optimal vs perfect predictor; **34% avg / up to 100% better than the IBM store-barrier patent scheme** at practical sizes; set-aliasing failure mode (applu −14%).
+- **Single-core:** exact (per-PC tables, one stream). Not value prediction — order metadata only.
+- **Band:** ~1.0–1.1× standalone on modern cores (already shipped since ~2006 — see D2E3-5); the claimable value is inside CD-EDGE's band.
+- **Cheapest falsifier:** none for the citation; the falsifiable form is D2E3-5's residual-opportunity microbench.
+
+### D2E3-2 — Store-set successors: color sets/speculation levels + the patent pole (Steely/DEC, Hesson/IBM)
+- **Staged by:** d2-exec3. **Label:** [ACADEMIC, venue-confirmed; PATENT prior art]. **Tier:** enabler.
+- **Mechanism:** color sets classify loads/stores into speculation levels; dependence enforced by color order — at small table sizes beats store sets by up to 21% (FP) / 18% (int) (harmonic means, SPEC95; author-reported). The MDP design axis is table size vs violation cost; the winner flips at small state. Patent pole: DEC tag-ordered load speculation, IBM store-barrier cache (the pre-paper industrial prior art the failed s1 patent hunt never reached).
+- **Single-core:** exact. **Band:** ~1.0–1.1× standalone; the low-state point of the MDP curve for dataflow windows.
+- **Cheapest falsifier:** shared harness with D2E3-5: store-set vs color-set at ≤1K-entry budget on pointer kernels; kill if within 3% at equal state.
+
+### D2E3-3 — Bloom-filtered disambiguation (Sethumadhavan et al., MICRO'03): the third CAM deleted
+- **Staged by:** d2-exec3. **Label:** [ACADEMIC, primary PDF]. **Tier:** enabler (CD-EDGE cost model).
+- **Mechanism:** search filtering (Bloom filter gates LSQ searches — up to 98% avoided) and state filtering (address predictors + Bloom buffer only predicted-dependent instructions; can eliminate the load queue for small windows). The third leg of CD-EDGE's complexity argument (CPR deletes ROB cost, EDGE deletes wakeup CAM, this deletes the LSQ CAM) — unpriced by d2-exec1.
+- **Single-core:** exact. **Band:** not a multiplier; complexity/energy enabler (kilobit-class structures).
+- **Cheapest falsifier:** in the D2E-3 gem5 stage, configure the 2K-window core with Bloom-filtered disambiguation; confirm LSQ leaves the critical path.
+
+### D2E3-4 — CRIB follow-ups: one paper, then field-level abandonment (null entry)
+- **Staged by:** d2-exec3. **Label:** [ACADEMIC, full citation graph examined]. **Tier:** null/evidence.
+- **Mechanism/finding:** complete citing-graph pull for CRIB (ISCA'11): DiAG, MESA (out-of-scope offload), plus reliability/slack derivatives only. **No performance-scaling successor was ever published.** Combined with CPROB (D2E-5), both parent lines of CD-EDGE died by abandonment, not demonstrated failure.
+- **Single-core:** exact. **Band:** none. **Cheapest falsifier:** none (one-line append to the CRIB catalogue row: "no follow-up performance literature as of 2027").
+
+### D2E3-5 — Speculative memory disambiguation already shipped: bounding claim on MDP headroom
+- **Staged by:** d2-exec3. **Label:** [VENDOR mechanism + MEASURED existence; MODEL residual split]. **Tier:** honesty/bounding entry.
+- **Mechanism/finding:** speculative load-before-store disambiguation has shipped since Core (Conroe, 2006; vendor-documented, gain never isolated); Apple's LAP covers the address side (D2E2-8). Classical store-set gains are therefore ~1.0× on a modern reference core. Claimable residuals: (a) window-scaling regime (≥2K windows), (b) recovery granularity (selective vs squash — TACO'04), (c) in-order/DBT cores. Booked inside CD-EDGE's band, never as a separate multiplier.
+- **Single-core:** exact. **Band:** 1.0× classical; residuals inside D2E-3's 1.5–1.9×.
+- **Cheapest falsifier:** store-after-load microbench with falsely- vs truly-conflicting dependence at high load (kperf replay counters, 1 day).
+
+### D2E3-6 — CD-EDGE's dependency-tracking hardware bill (analysis entry)
+- **Staged by:** d2-exec3. **Label:** [THEORETICAL, component-priced from ACADEMIC/MEASURED antecedents]. **Tier:** design analysis (extends D2E-3).
+- **Mechanism:** the complete bill: (1) tag fabric/direct delivery (CRIB/DiAG premise); (2) store-set-class memory-edge tracker (4K SSIT + 128 LFST ≈ 32–64 KB; color-set variant ≤1K); (3) decoupled store forwarding — CPR's hierarchical store queue (TACO'04: ≥128 entries for near-ideal 2K windows); (4) Bloom-filtered LSQ (98% search avoidance); (5) checkpoint allocator — Golander & Weiss (TACO'10) adaptive allocation +6.8% int / +2.2% fp, out-of-order release; (6) MDP state survives rollback by construction (PC-indexed history) — design invariant; (7) CFD pipe (catalogued). **One open design edge:** checkpointed store *ordering* between checkpoints (forwarding ≠ ordering) — routed to the E2f probe falsifier with store-replay injection.
+
+### D2E3-7 — What checkpoint recovery costs: four priced sensitivities + the allocation policy (TACO'04, TACO'10)
+- **Staged by:** d2-exec3. **Label:** [ACADEMIC, primary PDFs]. **Tier:** enabler; sharpens D2E-3's falsifier.
+- **Evidence:** (1) the scheduling window is NOT the limiter — 128-entry scheduling window ≈ ideal 2K window when other mechanisms are idealized; (2) misprediction recovery is the most sensitive mechanism (selective checkpoints within 7% of ideal; 8 checkpoints ≈ ideal); (3) store queue ≥128 entries required; (4) register reclamation is the fourth priced mechanism. Golander & Weiss (TACO'10): adaptive checkpoint allocation (LLM-miss + rollback-history keyed, out-of-order release) worth +6.8% int / +2.2% fp.
+- **Single-core:** exact. **Band:** enabler; +6.8% allocation figure applies to checkpointed cores only.
+- **Cheapest falsifier:** extend D2E-3's stage-2 sim with config (ii') = checkpoint-commit + hierarchical STQ + adaptive allocation; (iii) must beat (ii'), not plain (ii).
+
+## Division 3 (wave 3) — d3-mem3: near-memory compute for pointer chases, TLB×batch composition (MEASURED), metadata prefetch, allocator-owned TLB reach
+
+Deconfliction: IMPICA/UPIME/PIM families catalogued (extended, not re-logged); d3-mem2's M6 (TLB co-bottleneck) and f3a-N1 disputed the composition question — settled below by measurement. "UPSCALE" and "smart cache-line headers" dropped as unresolvable names (Appendix B).
+
+### D3M3-1 — EMC: migrate dependent-miss µops into the memory controller (ISCA'16)
+- **Staged by:** d3-mem3 (staged as P1). **Label:** [ACADEMIC, simulator]. **Tier:** T2-conditional.
+- **Mechanism:** the enhanced memory controller executes dependent consumer µops locally the moment miss data arrives, deleting the core↔MC round trip per hop (~20% lower per-request latency). Memory-side *execution* sibling of d3-mem2's DX100 (memory-side address generation).
+- **Evidence:** Hashemi et al., ISCA 2016: +15% over no-prefetch, +13% over GHB, +10–11% over stream/Markov on memory-intensive mixes; dissertation arXiv:1609.00306 collects the line.
+- **Single-core:** compliant (per-thread µops in a core-attached engine; core-private variant compliant; shared-MC flagged). **Band:** 1.10–1.15× on dependent-miss segments; max() vs batch on structure-known chains.
+- **Cheapest falsifier (½ day):** bound the mechanism — measure the load-use/address-arith round-trip share of the 110 ns hop; <5% ⇒ ≤1.05× here, drops to T3.
+
+### D3M3-2 — Node Tracker (TACO 2021): single-thread 4.1×–18.8× on KV lookups — the strongest single-core chase-hardware anchor
+- **Staged by:** d3-mem3 (P2). **Label:** [ACADEMIC, author-reported sim, single-source — red-team flag]. **Tier:** T2 (E9' upper anchor).
+- **Mechanism:** core-attached engine holds full state of every in-flight KV traversal (in-flight node table), prefetching next nodes and streaming predicted branch outcomes: +4.1× (prefetch) / +11.9% (+BOS) / 14.9× (pre-exec) / 18.8× (pre-exec+BOS) single-thread on in-memory DB lookups. The measured gap vs chase-*prediction* (1.1–1.3×, D3M2-1) is the value of per-lookup state over delta prediction.
+- **Single-core:** compliant (one engine, one thread; D12a-08 consistency rule applies). **Band:** max()-redundant with software batch on structure-known chains; residual value on structure-hidden chains + T3; de-rates toward the batch band (~1.3–2× marginal) after composition.
+- **Cheapest falsifier (2 days, sim):** ChampSim-class pre-execution engine vs manual batch-16 (4.11× anchor): kill if <80% of batch on structure-known chains.
+
+### D3M3-3 — IMPICA evidence-update + follow-up lineage (extends the catalogued phase-4 IMPICA entry)
+- **Staged by:** d3-mem3 (P3). **Label:** [ACADEMIC]. **Tier:** evidence-update + lineage.
+- **Content:** IMPICA's own numbers decompose to per-hop miss latency at 60–70% of baseline ⇒ serial single-core value ~1.4–1.7×/hop (end-to-end 1.92× lists / 1.29× hash / 1.18× B-tree) — far below software batch's measured 14.8×; near-memory chase is max()-redundant on structure-known chains. Lineage: DATE'18 engineering follow-up; PimTree (PVLDB'23, boundary, shared PIM nodes); M2NDP (CXL-NDP, up to 128× vs *passive CXL* — inherits the CXL negative entry, never single-core math); Tesseract/GraphQ/GraphP multicore (out of scope). Patent US20170139836A1-class near-memory pointer-chase patent folded one-line into D3M2-2's patent entry. **Amendment note:** d3-mem4's P4 measurement (below, and refined by C3-1) supersedes the serial-stage framing here — batch hides walk *latency*, not walk *throughput*.
+
+### D3M3-4 — MEASURED: TLB×batch composition law — batch hides walk *latency*, not walk *throughput* (≈1.25–1.30× compose)
+- **Staged by:** d3-mem3 (P4; new measurement this session). **Label:** [MEASURED, M3, 2 runs, Sattolo-corrected, sink-verified 6663848534802103]. **Tier:** composition-law amendment (D7 / D8-OS-7 / D3M2-6).
+- **Mechanism/evidence:** page-diversity sweep (2048→131072 16K pages, 32 MB→2 GB, same Sattolo machinery as the 14.8× anchor): serial hop 64.3→106.9 ns (replicates the ~110 ns/hop anchor); batch-16 flat at 4.9–5.1 ns/hop inside L2-TLB coverage, stepping to 6.6–6.7 ns/hop beyond it — the surviving walk term is ~25–30% of batched per-hop cost. Verdict: d3-mem2's per-stage composition claim confirmed in direction, f3a-N1's max() prediction contradicted; mechanism narrowed — batching hides walk *latency*; what survives is walk *throughput* (extra accesses + PTE traffic), an additive term that composes multiplicatively with MLP levers. Consequences: D8-OS-2/3 (mTHP, MADV_COLLAPSE) worth ~1.25× on top of batch on DRAM-resident chases; C5's in-cache portfolio unaffected.
+- **Cheapest falsifier:** kperf DTLB/walk counters on the same sweep + a Linux {4K, 2M} run (½ day). *(Amended by C3-1, wave 4: with physical placement held constant most of the batched-regime step does not reproduce; the 1.25–1.30× composition survives for the full huge-page bundle.)*
+
+### D3M3-5 — Linkey / metadata-augmented cache lines: compiler-supplied pointer offsets for non-speculative LDS prefetch
+- **Staged by:** d3-mem3 (P5). **Label:** [ACADEMIC, author-reported sim]. **Tier:** T2.
+- **Mechanism:** per-line metadata (linking-pointer offsets, custom instr) lets the prefetcher follow pointers without value speculation; multi-level bounded-BFS prefetch amortizes DRAM latency. Software shadow: fixed next-pointer offset at line start — a layout-law corollary the DB's layout entries don't carry (they price contiguity, not in-line pointer headers).
+- **Evidence:** arXiv:2505.21669 (2025): +1.4% geomean IPC, max +12.1% on lookups, prefetch accuracy +65%; sibling: HPCA'09 pointer groups.
+- **Single-core:** fully. **Band:** 1.01–1.12× on linked-structure segments; ~1.0× portfolio-wide.
+- **Cheapest falsifier (1 day):** software arm — re-layout E2f nodes so every line begins with the next pointer; kill <2%.
+
+### D3M3-6 — Temeraire (OSDI'21): the allocator as TLB-reach controller
+- **Staged by:** d3-mem3 (P6). **Label:** [MEASURED, vendor fleet] + [ACADEMIC]. **Tier:** T2.
+- **Mechanism:** hugepage-aware TCMalloc: stacked allocation (correlated lifetimes share 2 MB pages), coverage-driven sizing, released-page tracking — the allocator, not the OS, plans TLB reach. Bridge between PreFix (cache-line layout) and the promotion-policy levers (D8-OS-1/3).
+- **Evidence:** Google fleet: −6% TLB-miss stalls, −26% fragmentation waste; companion ASPLOS'23 huge-page-*selection* policy paper (greedy THP selection measurably non-optimal).
+- **Single-core:** fully. **Band:** +2–8% general, more on GB-scale pointer-heavy segments; composes with batch at the measured TLB-composition rate (D3M3-4, as amended by C3-1).
+- **Cheapest falsifier:** D8-OS-3's MADV_COLLAPSE shim scored against the predicted batched-regime recovery; kill <5%.
+
+### D3M3-7 — Mosaic Pages (ASPLOS'23): TLB compression via virtual contiguity + hashed physical placement
+- **Staged by:** d3-mem3 (P7). **Label:** [ACADEMIC, sim + 28 nm timing]. **Tier:** T2 (no shipping path).
+- **Mechanism:** allocator maintains *virtual* contiguity; TLB stores a compressed physical frame number chosen by Iceberg-style hashing over the VPN — one TLB entry covers many 4K pages without physical contiguity. Distinct from direct segments, translation caches, and contpte (composes with all).
+- **Evidence:** ASPLOS 2023 (doi 10.1145/3582016.3582021); IEEE Micro Top Picks'24. TLB miss reductions 6–81% on pointer-rich workloads; 4 GHz hash in 28 nm.
+- **Single-core:** fully. **Band:** ~1.25–1.4× on DRAM-resident pointer chases [MODEL anchored on D3M3-4]; 1.0× in-cache.
+- **Cheapest falsifier:** shared with D3M3-4's sweep (reach extension should move a 2 GB chase to the 4096-page point).
+
+### D3M3-8 — Serialized-latency measurement lineage: multichase → Mess → MEMSYS'24 (methodology)
+- **Staged by:** d3-mem3 (P8). **Label:** [MEASURED, third-party methodology]. **Tier:** methodology.
+- **Mechanism/content:** the retro-audit checklist (pending for IMPICA/7-cpu/AMU latencies) must carry three hazards: (1) the ρ-cycle trap (functional graph vs permutation); (2) loaded-vs-unloaded conflation ("A Mess of Memory System Benchmarking", arXiv:2405.10170); (3) position-dependent in-cache latency ("Measuring Data Access Latency in Large CPU Caches", MEMSYS'24 — directly relevant to the 16–22 ns LLC anomaly note in phase4 D7). Multichase itself is permutation-safe but routinely quoted against unloaded baselines.
+- **Single-core:** yes. **Band:** 0× (checklist). **Falsifier:** the retro-audit itself.
+
+## Division 4 (wave 3) — d4-semi3: the DRAM latency floor, RLDRAM-class paths, measured negatives (Optane/CXL/on-package HBM), UCIe constants, topology, controller scheduling
+
+Lane context: d4-semi1 (hybrid bonding/CFET) and d4-semi2 (stacked SRAM/BSPDN/cryo) own the packaging classes; d12-alt2 owns the optical negative (D12b-05). This report opens the DRAM core itself (the Lee/Mutlu latency literature), which no DB had touched.
+
+### D4S3-01 — DRAM latency anatomy + the measured timing margin: the floor is physics, but it carries 17–55% bit-exact slack
+- **Staged by:** d4-semi3. **Label:** [ACADEMIC + MEASURED, FPGA platform on 115 real modules]. **Tier:** T2, hardware.
+- **Mechanism/evidence:** cold access = tRCD + tCL + tBL ≈ 37.5 ns at the DRAM interface (DDR3 era); tRCD (~15 ns class, charge-share + sense-amp development) dominates; tAA essentially flat for 15 years (DDR3-1333 ≈ 13.5 ns → DDR5-6400 ≈ 12.5 ns) while cost/bit fell ~16× — DRAM is optimized for density, not latency. AL-DRAM (HPCA'15): timings reducible 17.3–54.8% at 55 °C bit-exact on 115 real modules; +14% average system performance with zero DRAM changes. Siblings: DIVA (SIGMETRICS'17) 35.1%/57.8% read/write reduction by row-position profiling; TL-DRAM (HPCA'13) segmented near-row: 29.5% access-latency, 13.5% perf, −8.4% energy.
+- **Single-core:** fully (per-access properties of one stream; page-coloring is a single-process action). **Band:** ~2× on the DRAM-core component [MODEL, composed of three measured parts]; end-to-end on the ~110 ns/hop chain **1.15–1.35× [MODEL]**. Max() with D4S3-02 and D4S3-07 (same hop).
+- **Cheapest falsifier (≈1 day):** on a tunable-timing box, step CL/tRCD/tRP down, run the Sattolo-corrected chase + hash-join probes; <5% system gain at the stable minimum kills the band.
+
+### D4S3-02 — RLDRAM/FCRAM: the built-and-shipped ~2× core-latency path, and why it died
+- **Staged by:** d4-semi3. **Label:** [MEASURED, vendor parts; industry history weak-flagged]. **Tier:** T2, hardware.
+- **Mechanism:** shorter bitlines + more sense amps (Fujitsu FCRAM ~20 ns random row cycle vs ~45–50 ns commodity; Micron RLDRAM 3 same mechanism, 30–80% die-area overhead) — the physics of D4S3-01 bought with die area instead of margins. Both lines discontinued: cost-per-bit/density never approached commodity. TL-DRAM is the academic revival; its near segment is software-addressable in principle (page-colored allocation into the near segment).
+- **Single-core:** fully (networking lookup tables are single-stream workloads). **Band:** ~2× core-level [MEASURED class]; end-to-end 1.2–1.4× [MODEL].
+- **Cheapest falsifier:** shared with D4S3-01 — page-color the hot arena into low-latency rows (DIVA variation exists on real modules); kill <3% end-to-end.
+
+### D4S3-03 — Two measured negatives: Optane/3D XPoint is 2–3× WORSE than DRAM; CXL-LPDDR re-adds the hop it removes
+- **Staged by:** d4-semi3. **Label:** [MEASURED]. **Tier:** negative.
+- **Evidence:** Optane read latency ≈300 ns vs ~80–100 ns DRAM (Yang et al., USENIX ATC'20; multiple groups) — "byte-addressable NVM" was never a latency play at DRAM scale. CXL.mem adds 150–250+ ns RT (phase4's 1.5–4× negative), while the LPDDR5 interface itself is 7.5 ns RT and HBM3 6 ns (D4S3-04) — a CXL-attached LPDDR pool cannot beat directly-attached LPDDR5 on latency by construction. Verdict: of the three named 2× candidates, only RLDRAM-class stands (plus the catalogued cryo path, S2-05).
+
+### D4S3-04 — UCIe measured: the protocol stack is 3 ns round-trip (was a SPECULATIVE guess); LPDDR5 7.5 ns / HBM3 6 ns; UCIe-3D targets <1 ns
+- **Staged by:** d4-semi3. **Label:** [VENDOR, consortium-measured slides, HotI'25]. **Tier:** constants; upgrades phase5 F12a-02.
+- **Evidence:** UCIe full-stack RT = 3 ns (1 ns analog PHY + 1 ns logical PHY + 1 ns flit); 2D 2 ns / 3D (1 µm, hybrid bonding) <1 ns; UCIe 3.0 → 64 GT/s. Completes the attach ladder: M3D 40 ps → hybrid 0.1–0.4 ns (D4S-01) → UCIe-3D <1 ns → UCIe 2D 2–3 ns → CXL 150–250 ns.
+- **Single-core:** fully (attach constants for one core's memory path). **Band:** not a multiplier; ≤1.05× end-to-end; removes a fixed tax on any future disaggregated design.
+
+### D4S3-05 — On-package HBM measured: the fabric, not the packaging, is the cost (130–227 ns chains)
+- **Staged by:** d4-semi3. **Label:** [MEASURED, third-party; MI300A figures are an upper bound — flag]. **Tier:** guardrail.
+- **Evidence:** AMD MI300A (CoWoS): Infinity-Cache hit >140 ns, HBM 227 ns load-to-use (Chips and Cheese, Jan 2025) vs ~12 ns desktop L3; SPR/Xeon Max HBM ≈130 ns (McCalpin) — ~20% above the same socket's DDR5. "Put DRAM near the die" is not a single-core latency lever; the real near-die levers remain hybrid-bond SRAM (D4S-01) and cryo (S2-05). **Band:** de-rates any T2 arithmetic that booked on-package HBM as latency-positive; cap 1.0× (likely worse than DDR5 for a serial chain).
+- **Cheapest falsifier (½ day, hardware-available only):** pointer-chase latency probe on any SPR-HBM/MI300-class box vs same-socket DDR.
+
+### D4S3-06 — Mesh vs ring for one core: slice placement, not topology; the mesh is a passenger tax
+- **Staged secondarily:** d4-semi3 (extends generic NUCA). **Label:** [MEASURED, third-party]. **Tier:** guardrail.
+- **Evidence:** client Skylake ring: L3 latency grows ~11 cycles (8–9 → ~10 ns) across 4→10 stops; Skylake-X mesh "suffers much higher latency" (C&C) — hence the 1 MB L2 insulation; MI300A fabric >140 ns. **Single-core reading:** give the one core its own local slice cluster; mesh scalability is not a single-core asset. **Band:** 1.0–1.1× via slice placement; a ~−40%-class L3-latency error if a T2 design silently assumed mesh neutrality. Amendment to D12b-05 (see note below).
+
+### D4S3-07 — Memory-controller scheduling for one thread: row-hit-first, demand-over-prefetch, writeback drain — 1.05–1.20×, a guardrail on composed portfolios
+- **Staged by:** d4-semi3. **Label:** [ACADEMIC, in-paper; PADC primary PDF read]. **Tier:** T2; max() vs other same-hop levers.
+- **Evidence:** row-hit-first (FR-FCFS, ISCA'97; RISC/ISCA'00); PADC (Ebrahimi, Mutlu, Patt, HPCA'09): +22.5% (16% w/o health) single-core on pointer-intensive SPEC/Olden with −25% bandwidth, vs CDP losing 14% to its own same-bank interference; DRAM-aware writeback drain +7.1% single-core (CMU TR 2010-002). ATLAS/TCM multicore fairness numbers explicitly excluded.
+- **Single-core:** fully. **Band:** 1.05–1.20× on memory-bound single-thread segments; role in composed portfolios: protect batch gains from prefetch-induced self-interference (guardrail on C5-class portfolios at DRAM scale). Composition: max() with D4S3-01/02.
+- **Cheapest falsifier (1 day):** toggle prefetcher/writeback ratio on the Sattolo probe + a stream probe; if demand-vs-prefetch interference <5% of hop-latency variance, close.
+
+**Amendment note (append to D12b-05, not a new entry):** the 2025 EPIC proposal (arXiv:2510.03943) still assigns short-reach low-latency communication to electrical TSVs/2.5D copper, using photonics only for bandwidth density; independent modeling puts the optics-beats-copper crossover at ~2.5–15 mm reach. The pro-optics literature confirms D12b-05's inequality; the relevant comparison for a single core is UCIe's 2–3 ns (D4S3-04), not chiplet-class 10 ns. No further optical-for-latency search budget warranted.
+
+## Division 5 (wave 3) — d5-compiler3: automating the CSR/SoA transformation
+
+Lane context: answer to "what could automate the 9.27× CSR/SoA transformation for arbitrary structs?" — nothing shipped does it profile-driven and fully automatic; the landscape splits into annotation-guided (measured, live), DSL-bounded automatic, collection-granularity JIT, and hardware (out of scope). Heap-object placement (d5-compiler1) and field clustering (Hundt, d5-compiler2) already catalogued.
+
+### D5W3-1 — "Data views": annotation-guided AoS→SoA in Clang, measured 2–3× on real SPH kernels
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC, author-reported, not campaign-verified]. **Tier:** T2, tooling.
+- **Mechanism/evidence:** Clang extension ("data views", Radtke & Weinzierl, arXiv:2405.12507; Concurrency & Computation 2025, DOI 10.1002/cpe.70199): per-field storage-format annotations; compiler performs AoS→SoA + view generation; branch→explicit-mask rewrite. Measured 2–3× on real SPH kernels on Intel CPUs (GPU half out of scope). This is the concrete tool behind the DB's generic SoA row, and exactly the layout-unlocks-SIMD precondition in production form.
+- **Single-core:** yes for CPU results. **Band:** 1.5–3× on scan-consumed fat-field kernels; ~1.0× on pointer-chase-dominated kernels (SoA does not remove the chase — CSR does). Family: extension of the catalogued layout class; max() with d5-compiler1/2 layout entries.
+- **Cheapest falsifier (1 day):** apply to the campaign's fat-node W2 kernel; prediction: recovers the field-layout share (≥1.3×) but not the pointer-elimination share; ≥5× would overturn the 9.27× attribution — decisive either way.
+
+### D5W3-2 — MLIR sparse tensor compiler: automatic CSR/DCSR code generation is a shipped production feature (DSL-bounded)
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC, in-paper measured]. **Tier:** T2 (DSL-bounded).
+- **Mechanism/evidence:** format-as-input (Bik et al., TOPLAS 2022, DOI 10.1145/3544559): MLIR generates full sparse iteration/insertion/scatter code from tensor-algebra syntax; ~1.27× over TACO on sparse reading/packing, parity on kernels (SIMD on dense inner rows). Does not contradict the F3 GraphBLAS negative (runtime vs codegen). For the campaign: automatic representation switching exists only inside tensor algebra — arbitrary C structs are outside the DSL wall.
+
+### D5W3-3 — Sympiler: pattern-specialized codegen beats tuned libraries — the measured "inspect structure, generate kernel" pattern
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC, in-paper measured, single-core subsets]. **Tier:** T2.
+- **Mechanism/evidence:** decouple symbolic sparsity analysis from the numerical kernel; generated code beats tuned libraries (avg 3.8× over Eigen, 1.5× over CHOLMOD on sparse Cholesky/triangular solve, SC'17, arXiv:1705.06575-lineage). The measured proof that automatic structure-specialized codegen beats human-tuned libraries — the same automation shape as the campaign's CSR rewrite, in a domain where it published.
+- **Cheapest falsifier (1 day):** re-run vs 2025 libraries; if the gap closed to <1.2×, demote like GraphBLAS.
+
+### D5W3-4 — TVM/Ansor/MetaSchedule autoscheduling on CPU: measured strong on regular dense operators, structurally blind to dependent-load recurrences
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC, in-paper]. **Tier:** T2 (regular segments) / negative on campaign kernels.
+- **Evidence:** Ansor (OSDI'20) 1.1–22.5× on Intel CPU operators vs AutoTVM/FlexTensor/Halide-scheduler; TensorIR/MetaSchedule (ASPLOS'23) competitive with hand-optimized x86 libraries. Caveat: entire band is dense tensor operators; no published Ansor-class result on pointer-chasing/dependent-load kernels; the affine schedule space cannot express load→address recurrences (consistent with d5-compiler2 §1's executed falsifier). First cataloging of the TVM/Ansor line in any campaign DB.
+
+### D5W3-5 — JIT representation specialization: solved for collections (PyPy strategies, V8 elements kinds), unsolved for struct fields — the sharpest statement of the gap; JS numeric floor ~2×
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC + MEASURED floor]. **Tier:** design precedent + floor.
+- **Mechanism/evidence:** PyPy list strategies (OOPSLA'13 storage strategies), V8 elements kinds, JSC unboxed arrays: automatic, default-on, shipped representation switching — at collection granularity only. McGill numeric floor: sequential JS ≈ within 2× of C (2018); f2a's V8 tier ladder already catalogued the runtime floor. The struct-field analogue (memprof-fed "struct-strategy" pass) is the unclaimed build.
+
+### D5W3-6 — On-the-fly hardware data transformation (DTL/DTU) — flagged out of scope
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC, SIMULATED on FireSim]. **Tier:** boundary only.
+- **Content:** dedicated LLC→DRM data-transformation engine executes a layout DSL (arXiv:2610.15193, ASPLOS'27 sub). Non-compliant as built (hardware in the memory path); logged so the DB holds the boundary; software extraction subsumed by D5W3-2/§8.
+
+### D5W3-7 — Synthesis-for-optimization resolved: FlashMeta negative; GreenThumb/LENS are the real line — layout as a synthesis subproblem (1.7–10×, 2016 kernels)
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC]. **Tier:** T2/T3; ancestor of layout-as-synthesis.
+- **Evidence:** FlashMeta (OOPSLA'15) is PBE tooling — negative for kernel optimization. GreenThumb (CC'16, DOI 10.2895/…): extensible superoptimizer framework with **layout as a synthesis subproblem**, measured 1.7–10× on compute-intensive kernels vs 2016 compilers; LENS (ASPLOS'16) stochastic search. Transfer band 1.1–1.5× [MODEL]; fragment-scope economics apply (SW9/f8a).
+
+### D5W3-8 — SPRMI structure-peeling talk pointer (LLVM Dev Meeting 2023) — talk-grade, no numbers
+- **Staged by:** d5-compiler3. **Label:** [ACADEMIC talk-grade, no numbers]. Pointer only: industrial interest in automatic SoA-class passes reached the LLVM forum in 2023; grade slides before any claim.
+
+### D5W3-9 — Negative anchor: TALC automatic layout selection — 1.02–1.10× on x86
+- **Staged by:** d5-compiler3 (reported as a negative anchor, staged here as an entry). **Label:** [ACADEMIC, in-paper]. **Band:** automatic layout selection (IISc/LLNL TALC line) yielded 1.02–1.10× on SandyBridge structured-grid codes (IRSmk, LULESH); larger claims were other-arch/parallel. Consistent with d5-compiler2's layout-automation bands. Falsifier: none needed (anchor).
+
+## Division 6 (wave 3) — d6-algo3: approximation, sketches, anytime algorithms, incremental structures
+
+Lane context: the generic "sketching" row covered only numerical-linear-algebra instances (F9A-5, f6a-N5) and membership via xor/fuse filters (d6-algo2-7). The rank/quantile axis, traversal-dedup membership, anytime composition theory, and the concrete incremental-maintenance structures were uncatalogued.
+
+### D6c-1 — Streaming quantile sketches in hot paths (GK/KLL/P²/DDSketch) replacing per-batch sorts
+- **Staged by:** d6-algo3. **Label:** [THEOREM (GK, KLL bounds) + MEASURED production]. **Tier:** T2, segment-level.
+- **Mechanism/evidence:** ε-rank-error summaries in O(ε⁻¹) space with O(1) amortized update; KLL optimal space (k=200: ~1.65% rank error); P² = 5 markers, O(1); DDSketch (VLDB'20) relative error, shipped in Datadog. Hot-path use: percentiles as in-loop control signals (adaptive thresholds, batch sizing) — deletes the per-batch sort. **Honesty flag:** t-digest has no formal error bound (JACM'23 criticism) — book only as [MEASURED, unbounded-error]. Single-core: fully (serial by construction). **Band:** ~2–10× on percentile-aggregation segments [MODEL from complexity; falsifier must produce the ratio]; zero without a statistic consumer.
+- **Cheapest falsifier (½ day):** exact-sort vs KLL(k=200)/P² A/B on a percentile-driven loop; kill if sort segment <5% or decisions diverge beyond ε.
+
+### D6c-2 — Cache-blocked approximate membership: blocked Bloom + cuckoo filters (the one-cache-line channel)
+- **Staged by:** d6-algo3. **Flag:** max() vs d6-algo2-7 (xor/fuse = footprint channel; this is the locality channel — same probe-latency bottleneck). **Label:** [MEASURED, peer-reviewed]. **Tier:** T1/T2 segment.
+- **Evidence:** Putze/Sanders/Singler (WEA'07/JEA'10): up to ~4× on insertions/positive queries at +32% space; cuckoo filters (CoNEXT'14): ~2–4× better space-time product, deletion support. **Band:** 2–4× on out-of-L1 membership-gated segments; kill if <1.3× (gate was in-cache).
+
+### D6c-3 — Bitstate hashing / supertrace / hash-compact: approximate visited-sets in search inner loops (SPIN lineage)
+- **Staged by:** d6-algo3. **Label:** [MEASURED, production (Holzmann, FMSD'98)]. **Tier:** T1 feasibility-class.
+- **Mechanism:** fixed M-bit array + k hashes replaces the exact visited set; coverage loss is measurable at runtime by re-running with independent hash functions. 35-year production record (SPIN supertrace). **Band:** the baseline is infeasible (strongest form, cf. F9D-05); memory reduction 10–1000× → footprint→residency channel. Warning: inadmissible for exact-output searches. **Falsifier (½ day):** BFS with visited set > L2, exact vs bitstate at matched memory; kill if coverage loss exceeds tolerance or time gain <1.2×.
+
+### D6c-4 — HyperANF: sketches carried through the traversal frontier (HLL + broadword BFS)
+- **Staged by:** d6-algo3. **Label:** [MEASURED in-paper; feasibility-class, flagged for big-RAM baseline]. **Tier:** T1 on graph metrics.
+- **Mechanism/evidence:** BFS frontier nodes carry HLL registers; hop = bitwise OR + popcount (broadword); neighborhood function to 1.04/√m error (WWW'11, arXiv:1011.5599); 1.4 B-node social graphs in hours on one workstation vs infeasible exact ANF. First approximate-output graph entry in the DB (orthogonal to d6-algo2-2's exact bitset BFS). **Band:** ≥10× vs exact [MODEL from state ratio]; 0 outside graph-metric segments. **Falsifier (1 day):** 10⁷-node graph, exact vs HyperANF at ε=1%, single thread; kill if ratio <2×.
+
+### D6c-5 — The incremental-maintenance ladder: DABA/two-stack windows, monotonic deque, Fenwick, segment tree + lazy, sqrt decomposition, sparse tables
+- **Staged by:** d6-algo3. **Label:** [MEASURED, peer-reviewed + engineering-grade]. **Tier:** T2 pattern-replacement; census-gated.
+- **Mechanism/evidence:** the concrete layer under the catalogued coarse incremental-computation class: DABA worst-case O(1) sliding-window aggregation (DEBS'17, IBM); Fenwick vs segment tree 2.2–8.5× with 25% fewer cache misses (community-measured, arXiv:2006.14552 systematic); monotonic deque, sqrt decomposition, sparse tables — each keyed to {aggregate type, update rate, build frequency}. Grep-verified absent everywhere.
+- **Band:** ~w/2× on window-recompute patterns; multi-× on full-prefix recompute [MODEL]; suite contribution = share of recompute-in-loop shapes (census question, shared with F9D-05). FINDINGS_MAP's "≈1.0× on batch suites" warns against booking suite-wide.
+- **Falsifier (1 day + census):** instrument suite for recompute-in-loop shapes; if ≥1 kernel qualifies, A/B the structure swap; kill if pattern share <2%.
+
+### D6c-6 — Anytime algorithms: error-for-time as a runtime control layer (Zilberstein composition theory; PowerDial)
+- **Staged by:** d6-algo3. **Label:** [ACADEMIC theory + MEASURED (PowerDial, ASPLOS'11)]. **Tier:** framework; not a multiplier.
+- **Content:** interruptible vs contract algorithms; composition theory (Zilberstein 1993; Russell–Zilberstein) makes error budgets schedulable; PowerDial measured ~1.5× under power caps on real apps. Purity flag: modern ML early-exit wave is GPU/accelerator — excluded. **Band:** framework; ~1.5× measured anchor in constrained regimes; unbounded in the feasibility sense. **Falsifier (1 day):** verify quality-monotonicity of one tolerance knob on a campaign kernel.
+
+### D6c-7 — Error-bounded sampling in hot loops: AQP (BlinkDB/VerdictDB), statistical model checking, Hoeffding-gated early stopping
+- **Staged by:** d6-algo3. **Label:** [THEOREM (Hoeffding/Chernoff) + MEASURED]. **Tier:** T1/T2 on statistic-shaped segments.
+- **Evidence:** O(ε⁻² log(1/δ)) samples replace N-item scans; BlinkDB >200× at 2–10% error (distributed baseline — de-rate; single-core honest band 10–200× on the segment); SMC makes infeasible exhaustive checks feasible. Distinct from F9D's exact-output lazy generation.
+- **Falsifier (½ day):** Hoeffding-gated early stop on a full-scan aggregate; kill if the aggregate isn't statistic-shaped.
+
+### D6c-8 — THE EXCHANGE-RATE CENSUS (meta): when does a 1% error budget buy >2×?
+- **Staged by:** d6-algo3. **Label:** [MODEL over MEASURED anchors + ACADEMIC surveys]. **Tier:** portfolio rule (joins D10-05 and F9A-2 as a workload predicate).
+- **The three-test rule:** (i) output must be a statistic/control signal, not a discrete artifact; (ii) verification must be cheap (self-carried CI/ε-guarantee — t-digest-class unbounded error doesn't qualify); (iii) baseline must be superlinear in N or memory-bound. **Honest headline:** on the campaign's current exact-output T2 kernels (BFS, hash join, sort) a 1% error budget buys ~nothing; its value is in statistic-shaped segments (expected 5–20% of typical suite time [SPECULATIVE]) and in kernel control planes. Approximate-computing surveys (CSUR'16/'25) corroborate: error-tolerant workloads are a minority.
+- **Falsifier:** the census itself (one instrument, three output columns: exact-artifact / statistic / enumerate-decide, shared with D6c-5 and F9D-05).
+
+### D6c-9 — Boundary/negative: soft heaps exist, and lose in practice
+- **Staged by:** d6-algo3. **Label:** [THEOREM (Chazelle JACM 2000) + negative practice record]. **Band:** 1.0× in practice. The canonical approximate priority queue is outperformed by ordinary heaps in every known implementation (Kaplan et al. SODA'09 simplification lineage); staged to prevent re-derivation. **Falsifier if reopened:** implement Kaplan's simplified soft heap vs binary heap at ε=1/8.
+
+## Division 7 (wave 3) — d7-data3: hash-table design space 2020–2025
+
+Lane context: metadata-first (f7a-D1), Iceberg (f7a-D2), unchained/MultiTable/tiny-pointer/funnel/rapidhash (d7-data1), learned-index negative wave (d7-data2) already catalogued. Headline verdict: nothing found beats the measured 5.46× composition; the per-design probe ceiling at 32 MB is ~2× everywhere (Swiss-class, unchained, MultiTable, SIMD probing all converge on "one metadata line + one value line per probe"); the open threats/additions are IMV's composition claim and probe-deletion perfect hashing.
+
+### D7c-1 — The Robin Hood verdict: measured loser at practical loads; the surviving property is its natural-sort order
+- **Staged by:** d7-data3 (staged as D3-1). **Label:** [MEASURED, two independent third-party studies + theory]. **Tier:** negative + residue.
+- **Mechanism/evidence:** linear probing beats Robin Hood at practical loads (Richter et al., PVLDB 9(3) 2015 7-dimensional analysis; DiVA 2024 thesis: RH wins only at load ≥~0.9 mostly on unsuccessful lookups; Nicaud & Rotondo'25 retire collision-count optimization). Industry converged on Swiss because it keeps linear probing's cache behavior and adds SIMD metadata — a layout answer, not a probe-order innovation. **The surviving property:** RH linear probing stores keys sorted by home hash (a natural sort) — interpolation probing over the hash order (composing with SIP/TIP, D7b-3) at zero extra space; ordered scans sequential.
+- **Band:** 1.0× as a table design (kill at load 0.7); the interpolation residue 1.1–1.3× [SPECULATIVE] on the probe segment. **Falsifier (1 day):** load-sweep {linear, RH, RH+interpolation} in the E2f harness.
+
+### D7c-2 — DuckDB's production probe path: salt fingerprints, branch-free probing, Linear-Chained tables (CIDR'25)
+- **Staged by:** d7-data3 (D3-2). **Label:** [MEASURED production, source-verified]. **Tier:** production anchor.
+- **Mechanism:** upper-bit salt fingerprints checked before key compare; RowMatcher-class SIMD key compare; branch-free probing (PR #28081, 2025); Linear-Chained HT (Groß/ten Wolde/Boncz, CIDR 2025): collision bit + contiguous chains enabling runtime-switched factorized joins. Validates the metadata-first class under production constraints; the single-threaded probe path is where the operator spends its time.
+- **Band:** anchor, not a new lever; the chain-emit mechanism is portable for duplicate-heavy joins (≤ unchained-class ~2×). **Falsifier (1–2 days):** duplicate-multiplicity sweep 1→64, flat vs linear-chained table.
+
+### D7c-3 — IMV (PVLDB 13(1), 2020): interleaved SIMD probing + prefetch — the saturation law's strongest external stress test
+- **Staged by:** d7-data3 (D3-3). **Label:** [MEASURED in-paper, single-source — red-team flag; exact factors need the PDF]. **Tier:** T2 open question / highest-value falsifier in the division.
+- **Mechanism:** lanes alternate probing and prefetch-issue inside one vectorized loop, claiming to beat AMAC on large-table probe throughput (~1.19×-class in the compared setting). This directly stress-tests the measured batch×SIMD 0.96× result.
+- **Band:** 1.0–1.5× over batch-16 at 32 MB [SPECULATIVE] — the experiment flips the coin. **Falsifier (2 days, E2f harness, 32 MB, Satturo-safe keys):** {scalar, batch-16, batch+SIMD, IMV-style interleaved}; IMV ≈ batch ⇒ saturation law confirmed; >1.1× ⇒ amend the law. Either outcome decisive.
+
+### D7c-4 — Vec-HT (ECOOP'23): batch-API hash tables from the F14 lineage
+- **Staged by:** d7-data3 (D3-4). **Label:** [MEASURED in-paper, venue-reviewed; no quotable × banked]. **Tier:** replication-order evidence. Batch-lookup loop (prefetch-all-then-vertical-resolve; group prefetching variant) from the F14 author lineage (Shahrokhi & Shaikhha; edin-dal/vecht). Expected max() vs batch-16; cite single-thread columns only. **Falsifier (2 days):** port into the E2f harness at 1/16/32 MB; kill if ≤ batch-16 within noise (replication, not technique).
+
+### D7c-5 — DISPOSITION STUB — Chen/Ailamaki prefetch-distance anchor: merged into D3M4-1 (wave 4).
+Staged by d7-data3 as D3-5 (Chen/Gibbons/Ailamaki/Mowry, TODS'07, group/software-pipelined prefetching, join-phase 1.29–4.04× on 2004-era Xeon, ρ-audit-flagged as never-multiplied). Cross-report duplicate of d3-mem4's deeper treatment (N1); merged there with full mechanism, tuning theory, and the latency-shift law. Ledger: D7c-5 merged-with D3M4-1.
+
+### D7c-6 — DISPOSITION STUB — Production prefetch-distance engineering (DuckDB 64-row, ClickHouse 4×L2 gate) — merged into D3M4-2.
+Staged by d7-data3 as D3-6 (production prefetch-distance tuning 2024–25: DuckDB −6.2% TPC-H SF100 Q09 at 8 threads, single-thread share unmeasured; ClickHouse adaptive look-ahead gated >4×L2). Cross-report duplicate of d3-mem4's N2, which adds source-level constants (PREFETCH_DISTANCE=64; the clamp formula) and the addressing-mode landmine. Ledger: D7c-6 merged-with D3M4-2.
+
+### D7c-7 — Perfect hashing in query engines: DuckDB perfect-hash aggregation + the MPH wave
+- **Staged by:** d7-data3 (D3-7). **Label:** [MEASURED production + ACADEMIC construction; query-time ns figures flagged unverified]. **Tier:** T2 segment (dense-domain only).
+- **Mechanism:** when the key domain is known/dense/static, `key − min` indexes the value array directly — the probe is *deleted*, not accelerated (DuckDB `PhysicalPerfectHashTable`, threshold 2048; 2026 dimension-table string joins). Construction wave: PTHash (SIGMOD'21), SicHash, ShockHash, PHOBIC (ALENEX'24), survey arXiv:2506.06536. **Band:** 2–4× on qualifying segments [MODEL]; 0 on wide/unpredictable domains (the campaign's W2 join). **Falsifier (1 day):** dimension-table join arm, keys from a 2¹⁴ domain, {Swiss-class, direct-index} — predicted ≥2× on the probe segment. **Executed in wave 4 — see C2-1.**
+
+### D7c-8 — SimdHT-Bench (IEEE 2020): independent cross-architecture replication of SIMD-probing >2×; horizontal ≈ vertical
+- **Staged by:** d7-data3 (D3-8). **Label:** [MEASURED, peer-reviewed benchmark suite; REPLICATED-grade corroboration]. **Tier:** replication line for f7a-D1. SIMD bucket-compare designs >2× scalar linear probing; horizontal vs vertical organization indistinguishable; community datum (cuckoo-probe bench): at matched prefetch look-ahead, SIMD ≈ unrolled scalar — the advantage may be branch elimination, not bandwidth. Max() inside the metadata-first class; no new booking.
+
+## Division 8 (wave 3) — d8-os3: the JIT/AOT runtime tax, priced
+
+Lane context: compendium SW8 prices JIT specialization (5–50× vs interpreter) and f2a logs the managed floor (1.1–1.6× C2-vs-C hot loops); neither ever carried warmup budgets, profile-collection costs, deopt decomposition, or the managed-check-elimination numbers. OS-7 (d8-os2) owns warmup-*elimination* mechanisms — RT-2 extends it with the budgets and a same-core lever.
+
+### D8-OS3-1 (RT-1) — Interpreter dispatch folklore inversion: threaded code ≈ switch on modern predictors
+- **Staged by:** d8-os3. **Label:** [MEASURED, peer-reviewed + project-lead community measurements]. **Tier:** T2 de-rating.
+- **Evidence:** Ertl & Gregg (JILP'03): switch dispatch >50% of runtime, threaded ~2× faster — the old world. Rohou, Swamy, Seznec (Inria, 2015): on TAGE-class indirect predictors the gap is ~0–15% and shrinking. CPython 3.14 tail-call interpreter: 2–4%; SQLite computed goto: ~4% interpreter-loop, ~0.8% end-to-end. The live levers are superinstructions/fusion (CPython 3.11+'s actual win) and multi-level threading. Hardware lookahead dispatch (arXiv:2609.34263) flagged out of software scope.
+- **Band:** 0–5% interpreter-loop, ~0–1% end-to-end on modern cores; superinstructions 5–20% interpreter-loop. **Falsifier (½ day):** toy interpreter, switch vs computed goto, EV-1 — prediction <2%.
+
+### D8-OS3-2 (RT-2) — Measured tiered-warmup budgets + the one same-core lever (Dynamic Heat scheduling)
+- **Staged by:** d8-os3. **Label:** [MEASURED, production/vendor grade + in-paper]. **Tier:** T1 (short-lived runs); extends OS-7.
+- **Evidence:** JVM warmup ≈21 s, constant across data sizes (Lion et al., OSDI'16); V8 tier thresholds ~8/~500/~6,000 invocations (Ignition→Sparkplug→Maglev→TurboFan, ~1 ms/function TurboFan compile); PyPy 3.5–30 s; ART peak delayed hours (background AOT), Baseline Profiles recover ~15%. New same-core lever: Dynamic Heat JIT-queue scheduling (VEE'19) — 1.32× avg (up to 2.31×) during the warmup window, >48% fewer interpreted instructions. JITServer compilation offload (up to 87% warmup cut) **flagged non-compliant** (spends a second processor; same family as io_uring SQPOLL). On one core, "background" compilation steals the measured thread's cycles.
+- **Band:** steady-state 0; short-lived runs 2–10× (with OS-7 eliminators), 1.2–1.3× via scheduling alone. **Falsifier (1 day):** JVM warm-up share of a 10 s campaign run; tier-stop and AOT-cache arms.
+
+### D8-OS3-3 (RT-3) — Profile-collection cost: internal ~1–3%, external instrumentation 4–82× — and a measurement rule
+- **Staged by:** d3-os3 (d8-os3). **Label:** [MEASURED, peer-reviewed ISMM'24; vendor blog-grade for the internal figure]. **Tier:** cost line + methodology rule. Tier-internal profiling costs ~1–3% during the profiled tier's residence; instrumentation-based profiling on JITing workloads slows applications 4–82× (Mueller, Binder, Marr, ISMM'24; companion MPLR'24) and *changes tiering decisions* (observer effect). Campaign rule: never instrument a tiering workload to measure it — sample or use PMU counters. Extends phase-4 D8 (no profiler-hygiene entry existed). **Falsifier (1 h).**
+
+### D8-OS3-4 (RT-4) — Deoptimization decomposed: guard checks >6.2% of dynamic instructions but only ~2.2–4.6% perf; events cluster; strategy tuning buys startup
+- **Staged by:** d8-os3. **Label:** [MEASURED, peer-reviewed (IEEE 2016 V8 check-overhead study; ECOOP'17 Graal deopt study)]. **Tier:** T2. Steady-state guard tax ~2–5% (modern cores absorb checks); deopt events cluster at the same sites (wasted recompilation); adaptive deopt strategies +6.4%/5.1% startup. Event tax ≈ 0 for stable numeric kernels. **Falsifier (½ day):** monomorphic vs one-polymorphic-site KV kernel, deopt counts via JFR/--trace-deopt.
+
+### D8-OS3-5 (RT-5) — Managed check elimination measured: EA 27.4% (VEE'05), BCE 40% on SciMark — the managed mirror of layout-unlocks-SIMD. **MERGED ENTRY — absorbs d5-compiler4's D5W4-4.**
+- **Staged by:** d8-os3 (RT-5); merged with d5-compiler4's D5W4-4 (escape analysis as the shipped boundary-defining transform). **Label:** [MEASURED, peer-reviewed, era-baseline 2005/2007]. **Tier:** T1/T2 numeric segments in managed runtimes.
+- **Mechanism/evidence:** Kotzmann & Mössenböck (VEE'05): escape analysis/scalar replacement tolerant of dynamic deopt — 27.4% avg improvement, ~3.8 of 5.3 M allocations eliminated per run; Würthinger/Wimmer/Mössenböck (PPPJ'07): bounds-check elimination 40% avg on SciMark (dense numeric) vs 2% avg / 12% max on SPECjvm98 (OO code). **The dissociation is the finding:** the same dense, affine, analyzable kernel shape that unlocks SIMD unlocks check elimination; pointer-chasing OO code gives the analyses nothing. d5-compiler4's addition: EA is the one pointer-analysis-driven layout transform that ships everywhere, and it covers exactly the *non-escaping* objects — the campaign's 9.27× CSR win lives precisely in the escaping region EA structurally cannot touch, so EA prices the free share (1.05–1.3× allocation-heavy) and measures the wall. Modern status: BCE/EA descendants ship in C2/Graal/RyuJIT; the class is mature; its value is conditional on reaching tier-4 (RT-2) and on idiomatic kernel shape.
+- **Single-core:** fully (pure compiler analysis). **Band:** 1.1–1.4× on managed numeric kernels vs unanalyzable variants [MEASURED band, era-baseline]; inside the catalogued 1.1–1.6× C2-vs-C floor — the floor already assumes these fire; failing to reach tier-4 forfeits them.
+- **Cheapest falsifier (½ day):** idiomatic `long[]` Java kernel vs deliberately unanalyzable variant, tier-4 verified; if the gap <5%, revise RT-7 downward.
+- **Ledger note:** merged entry — d8-os3 RT-5 (primary) + d5-compiler4 D5W4-4 (merged-with; boundary statement).
+
+### D8-OS3-6 (RT-6) — What AOT gives up: 4–22% peak deficit vs warmed JIT; the loss is exactly the lost profiles; profile-carrying AOT (JEP 515) closes it
+- **Staged by:** d8-os3. **Label:** [MEASURED, vendor/community; 8.2% most defensible]. **Tier:** T1/T2 decision rule. GraalVM Native Image ~8.2% (one Spring case ~22%), .NET NativeAOT ~4–5% behind Dynamic-PGO RyuJIT; AOT wins startup/footprint by orders of magnitude (catalogued). All lost optimizations are profile-dependent; JEP 515 (Java 25, AOT method profiles) moves profile-guided decisions before first execution — the gap is now an engineering delta, not a law, but is not yet zero. **Booking rule: numeric kernels run warmed-JIT or profile-carrying-AOT, never cold AOT. Band: 1.04–1.25×.**
+
+### D8-OS3-7 (RT-7) — SYNTHESIS: the honest managed-runtime tax, decomposed (7 components, each anchored)
+- **Staged by:** d8-os3. **Label:** [MODEL over MEASURED parts]. **Tier:** synthesis. Component table: interpreter/tier-0 execution (5–50×, short runs), compilation CPU (~1 ms/function; on one core, background = stolen cycles), profile collection 1–3%, guard checks 2–5%, unoptimized-tier check/EA absence up to ~40% (numeric), GC write barriers 2–6% (Blackburn ISMM'04), GC pauses workload-dependent (OOPSLA'21: up to +82% wall in worst production cases). **Verdict: steady-state numeric ≈1.05–1.25× vs C (a substrate tax, not a 10× lever); managed pointer-chasing 2–10×; short-lived/never-tiered 5–50× — the managed tax is conditional on tiering, which is conditional on run length.** Portfolio rule: price the components, never a flat 10–20%.
+
+## Division 9 (wave 3) — d9-hist3: dissertation/patent mining 1985–2005
+
+Lane context: tagged-token/ETS, AMULET, Multiflow, DAISY, Rock scout all catalogued; the Manchester dataflow machine, counterflow, silent-store patents, and the WRL ILP-pair were absent. Meta-answer: no never-shipped IBM/Motorola/DEC dependency-elimination patents could be verified (honest gap; Motorola's 88110 history buffer noted and closed).
+
+### D9H3-1 — Wall (WRL TN-15, ASPLOS'91) + Jouppi (WRL 89/7; IEEE ToC'91): the 1991 measured dependency-shape ceiling
+- **Staged by:** d9-hist3. **Label:** [MEASURED, in-paper simulation; headline band secondary-reported, primary tables verifiable]. **Tier:** calibration, 0×. Perfect-model ILP averages ~4–5 IPC, rarely >8 (memory ignored, all speculation perfect); Jouppi's dependency-group-size model predicts pipeline performance within 15%. The 1990 shape-side anchor for E3.1: any graph-ILP claim above ~4–5 average IPC claims a non-general workload; Jouppi's model is a ready-made validation oracle for the E30 census. **Falsifier (½ day): re-read Wall's tables for 3 SPEC benchmarks.**
+
+### D9H3-2 — The Smith school's measured record: ZS-1 silicon, the 0.1–17.3% general-code band, and the compiler-partitioning post-mortem
+- **Staged by:** d9-hist3. **Label:** [MEASURED, vendor/silicon + ACADEMIC (secondary-flagged band)]. **Tier:** calibration. ZS-1 (Astronautics, ~1988): one machine, ~45 MIPS; the two-queue decoupled architecture shipped once and died. Athas & Jackson: decoupling gains on general code 0.1–17.3%. The compilers never shipped — code partitioning (Rich/Farrens, Daecomp) is exactly the unsolved problem the campaign's BatchedDependentLoad pass inherits; small queues buy small wins (batch gains scale with depth: 11.6→18.2× measured). DSWP/dual-core revivals flagged out of scope. **Falsifier:** none needed (calibration; the depth-scaling law is already measured).
+
+### D9H3-3 — Manchester dataflow machine (1985–89): matching store measured ~2.14M matches/s
+- **Staged by:** d9-hist3. **Label:** [MEASURED in-paper, museum-grade weak-source flag]. **Tier:** calibration/risk for E9'. The scheduler-was-a-memory machine: instruction instances wait in a hashed matching store; the machine's sustainable rate (~1 match/~470 ns) was set by the matching store, not the ALUs — the operand-network finding from the dataflow-native side (third family after Raw/TRIPS). ETS (catalogued) is the fix; this entry is the cost floor. **Falsifier: none (calibration).**
+
+### D9H3-4 — Counterflow Pipeline Processor (Sun Labs TR 94-25; IEEE D&T'94) + Intel patents US 5,838,939 / US 6,553,485 — public domain, never shipped
+- **Staged by:** d9-hist3. **Label:** [ACADEMIC + MEASURED patent record]. **Tier:** negative-leaning T2. Results flow backward through an asynchronous pipeline; no central window, no wakeup CAM; stalled instructions circulate. Follow-up simulation: 60–80 in-flight in 36 pipeline slots (SpecInt/SpecFP). Intel's non-stalling ring patents (expired) are freedom-to-operate, not performance. Band [MODEL]: 0.8–1.3× vs in-order; assumed ≤ CRIB-class levers; log to prevent re-derivation. **Falsifier (2 days): replace wakeup with circulate-until-operands in the E2f probe sim; expected null.**
+
+### D9H3-5 — Silent-store bypass: Intel US 7,062,638 (expired) on the PACT'00 silent-store characterization
+- **Staged by:** d9-hist3. **Label:** [ACADEMIC (PACT'00) + MEASURED patent record]. **Tier:** T3 niche. Predict store-silence, let dependent loads bypass the forwarding wait with replay on mismatch (not value prediction — predicts redundancy, not values). Band [MODEL] 1–5% on forwarding-heavy chains; ~1.0× on campaign T1 kernels. **Cheapest falsifier (2 h, no build):** count `ld_blocks.store_forward` stalls on E2f hash-join/BFS; <2% closes it. See also D9H4-3 (z990 shipped the *producer/traffic* side).
+
+### D9H3-6 — Trace-scheduling follow-ups: percolation (→DAISY, closure), sentinel scheduling (→Itanium ld.s, closure), tree-VLIW (STRAIGHT-subsumed family member)
+- **Staged by:** d9-hist3. **Label:** [ACADEMIC]. All three: no new mechanism; percolation became DAISY's engine (already inherited via the T3 plan); sentinel scheduling shipped weakened as Itanium's ld.s/chk.s and is triple-catalogued (E2K, M-Machine, here); IBM tree-VLIW (~1999–2001, cancelled) encoded intra-word positional result passing — STRAIGHT restricted to one word, 0× new. Patents honestly reported: no verified never-shipped IBM/Motorola/DEC dependency-elimination patents exist (honest gap).
+
+## Division 10 (wave 3) — d10-xdom3: DB-engine internals and HPC transfer
+
+Lane context: the Kersten'18 compiled-vs-vectorized fight (≤1.7×), HyPer/Umbra, engine switches, AMAC, hash-table space, Qd-tree, and generic blocking were catalogued; the residue staged below is the composition-relevant remainder. Respects the phase-4 drop of "adaptive QE reduces to JIT/PGO" for plan selection.
+
+### D10C-01 — Relaxed operator fusion: staged materialization points inside compiled pipelines (SIGMOD'22)
+- **Staged by:** d10-xdom3 (W3-D10c). **Label:** [MEASURED, in-paper, single-core]. **Tier:** T1/T2.
+- **Mechanism/evidence:** Menon & Pavlo (CMU; attribution corrected from Fent/Neumann): explicit staging points where small batches of intermediates materialize so vectorization, prefetch, and compiled code compose — up to 2.2× over fully-fused compiled pipelines, up to 1.8× over other in-memory engines. A third-party measured partial replication of the campaign's composition questions on the scan→filter→aggregate→join class. **Band:** max() class vs the campaign's batch/staging levers (the staging knob is D10B-3's occupancy rule). **Falsifier (1 day):** staged variant of the batch-16 pipeline in hashjoin_variants.c, staging-width sweep {16…2048}; kill if no width beats batch-16 by ≥5% at DRAM residency.
+
+### D10C-02 — The specialization ladder, measured: adaptive execution of compiled queries (Kohn'18) + JITHub (2026)
+- **Staged by:** d10-xdom3. **Label:** [ACADEMIC, in-paper; JITHub baseline-flagged]. **Tier:** T2 (T1 for short-lived queries). Interpret→compile→switch per segment with a cost model: Kohn/Leis/Neumann (SIGMOD'18) LLVM-IR interpretation masks 100s-ms compilation; Flying Start (VLDB J'21) cuts compilation to µs–ms. JITHub (arXiv:2612.37907): 3.05× vs PostgreSQL / 2.05× vs DuckDB on JOB — the DuckDB arm is the honest one (1.08× on DSB). Background compilation is paid serially under single-core accounting. **Band:** 1.0–1.3× vs modern engines. **Falsifier (½ day, no build):** recompute JITHub's Duck-on-JOB geomean excluding adaptive-mode queries.
+
+### D10C-03 — Copy-and-patch compilation: the µs-class JIT that removes the compilation-latency objection
+- **Staged by:** d10-xdom3. **Label:** [ACADEMIC (OOPSLA'22, DOI 10.1145/3485513) + BLOG-flagged deployment numbers]. **Tier:** T2 enabler. Pre-compiled stencils instantiated by memcpy+patch (~ms/Kb bytecode [BLOG]; µs-class segments) — native-quality specialization payable per-segment; ships in Python's specializing interpreter; Cognica blog claims 2–4× hash joins (NOT banked, vendor-grade). Refutes the assumption that specialization must be AOT or too slow per-segment; the substrate for BatchedDependentLoad/DBT-as-optimizer. **Falsifier (1 day):** hand-written probe vs stencil-instantiated probe; kill if stencil >15% off hand-written.
+
+### D10C-04 — LSM compaction avoidance: reclaiming the single core from its invisible second consumer
+- **Staged by:** d10-xdom3. **Label:** [MEASURED, three independent papers]. **Tier:** T1 (storage-engine workloads). Write amplification up to 40× (Dostoevsky, PVLDB'18); WiscKey separation 10–66× WA reduction (FAST'16); the SIGMOD'25 compaction planner (Wang et al., PACMMOD) spends ~0.18 vs ~0.62 of a core on compaction and delivers 1.5–3× foreground throughput vs leveling — the sharpest published statement that a hidden second consumer eats the one core, and that policy alone reclaims ~0.44 of it. First LSM entries anywhere in the campaign. **Band:** 1.5–3× foreground on write-heavy storage workloads; ~1.0 read-only. **Falsifier (½ day):** RocksDB compaction-policy sweep under YCSB-A, one pinned core.
+
+### D10C-05 — LSM-bush: the write-path learned-layout continuum (Qd-tree's storage sibling)
+- **Staged by:** d10-xdom3. **Label:** [MODEL + SIMULATED]. **Tier:** T2-narrow. Exponential fanout within levels (bottom leveled, upper tiered) chosen by worst-case cost model; WA O(C + loglog N/F). Cross-linked to Qd-tree (read-path) and Dostoevsky (design space). Honest band via measured relatives: 1.2–2× foreground on write-heavy mixes. **Falsifier (½ day, piggybacks D10C-04's rig).**
+
+### D10C-06 — Communication-avoiding algorithms: the theory floor under cache-blocking, plus s-step Krylov
+- **Staged by:** d10-xdom3. **Label:** [THEOREM (Hong–Kung, Ballard–Demmel) + ACADEMIC measured (parallel rigs, flagged)]. **Tier:** theory + T2-conditional. Hong–Kung/Ballard lower bounds: conventional matmul must move Ω(n³/√M) words; 3D algorithms match — blocking can be graded against a provable floor (compendium A2 gains a floor). s-step Krylov (Hoemmen; Carson et al.): s SpMV passes + one Gram-Schmidt instead of s full passes — ~2× fewer matrix passes; measured 2.23–4.1× on parallel rigs; single-core honest band 1.1–1.4× [SPECULATIVE], numerics risk (Chebyshev basis mitigates). **Falsifier (1 day, shared with F9B-3's harness):** CG vs 2-step Chebyshev s-step CG, one core, count matrix passes.
+
+### D10C-07 — The MonetDB→X100 materialization-grain lesson (graveyard amendment to the engine-switch entry)
+- **Staged by:** d10-xdom3. **Label:** [MEASURED, in-paper]. **Tier:** graveyard amendment. MonetDB v4 was columnar and abandoned anyway — it materialized whole intermediates; X100 (CIDR'05) changed only the grain (vectors-in-cache staging) and measured 10–100× on TPC-H'100. Materialization grain is a first-order intra-class axis; the DB's engine-switch entry implicitly bundles it. The DB-engine instance of batch decoupling; d10B-3's occupancy inequality predicts X100's vector size. **Falsifier: optional arm in D10C-01's experiment.**
+
+### D10C-08 — Performance-portability layers: the insight is layout-discipline enforcement at 0–14% abstraction cost
+- **Staged by:** d10-xdom3. **Label:** [MEASURED, third-party evaluations, flags on multithreaded speedups]. **Tier:** methodology. Kokkos/RAJA CPU-backend overhead 0–5% (best ports) to ~14% typical, ~2× for naive RAJA paths; the frameworks win by making layout/mapping policy a first-class searchable parameter. Licenses a layout-policy abstraction inside campaign kernels; feeds D11-7's representation-switch search. **Falsifier (½ day):** template-parameterized layout policy in the E2f harness; kill if abstraction >5% on the hot loop.
+
+## Division 11 (wave 3) — d11-auto3: learned policies and the combination-space question
+
+Lane context: RL prefetchers (Bingo/Pythia/MLOP) and MLGO-class catalogued; the supervised/classifier pole, compiler-metadata-to-prefetcher co-design, learned branch-training policies, learned schedulers, and the combination-space answer were absent. "Vulcan" dropped as unverifiable (likely garbled PPF).
+
+### D11C-1 — Peled ISCA'15: a learned prefetcher makes naive pointer code perform like spatially optimized code
+- **Staged by:** d11-auto3. **Label:** [SIMULATED, primary PDF read]. **Tier:** T2. Context-based RL prefetcher (machine+program state as context): up to 4.3× on irregular suites, 2.8×/20% avg SPEC2006, −76% avg vs SMS; the headline claim — naive code made comparable to spatially optimized code — is the only published instance of a learned policy partially substituting for the layout lever. In-paper failure modes: history depth caps, slow training on short phases. **Band:** 1.3–2× unbatched pointer segments [SIMULATED]; max() vs batch. **Falsifier (1 day):** census of context vocabulary + ChampSim arm vs batch-16; kill if coverage <20% or gain within batch's overlap prediction.
+
+### D11C-2 — The supervised/classifier prefetcher pole: PPF, IPCP, Voyager
+- **Staged by:** d11-auto3. **Label:** [SIMULATED, in-paper; survey-verified taxonomy]. **Tier:** T2 catalogue completion. The DB held only the RL pole; the deployed-best class is supervised: PPF (13 KB perceptron confidence filter over SPP), IPCP (ISCA'20, instruction-pointer-classified spatial templates — the modern classical baseline), Voyager (Google, ASPLOS'21, +19.4% coverage over ISB). Grep-verified absent everywhere. Band: same prefetch bottleneck — max() vs batch/other prefetchers; +5–20% coverage class [SIMULATED]. Inherits D3M2-3's boundary falsifier.
+
+### D11C-3 — Compiler-semantic metadata to prefetchers: DTAP (1.37×) and Prodigy (2.6×)
+- **Staged by:** d11-auto3. **Label:** [SIMULATED; Prodigy primary PDF read]. **Tier:** T2. Data-side analogue of D1F-3: DTAP (type-derived metadata, recursive pointer prefetch, runtime depth tuning; 1.37× SPEC+STL, 5.6× coverage, 1.19 KB) and Prodigy (HPCA'21; data-indirect-graph instrumentation + 0.8 KB HW; 2.6× avg over no-prefetch, 1.5–2.3× vs modern data prefetchers). Survey Gap 10: no framework generates annotations for ML prefetchers — nothing newer exists. Distinct from Ainsworth-Jones (scheduled prefetch instructions) and D1F-3 (instruction-side). **Band:** 1.3–2× on indirect segments; max() vs batch. **Falsifier (1–2 days):** type-derived prefetch chains vs manual batch-16 on W2/BFS; kill <1.05× over batch.
+
+### D11C-4 — Learned branch-training policies, bounded from both poles: BranchNet vs MLP-TAGE
+- **Staged by:** d11-auto3. **Label:** [SIMULATED, both primaries verified]. **Tier:** boundary. Positive pole: BranchNet (MICRO'20) offline CNN targeting hard branches, up to 17.7% MPKI reduction vs TAGE-SC-L. Negative pole: MLP-TAGE (arXiv 2612.49777, self-declared negative): online MLP refinement of TAGE-SC-L gains 0.89% MPKI at ~13× the storage, while equal-storage capacity tables gain 9.6% — 10:1 for capacity. The branch instance of the capacity-beats-learned-refinement law (MLGO/Souper). Band ≤2–5% IPC class; ~1.0× on branch-sparse kernels. **Falsifier (½ day):** mispredict-share EV-2 count; <5% of cycles closes the lane.
+
+### D11C-5 — Learned scheduling: Delay & Bypass (HPCA'20) + data-flow prescheduling (HPCA'01); no deep-DNN scheduler exists
+- **Staged by:** d11-auto3. **Label:** [SIMULATED, in-paper]. **Tier:** minor; extends D2E-3's evidence. Delay & Bypass: learned per-instruction delay/criticality reorders the issue queue — the measured version of learned priority inside the window. Michaud & Seznec's data-flow prescheduling (HPCA'01) is the uncatalogued ancestor (prescheduling in predicted dataflow order to cut wakeup pressure). Negative-space verdict: no deep-DNN microarchitecture scheduler exists (the DNN-scheduling literature is heterogeneous/GPU task placement, impure). Band +2–6% [SIM], D2E2-7 discount applies. Falsifier folded into D2E-3 stage-2.
+
+### D11C-6 — The combination-space answer: NO system searches algorithm × layout × SIMD × prefetch jointly — and the Champ-5 spec
+- **Staged by:** d11-auto3. **Label:** negative answer [ACADEMIC, verified per-system]; spec [SPECULATIVE until run]. **Tier:** methodology/proposal. Every checked system searches ≤2 axes: ALT (EuroSys'23, layout × loop transforms, 1.5×/1.4× over Ansor-class), XTAT (PACT'21, XLA passes), OSKI (formats), Ansor (schedules), Presage (prefetch placement); the survey states no cross-layer prefetch framework exists; f11a's and d11-auto2's staged proposals were never built. The campaign's C5 was assembled by hand under the composition laws — the automated twin has never been run even once. **Champ-5 spec (§7 of the report, folded here per the one-entry rule):** one kernel at a time (hash-join → BFS → serial-chase negative control); ≤~200-cell lattice pruned to ~50 over axes algorithm (≤3) × layout (AoS/SoA/CSR/arena) × SIMD (none/128/512) × prefetch/batch (none/software/batch-k); UCB1 champion-challenger, measured-oracle judge only (no learned model decides), EV-1 paired n≥5, sink-verified; interpretation layer tags every accepted mutation with its bottleneck stage (max() within stage, product across); taxonomy split (polish / representation-move / new-interaction) as the informative output; kill criteria: cold-start within 5% of hand composition + zero layer-2 moves + null control ⇒ combination space human-saturated. Costed separately in wave 4 (D11D-1/A2). **Falsifier: the experiment itself.**
+
+## Division 12 (wave 3) — d12-alt3: reconfigurable computing, strictly single core
+
+Lane context: d12-alt1 owns FPGA datapath offload (D12a-01..08, incl. the D12a-08 co-processor consistency rule adopted below); d12-alt2 the PIM/CIM/optical lane. phase2's ADRES line lacked provenance and numbers; the instruction-level RFU lineage and the universal-fabric pricing were absent. All entries adopt the D12a-08 consistency rule.
+
+### D12c-1 — CG-OoO (TACO 2017): coarse-grain spatial scheduling vs an OoO core = 0.93× perf, 1.9× better EDP
+- **Staged by:** d12-alt3 (F1). **Label:** [SIMULATED]. **Tier:** negative (perf) / T1 (energy). The strongest published form of "give one core coarse-grain reconfigurable scheduling": blocks of avg 5 (int) / 17 (fp) ops, compiler spatial scheduling inside blocks, OoO dispatch across. On SPEC CPU2006 at iso-conditions, harmonic-mean performance is 7% *below* the OoO baseline; the win is energy (closes 64% of the in-order↔OoO energy gap). The independent second measurement of DiAG's conclusion (1.18×): coarse-grain spatial scheduling does not beat a modern OoO core's wall-clock on general code — the campaign's algorithm-first reframing replicated from a second direction. **Band: 0.93× perf (negative); ~1.9× 1/EDP, not bookable as time.** Falsifier: none needed; serves as the expected-null reference in E3.0/E3.1 designs.
+
+### D12c-2 — Post-2015 CGRA census: every measured single-thread win is vs in-order/VLIW/DSP baselines; none vs a modern OoO core
+- **Staged by:** d12-alt3 (F2). **Label:** [MEASURED, in-paper, baseline-sensitive]. **Tier:** census/negative. FDRA (TRETS'23) 1.79–2.53× vs VLIW; Morpher (DAC'22) 25.28× vs *unoptimized* host collapsing to 3.54× vs the optimized host — the stale-baseline ρ-variant measured inside a single paper; FP-CGRA 4.61× vs edge RISC-V DSP; MLIR framework 2.1× vs toolflows; X-28 (28 nm silicon, imec/KU Leuven) 584.9 GOPS/W — an energy record with no vs-CPU claim anywhere. Honest vs-modern-OoO band: 1.0–1.2× on general code. **Falsifier (1 day, paper-level):** tabulate baselines; prediction — no post-2015 result uses a ≥4.5 GHz OoO baseline.
+
+### D12c-3 — ADRES-class as ISA extension: 2–5× vs its own VLIW mode; ~400 MHz silicon class; morphing is the only zero-reconfig design and still bounds a suite at 1.0–1.2×
+- **Staged by:** d12-alt3 (F3). **Label:** [MEASURED in-paper + ACADEMIC]. **Tier:** T1 segment / T2 bounded. Dual-mode fabric (VLIW core / CGA array; contexts indexed by loop PC — zero reconfiguration latency, the one design that escapes the f12a overlay kill): CGA mode 2–5× vs own VLIW mode; 43–71% energy savings vs 8-issue VLIW; CRISP ~2.5× vs RISC (the 83× figure is vs 2006 DSPs — not quotable). Silicon class ~400 MHz ⇒ ~10× clock deficit vs a 4–5 GHz OoO (worse than eFPGA's 4–8×; the circulated "X-28 at 4.75 GHz" figure was dropped as unverifiable). **Band:** mapped-loop segments 2–5× vs in-order; suite vs OoO 1.0–1.2×; T3 KILL (custom ISA). **Falsifier:** E3.0 census coverage × per-segment gain < 1.15 closes the lane.
+
+### D12c-4 — Soft core with hard FP: measured 50–100× general-code deficit; ~12×/op FP vs its own emulation; 9× energy deficit vs the hard FPU beside it
+- **Staged by:** d12-alt3 (F4). **Label:** [MEASURED, vendor + academic]. **Tier:** priced negative. Nios II/f 0.9–1.16 DMIPS/MHz, MicroBlaze 0.92–1.19 → ~450–900 DMIPS at fabric clocks vs ~40k+ for a modern OoO core (clock deficit × ~5–10× IPC deficit). Nios FP add/mul 165/117 cycles in software vs 14/16 with the FPU custom instruction (~12×/op); absolute FP throughput still 2–3 orders below a hard core, double-precision software-only. MicroBlaze+FPU 6 MFLOPS/W vs hard Cortex-A9+NEON 55 (arXiv:2011.04983). Confirms the f12a FPGA kill at instruction level: the fabric can be taught FP ops, not core-ness. Absolute double-precision MFLOPS: honest unpublished gap.
+
+### D12c-5 — The universal-instruction fabric, priced against the free 5.46× composition: dead by arithmetic and by bound
+- **Staged by:** d12-alt3 (F5). **Label:** [MODEL from MEASURED constants]. **Tier:** negative pricing. Constants: Kuon & Rose FPGA/ASIC gap (20–35× area, 3.4× delay, 14× dynamic power; ~4.7× area best-case with hard blocks); eFPGA ~0.4 mm²/KLUT at 500–750 MHz (d12-alt1); instruction-execution deficit 50–100× (above); reconfiguration 0.1–2.5 ms (or zero via ADRES-style compile-time morphing, forfeiting generality); on-fabric storage tens-of-MB vs the campaign's 2 GB working set. The s·δ Amdahl cap (δ≈8): s=1% → 12.5×, 5% → 2.2×, 10% → 1.25×; reaching 5.46× needs serial residue ≤~4% AND ≥30 effective lanes — exactly the regular kernels the software levers already absorb, never the composition's own control flow. **Every measured fabric win in 35 years is a custom datapath; every universal-instruction configuration loses by 1–2 orders of magnitude.** Falsifier: the arithmetic itself — overturning requires δ<2, precluded by the 3.4× delay gap plus 20 years of eFPGA shipping data.
+
+### D12c-6 — The RFU lineage (PRISC'94, OneChip'98, REMARC'98, PipeRench'99): the universal-fabric experiment, built and measured 25+ years ago
+- **Staged by:** d12-alt3 (F6). **Label:** [ACADEMIC, historically MEASURED]. **Tier:** historical bound. Pipeline-internal reconfigurable FUs (PRISC), coupled arrays (REMARC), and PipeRench's single-cycle context virtualization — reconfiguration latency solved before ADRES. Measured 2.02–11.75× (JPEG/PGP kernels) vs a 330 MHz UltraSPARC-II over a 33 MHz PCI bus — wins over a weak in-order core that inverted as cores sped up. "A reconfigurable fabric beats an OoO core on general code" is now a **thrice-refuted hypothesis** (PipeRench'99, CG-OoO'16/17, DiAG'21); any resurrection claim must explain all three.
+
+### D12c-7 — Hameed et al. (ISCA'10/CACM'11): the measured ceiling of ISA-extension custom function units
+- **Staged by:** d12-alt3 (F7). **Label:** [ACADEMIC, RTL-measured, baseline-sensitive]. **Tier:** T1, the magic-instruction limit. H.264 CFUs: IME 10×, FME 14×, Intra/DCT/Quant 6× vs a *simple in-order* core; +1.6–2.4× from algorithm-specific "magic" fusion; 6.9–27× energy. Re-baselined to a modern OoO: ~2–5× per regular kernel — consistent with d12-alt1's offload lane. Rides D12c-2's baseline-provenance falsifier.
+
+### D12c-8 — Four-decade replication of the lane-count law (cross-ref)
+- **Staged by:** d12-alt3 (synthesis). **Label:** [MEASURED, cross-wave cross-ref]. "The fabric wins on lane count, loses on clock, and survives exactly as far as the workload is regular" is now replicated across four decades and three architectures (PipeRench'99 → ADRES 2002–08 → CG-OoO'16 → Morpher/FDRA/X-28 2020–23) — the most robust negative constraint in the alternative-computing division; cross-reference next to the D7 composition laws and D12b-6. No new ×.
+
+Dropped in Division 12 (wave 3): "X-28 at 4.75 GHz" (unverifiable), "4× vs CPU at 1.6× area overhead" (unattributable secondhand), CRISP's 83× (weak baseline, recorded only), CGRA-ML/CGRA4ML (ML/weak-baseline class), REMARC/OneChip detailed numbers (lineage only), absolute double-precision soft-core MFLOPS (unpublished).
+
+# ═══ WAVE 4 MERGE (2027-01-01) ═══
+
+The twelve wave-4 division reports (`d1-front4` … `d12-alt4`) plus the measured-lane
+reports (`c2-comp.md`, `c3-comp.md`) and the E3.0 census merge below. The wave-4
+red-team report `rt-c5.md` adds **no new entry**: its findings amend the existing
+C5-1 entry in place (see the dated amendment block appended to that entry) and its
+C1 notes are recorded in the Appendix A additions below. Cross-report dedup at
+merge time: d5-compiler4's escape-analysis entry (D5W4-4) merged into wave-3's
+D8-OS3-5 (RT-5); d7-data3's Chen/prefetch-distance anchors (staged as D7c-5/-6
+stubs) merged into d3-mem4's N1/N2. No pure restatements of phase4/5/wave-1/2
+content were found; extensions and amendments are cross-referenced and listed in
+the appendix additions.
+
+## Division 1 (wave 4) — d1-front4: indirect/return/loop-exit prediction and the DBT front-end checklist
+
+Lane context: every catalogued branch entry priced conditional accuracy or BTB organization; the indirect-target, return, loop-exit and emitted-code-prediction sublanes had zero entries. Inherits the lane cap f ≈ 0 on T1/T2 (front3); all bands T3-concentrated, shared EV-2 falsifier with riders.
+
+### D1F4-1 — Indirect-fetch prediction: the 10.8% perfect-prediction ceiling, ITTAGE, and successors
+- **Staged by:** d1-front4 (N-F4-1). **Label:** [ACADEMIC, primary]. **Tier:** T2/T3. The lane was never priced: perfect prediction of ALL indirect branches yields 10.8% average IPC (Santana et al., ISHPC'02) — the lane ceiling; ITTAGE (Seznec, CBP-3'07) is the template every production indirect predictor descends from; successors (bit-level perceptron targets, ISCA'19; CBP'25 ensembles TAGE-SC/LVCP/PIP) chase the remainder. Production predictors already capture most of the ceiling. **Band: ~1–3% IPC on indirect-heavy code, 1.0× on T1/T2; the DBT-relevant uplift is on the warm-up slope (see D1F4-5).** Falsifier: indirect-mispredict rider on the shared EV-2 run (<0.5 MPKI-equivalent closes the lane).
+
+### D1F4-2 — Software-injected branch prediction: the BOSS hint channel; the DBT-emitted-outcome mechanism
+- **Staged by:** d1-front4 (N-F4-2). **Label:** [ACADEMIC, peer-reviewed; DBT variant SPECULATIVE]. **Tier:** T3 (1.0× on T1/T2). BOSS (IEEE CAL 2023): a memory-mapped side-channel lets software hand resolved branch outcomes to the front end — prediction-as-hint, a distinct class from code-prefetch hints (D1F-3, AsmDB). A DBT is the one producer that knows guest branch outcomes from the previous translation run — the cleanest answer to "what can an emitting front end do that a recompiled one cannot." **Band: +1–5% on branchy T3 segments.** Falsifier: emit likely/unlikely hints for the top-100 mispredicted guest branches; kill if mispredict MPKI delta <5% relative.
+
+### D1F4-3 — Return prediction: corruption detectors + BTB backup; the RAS residual priced
+- **Staged by:** d1-front4 (N-F4-3). **Label:** [ACADEMIC (TACO'08) + MEASURED third-party]. **Tier:** T2, bounded. Vandierendonck & Seznec: returns are 1–3% of instructions but a significant mispredict fraction; corruption detectors with 100% coverage of overflow/wrong-path corruption, BTB as backup predictor. Vendor polarization measured: Intel wraps cyclically, AMD stops at underflow; CET shadow stacks don't touch the speculation channel. First return-prediction entry anywhere in the DBs (E2K's call/return cache is the DBT cousin). **Band: ≤1–2% general; >5% on deep-recursion segments; ~1.0× on campaign kernels.** Falsifier: deep-recursion kernel on the EV-2 run; <1% of slots closes the lane.
+
+### D1F4-4 — Loop-exit prediction: LTB, IMLI, and the production loop-mode trigger patents
+- **Staged by:** d1-front4 (N-F4-4). **Label:** [ACADEMIC + PATENT]. **Tier:** T2 minor. The DB catalogued loop-capture structures (LSD, E2K loop mode, µop cache) but never the exit trigger: Loop Termination Buffer (Sherwood/Calder, ISHPC'00; loop-branch mispredicts 5.4%→0.2%), IMLI (ISCA'15, iteration-count history dimension), production patents (US 11,216,279; US 9,471,322; WO2020060734A1) using exit prediction as the loop-mode mode-switch trigger. DBT connection: trip counts come free from the previous translation. **Band: ≤1% general; 3–5% on nested/irregular-trip-count segments; perf/W value via loop-mode triggering.** Falsifier: backward-branch mispredict MPKI rider (<0.2 MPKI → demote to perf/W).
+
+### D1F4-5 — Jitted-code BTM warming: cold BTB costs ~3× per jump; mode-keyed BTB indexing cures interpreter/JIT aliasing
+- **Staged by:** d1-front4 (N-F4-5). **Label:** [MEASURED, single-source flag; SIMULATED]. **Tier:** T3. Cold-vs-warm BTB on EPYC: ~10.5 vs ~3.5 cycles/jump (~3×) — every newly translated block starts predictor-cold; Rehashable BTB (HiPC'02) cuts indirect mispredicts 61% (interpreter mode) / 46% (JIT mode) by mode-keyed rehashing; TOPPLAS'05: interpreter BTM accuracy as low as 2–50% baseline, fixed by software layout for predictor health (distinct from d1-front3's I-cache layout lane). Family max() with D1F-1/D1F2-6/7. **Band: +2–5% on DBT warm-up phases, ~1–2% amortized.** Falsifier: warm-up-window mispredict accounting (first 10⁷ vs steady-state instructions).
+
+### D1F4-6 — The DBT front-end requirements checklist, priced: keep DBT-as-optimizer, not standing DBT execution
+- **Staged by:** d1-front4 (N-F4-6). **Label:** [MEASURED, primary incl. production reverse-engineering]. **Tier:** T3 methodology; extends the E2K checklist (append-don't-duplicate honored). Enumerated and priced: (1) guest-PC→host-PC lookup on every indirect target (Rosetta 2's lookup table; MAMBO-X64's branch-table inference cuts translated overhead up to 40% on some SPEC benchmarks; 10% avg translator overhead, +1% on OoO X-Gene); (2) return-frame bridging (guest/host RAS consistency); (3) block chaining with front-end-state invalidation on retranslation; (4) surgical (non-serializing) SMC invalidation — BTB entries trained on dead translations are pollution; (5) prediction-context tagging (ASID/PCID-class). A recompiled core needs none of these: the honest differential is ~10% — hence the T3 plan keeps DBT as *optimizer* (Dynamo's 10–25% upside) and rejects a standing DBT execution substrate.
+
+## Division 2 (wave 4) — d2-exec4: pricing CD-EDGE's window and energy budget
+
+Lane context: kilo-window *gains* were catalogued; the capacity/cost curves, power shares, slice-processor overhead tables, and the checkpoint-window energy accounting were not. Extends D2E-3 (CD-EDGE), D2E3-6/7, and phase5 N1 (STRAIGHT energy amendment).
+
+### D2E4-1 — The measured kilo-window capacity curves: 1K entries ≈ saturation; tracked chains, not entries, are the scarce resource
+- **Staged by:** d2-exec4. **Label:** [ACADEMIC, primary PDFs]. **Tier:** enabler. Lebeck et al. (ISCA'02): WIB 128→2048 entries — 1024 captures most of the value (+20% INT / +44% FP / +44% Olden over an Alpha 21264-class base) at 32 KB; 64 bit-vectors (16 KB) capture ~90% of full tracking — window value tracks tracked long-latency chains, not entries; and spending the area on L1D instead gains <2%. With TACO'04's 128-entry-scheduling-view sensitivity: the realistic configuration is a small fast firing view + large holding window.
+
+### D2E4-2 — Power-share anchors: the CAM scheduler family still costs ~⅕–⅓ of core power (2001→2025)
+- **Staged by:** d2-exec4. **Label:** [MEASURED]. **Tier:** pricing anchor. Folegnani & González (ISCA'01): issue logic up to ~30% of processor energy; XiangShan BigPower (arXiv 2606.13747, 2025, module-level RTL power map): Scheduler 18.8%, Frontend 26.2%, MemBlock 19.5%, Rename 3.2%, ROB 3.5%. First measured power-share denominator in the DB; sets the deletion prize for EDGE-style firing. Ponomarev MICRO'01: dynamic resizing saves >70% component power at ≤2.2% IPC. Falsifier: CACTI-7 modeling check.
+
+### D2E4-3 — The priced slice-processor table: window machinery is a measured net energy win at every scale ever built
+- **Staged by:** d2-exec4. **Label:** [MEASURED, primary PDFs; one secondary flag]. **Tier:** pricing anchor for D2E-3. Load Slice Core (ISCA'15): +14.74% area / +21.67% power for +43% speedup (4.7× MIPS/W vs partial-OoO). Forward Slice Core (TOCS'22): +2.2% area, +1% power, within 6–12.8% of 2/3-wide OoO at 56–61% less power. CFP (ASPLOS'04): SDB ~16 B/entry, <10% SPU activity, 25-cycle access with no measured impact; misspeculation 15→30%. D-KIP (HPCA'06): banked LLRF 6.6× smaller than centralized RF. CRIB core area 2.188 vs 2.507 mm² (secondary flag — verify before citing absolutely). The fear from Palacharla's wall is about the CAM scheduler, not the window.
+
+### D2E4-4 — STRAIGHT's measured energy: renaming-free windows cost 17–26% of CAM renaming (amendment to phase5 N1)
+- **Staged by:** d2-exec4. **Label:** [ACADEMIC]. **Tier:** amendment, no new mechanism. Irie et al. (MICRO'18): +18.8% perf over same-width superscalar at 17–26% of the energy of conventional CAM renaming — the renaming-free window is the cheapest known window per entry; strengthens the why-now for a checkpointed dataflow window on power-bound processes.
+
+### D2E4-5 — DMT (ISCA'98): the missing root of the checkpoint-window lineage (SpMT-as-window, 15–35%)
+- **Staged by:** d2-exec4. **Label:** [ACADEMIC, primary PDF; purity-flagged]. **Tier:** lineage + mechanism. Akkary & Driscoll's DMT: SMT hardware contexts as core-private speculative slots (invisible to the OS — one program, one context), early-retirement trace buffer (window compaction), selective recovery; +15–35% on SPEC95 int with no compiler support. The same author's ancestor of CPR, five years earlier, never catalogued; the "out-of-order commit" line is its refinement. Purity flag: core-private slots reading of "single-core"; demote to boundary if the editor reads single-core as one hardware context. **Falsifier:** rerun under DRAM-class latencies — if thread lookahead adds nothing over runahead, only the trace-buffer compaction half survives.
+
+### D2E4-6 — TLS-on-SMT as a window oracle: 1.7–2.1× realistic, 2.3–3.2× violation-free [upper bound]
+- **Staged by:** d2-exec4. **Label:** [ACADEMIC, primary thesis]. **Tier:** upper-bound study. Oplinger's TLS-on-SMT studies: harmonic-mean 2.3×/3.2× (4/8-way) under optimal (violation-free) speculation; 1.7–2.1× with realistic rollbacks (no value prediction — VP-dependent gains excluded). Same purity flag as D2E4-5. **Do not compose with CD-EDGE's band** — an upper bound on the same latency-hiding bottleneck (max per D2E-3's booking rule). Falsifier: thread-partitioned vs flat checkpointing on the trap workload.
+
+### D2E4-7 — NEGATIVE (purity-excluded): Profligate Execution builds the giant window from multiple cores
+- **Staged by:** d2-exec4. **Label:** [MEASURED, tech report]. **Tier:** negative entry. Wisconsin's Profligate execution forms a logical kilo-window by spawning speculative threads on other CMP cores (+17% int / +212% fp on a 4-way CMP). The prize is real and the authors' only way to pay for it was extra cores — sharpening CD-EDGE's reason to exist as the single-core answer. Excluded from all portfolio booking; mirrors the Multiscalar boundary treatment.
+
+### D2E4-8 — THE ANALYSIS ENTRY: CD-EDGE's priced 2025 window and energy budget
+- **Staged by:** d2-exec4. **Label:** [MODEL composed from MEASURED components]. **Tier:** design analysis, extends D2E-3. Configuration (every constant measured): 1K–2K-entry holding window (32 KB at ~16 B/entry), ≤128-entry firing view, 64 outstanding-load trackers, 8 rename-map checkpoints (~1–2 KB), memory-edge tracker per D2E3-6, banked value storage (D-KIP 6.6× smaller) — total ≈ **80–120 KB SRAM, <2% of a 2025 big-core area**. Energy: holding state +2–6% of core power; CAM-scheduler deletion −18–30% (D2E4-2); delivery fabric +3–8% (TRIPS' 58% clock-tree share is an ASIC-methodology artifact); memory-ordering replay +2–5% *with* MDP — without it, Jaleel & Jacob (HPCA'05) measured ROB 80→512 scaling at **6× memory-trap frequency and 10–40% execution overhead** (the VLSQ fix converts these to 10–50% power savings): the memory-edge tracker is mandatory-coupled, and CD-EDGE's wave-refill recovery is the mechanism that keeps the tax at the low end. **Net: energy-neutral to ~15% better than a 512–630-entry OoO window (Golden Cove 512 / Firestorm ~630) while holding 3–4× the in-flight state** — the first window-family lever whose perf/W does not degrade with window growth. Booking note: the 1.5–1.9× CD-EDGE band may be booked without an energy penalty entry. Falsifier: the EDP-gated sim campaign (configs i/ii'/iii + Jaleel-Jacob trap accounting), shared with d2-exec1/d2-exec3 stages.
+
+## Division 3 (wave 4) — d3-mem4: prefetch distance and scheduling — theory, production constants, the 2D sweep protocol
+
+Lane context: the prefetch-distance lane was absent from all DBs (only a one-line ICDE'04 triangulation citation in phase3). d3-mem2's M5 owns *when to issue* (Ainsworth–Jones); this report owns *how far* and the k×d interaction. "SPIRE" dropped as unresolvable (do not cite).
+
+### D3M4-1 — Chen/Ailamaki/Gibbons/Mowry (ICDE'04/TODS'07): the prefetch-distance tuning theory — and the latency-shift law
+- **Staged by:** d3-mem4 (N1); **merged-with D7c-5** (d7-data3's staged anchor). **Label:** [MEASURED, peer-reviewed; simulator on Itanium 2]. **Tier:** calibration + theory; subsumed by the batch lever for booking. Two schemes — group prefetching (the batch knob, groups of k) and software-pipelined prefetching (the distance knob, stages spread over D iterations) — with the tuning theory: both knobs must scale with latency (Mowry's D ≥ L/c condition), the optimum is a wide plateau, and at raised latency (1000 cycles simulated) both optima shift right and pipelined overtakes group prefetching (7.7% bookkeeping overhead). Measured join-phase 1.29–4.04×, partition 1.37–3.49× (2004 Xeon regime — never multiplied with campaign numbers). External validation of the batch law at a different technology point; the ready-made design template for the BatchedDependentLoad probe side. Retro-audit note: the serial-stage framing in D3M3-3 is superseded — batch hides walk *latency*, not walk *throughput* (D3M3-4/C3-1). **Falsifier:** the 2D sweep's ridge-shift test (D3M4-5).
+
+### D3M4-2 — The production distance constants: DuckDB's PREFETCH_DISTANCE=64, ClickHouse's 4×L2 gate + adaptive controller, and the addressing-mode landmine
+- **Staged by:** d3-mem4 (N2); **merged-with D7c-6** (d7-data3's staged entry). **Label:** [MEASURED-shipped, source-inspected at commit level]. **Tier:** calibration. DuckDB (PR #27782): `constexpr PREFETCH_DISTANCE = 64` — one untuned constant for all CPUs; measured wins are many-thread (TPC-H SF100 Q09 −26.7% at 96 threads; single-thread share not isolated). ClickHouse (PR #102444 + `Prefetching.h` @ master): (1) the **4×L2 gate** — software prefetch disabled below ~4×L2 ("fits in caches"), an independent production endorsement of the saturation law's in-cache regime; (2) an adaptive distance controller running the TACO'12 formula at runtime: `d* = clamp(ceil(4 × 100 ns / t_iter_measured_over_100_iters), 4, 32)` — the first verified production adaptive software-prefetch-distance controller; (3) the AArch64 addressing landmine: clang's folded `prfm [x, x, lsl #3]` form is *slower than no prefetch* on Neoverse V1 — distance sweeps that ignore addressing form produce artifacts. **Band: calibration only; the production bracket [4, 64] is what the 2D sweep must reproduce or refute.**
+
+### D3M4-3 — Lee, Kim, Vuduc (TACO 2012): the distance-sensitivity taxonomy — 7 of 12 SPEC benchmarks are distance-insensitive
+- **Staged by:** d3-mem4 (N3). **Label:** [MEASURED, real hardware + simulation, primary PDF]. **Tier:** methodology/calibration. The canonical formula `Distance = K·L·IPC_bench/W_loop` (K=4, L=300 cycles) plus the sensitivity taxonomy: five groups, with **Group E distance-insensitive (soplex, sphinx3, libquantum, gcc, bzip2, leslie3d, zeusmp — 7/12)**; static distance is robust across machine configurations (plateau shape); software prefetches train/derail hardware prefetchers (the earlier, broader statement of the Ainsworth-Jones finding); insert into L1 (T0) for accurate streams. **Prediction contract for the 2D sweep:** flat or wide-plateau d-axis, sharp loss only for L2-bandwidth-bound arms.
+
+### D3M4-4 — Adaptive distance controllers: what exists, what ships, what is exposed
+- **Staged by:** d3-mem4 (N4). **Label:** [ACADEMIC + PATENT + PROVEN toolchain]. **Tier:** catalogue + bounded lane. Lineage: Feedback-Directed Prefetching (HPCA'07, HW aggressiveness counters); POWER7 runtime prefetcher reconfiguration on real silicon (arXiv:1501.02282; the only verified real-hardware adaptive deployment); shipping x86 exposes only on/off MSRs (0x1A4) — distance/degree are not exposed; issued patents (US9280474B2, US7702856B2, US9256541B2 — lineage only, claims unread); shipping compilers: GCC `-fprefetch-loop-arrays` cost model, Intel `#pragma prefetch(distance)`. **Band: adaptive controllers buy ≤5–10% over a good static distance (plateau shapes), i.e. robustness not speed.** Falsifier: fixed-d=4 worst-case loss across the sweep grid <5% ⇒ negative entry.
+
+### D3M4-5 — The two-knobs theory and the definitive (batch k × prefetch d) sweep protocol
+- **Staged by:** d3-mem4 (N5 + §2). **Label:** [MODEL/protocol; the campaign's own points sit on the predicted envelope]. **Tier:** falsifier protocol (portfolio-hygiene instrument). Hypothesis H-BDP: time-per-key = f(k·d) — one in-flight-lines bottleneck; iso-gain contours hyperbolic in I=k·d. The campaign's own points sit on the predicted envelope (batch-16 at 6.6 ns/hop ≈ 107/16.2 ⇒ β(16)≈1.0; S2's batch-16+prefetch ≈ batch-16). Grid: k ∈ {1..128} × d ∈ {0..128} (81 cells/arm; K1 hash-join probe both residencies; K2 BFS; K3 Sattolo chase as the d≡1 structural negative; A4 addressing-form control from the ClickHouse landmine). Pre-registered analyses: collapse test (equal-I residuals), envelope fit β(I) with predicted knee I*∈[16,32], saturation-law test (gain(k,d) ≤ gain(k·d,1)), plateau/latency-shift verification (Chen's law), and the TLB interaction term (d3-mem3's P4 / C3-1). Kill criteria pre-registered; a non-collapsing surface = a new second bottleneck (candidates: walk throughput, L1 store ordering). Cost: 1–2 days on the existing harness. Predicted verdict: surface collapses; d-axis dead-or-plateau; "two knobs" becomes one number.
+
+## Division 4 (wave 4) — d4-semi4: power delivery and the boost budget
+
+Lane context: d4-semi2 owns BSPDN/stacked-SRAM/cryo (max() family with the guardband entries below); d4-semi3 owns the DRAM/interconnect floor. This report opens the frequency side: guardband stack, burst budget, boost agility.
+
+### D4S4-1 — FIVR measured: the burst-power multiplier (+44% available core frequency) and near-zero droop
+- **Staged by:** d4-semi4. **Label:** [MEASURED, Intel primary (APEC 2014)]. **Tier:** T2 hardware. Haswell FIVR: <50 mV droop under 8.5 A load steps (<30 ns events), up to 90% less decoupling required, ~90% conversion efficiency, up to +44% available core frequency in the core-only burst scenario (CV²F arithmetic over the measured envelope); the shipping-side twin of the Bow finding (D4S-03) — same channel, one tier deeper. **Band: burst, thermally time-limited; sustained ≈ 1.05–1.12× [MODEL from the measured power/droop figures].** Falsifier: measure Vcc droop/boost residency on a modern desktop board; if excursions <2% and residency ~100%, collapse to platform-class statement.
+
+### D4S4-2 — The droop guardband is a measured frequency tax; adaptive clocking recovers ~90% of it
+- **Staged by:** d4-semi4. **Label:** [MEASURED, research silicon (45 nm/16 nm)]. **Tier:** T2 circuit levers. Production Vmin guardbands are sized for worst droop/resonance (5–10% of Vdd); DVM/ACD lineage (Bowman et al., IEEE TCAS-I 2011 → JSSC 2016, 109 dies): ≥90% throughput-loss recovery under 10% droop, 137–152 mV Vmin reduction (24% power at no perf loss), 1.4× energy-efficiency class on resilient cores. The only member of the guardband family implementable without a node change; max() with BSPDN (D4S2-4) and Bow (D4S-03) — same guardband, one booking. **Falsifier (1 day): droop-allowance telemetry; <3% collapses the band.**
+
+### D4S4-3 — The all-core vs single-core boost artifact: one hot thread sustains ~1.26–1.33× nominal; the burst-vs-sustained penalty is only 2–5%
+- **Staged by:** d4-semi4. **Label:** [MEASURED, third-party reviews + telemetry]. **Tier:** accounting correction (T2 steady state). Single-core sustained clocks (9950X 5.4–5.6 GHz vs 5.7 peak; ~25 W draw) are within 2–5% of peak — "turbo decays" is an all-core finding, not a single-core one; the 5.7-vs-5.1 GHz all-core gap is an envelope-sharing artifact. Any T2 frequency arithmetic should book single-core *sustained* clocks. **Falsifier (hours): 30-min single-thread load, 1 Hz clock telemetry; >5% decay within 10 min kills.**
+
+### D4S4-4 — Thermal velocity boost measured small (100–200 MHz, single-digit %); temperature-gated boosting is real
+- **Staged by:** d4-semi4. **Label:** [MEASURED]. **Tier:** T3. TVB-class 100–200 MHz increments (~6% in affected benchmarks, typical <1% E2E); 7950X's 5.85 GHz bin is temperature-conditional (T<50 °C). Room-temperature weak sibling of the catalogued cryo result (S2-05) — max(), not product. **Falsifier: chilled-ambient bench, <50 MHz gain kills.**
+
+### D4S4-5 — Boost agility: ramp latency 5 ms (HWP) / 11 ms (Zen 4) / ~100 ms (Apple M1) / 0.5 ms (static V)
+- **Staged by:** d4-semi4. **Label:** [MEASURED, third-party clock-ramp measurements]. **Tier:** T3. The first 1–100 ms of a thread's life runs below boost; for short phases the ramp IS the performance. Static-V rigs ramp in ~0.5 ms vs 5–11 ms — fast V/F regulation (the IVR class, D4S4-1) is the production-safe fix. **Band: up to 2× on 1–10 ms bursts [MODEL]; E2E <2% expected.** Falsifier: cold-vs-warm kernel deltas with 1 kHz clock telemetry.
+
+### D4S4-6 — Per-core IVRs shipped, left, and returned (Haswell FIVR → Skylake removal → Meteor Lake DLVRs)
+- **Staged by:** d4-semi4. **Label:** [MEASURED shipping + VENDOR history]. **Tier:** enabler. The industry cycle (FIVR 2013 → removal 2015 for cost/heat → DLVR per-core 2023 → Ferric/Empower package-scale IVRs) is measured evidence that fast per-core power regulation is real and reachable; the Skylake removal prices what implementation costs (die area, package inductors, on-die heat). No × of its own.
+
+## Division 5 (wave 4) — d5-compiler4: the pointer-analysis-for-layout pipeline and the DSL escape hatch
+
+Lane context: PreFix/HeapSiteSplit, Hundt field layout, data views, MLIR sparse, Sympiler, TVM/Ansor catalogued (wave-2/D5W3). MemProf status, MTC, OOR, escape analysis, QUDA, DynaSOAr, and the amortization predicate were absent. EA entry merged into D8-OS3-5 (see there); D5W4-4 is its stub.
+
+### D5W4-1 — MemProf heap cloning + context disambiguation is already in LLVM upstream: d5-compiler1's P1/P2 are half-built in-tree
+- **Staged by:** d5-compiler4. **Label:** [PROVEN-in-tree; speed gains UNMEASURED]. **Tier:** evidence-update to D5C-1. LLVM ships today: full-dynamic-callstack allocation profiling, lifetime/access-density classification (cold <0.05 acc/byte/s, hot >1000), context disambiguation under LTO with hot/cold cloning (`-memprof-context-disambiguation`), tcmalloc hot/cold allocator ABI (8-bit hotness hints), post-clone hinting, and `.rodata.hot`/`.unlikely` static partitioning. The residual: hot-side hints disabled by default, objective is page-level footprint not speed, no field-level (SoA/CSR) consumer — the pass to build is *retuning shipped defaults*, not writing a new pass. **Falsifier (1 day): build + measure hot/cold-cloned kernels vs mimalloc baseline; kill <2% median.**
+
+### D5W4-2 — van der Spek/Wijshoff MTC (IJPP 2008): automatic CSR-ification of linked structures was measured 17 years ago, then abandoned
+- **Staged by:** d5-compiler4. **Label:** [ACADEMIC, in-paper MEASURED]. **Tier:** T1 (linked-structure kernels). The *automatic* ancestor of the campaign's 9.27× CSR stage: compile-time annihilation / runtime sublimation of linked-list representations into array form (access pattern profiled, pointer structure materialized as arrays); measured ~10–25× on the matmul kernel axis, 2–6× asymptotic on preconditioned-CG, one robustness regression case; conversion cost is explicit and amortizes over repeated traversals. Grep-verified absent everywhere. **Falsifier (1 day): pattern census on the E2f probe — does the profiler identify the linearizable pattern from one training run.**
+
+### D5W4-3 — Jikes RVM/MMTk OOR: the GC is a layout engine — object reordering at copy time, measured up to 21%
+- **Staged by:** d5-compiler4. **Label:** [ACADEMIC, in-paper]. **Tier:** T2. Hertz/Blackburn/McKinley (OOPSLA'04): copying-GC reorders objects by online heat (with cold-block exclusion and heat decay), measured up to 21% with overhead always <2%; the only fully-automatic layout automation that ever shipped with numbers. Max() with PreFix-class placement (same placement bottleneck); distinct advantage: continuous re-derivation under data drift. **Falsifier (½ day, literature): verify tables; heat-decay vs memprof-threshold comparison.**
+
+### D5W4-4 — [MERGED into D8-OS3-5] Escape analysis as the shipped boundary-defining pointer-analysis transform
+- **Staged by:** d5-compiler4. **Disposition:** merged into **D8-OS3-5 (RT-5)** — the same measured mechanism (EA/scalar replacement, BCE), where it belongs with the managed-runtime check-elimination entry; its boundary statement (EA covers non-escaping objects only; the 9.27× CSR win lives exactly in the escaping region) is recorded there. No separate entry.
+
+### D5W4-5 — QUDA (CGO'13): adaptive heap cloning — the analysis-time substrate for context disambiguation
+- **Staged by:** d5-compiler4. **Label:** [ACADEMIC]. **Tier:** enabler. Query-directed selective heap cloning achieves exhaustive-cloning precision at >10× lower analysis time (4 vs 42 min); the documented cure for the scaling wall that killed poolalloc when MemProf-class disambiguation hits context blow-up. **Falsifier: none beyond the citation.**
+
+### D5W4-6 — DynaSOAr: transparent CSR-ification of arbitrary object graphs via index-encoded pointers + per-type SoA
+- **Staged by:** d5-compiler4. **Label:** [ACADEMIC, as-built GPU — purity-flagged]. **Tier:** T2 mechanism transfer. (block, slot) index handles + per-type SoA + transparent member access rewrite = the CSR treatment applied to arbitrary OO object graphs. As-built GPU only; the CPU single-core instantiation is unbuilt. **Band: 2–9× on linked-adjacency kernels [MODEL, anchored on X2/C5]; 1.0× elsewhere.** Falsifier (1–2 days): handle+SoA rewrite of the C1 BFS arm; if within ~5% of hand-CSR, the mechanism transfers; >1.5× slower de-rates to research-only.
+
+### D5W4-7 — Data-views family extension: temporary AoS→SoA (arXiv:2512.05516) + the AoSoA design point
+- **Staged by:** d5-compiler4. **Label:** [ACADEMIC, author-reported]. **Tier:** family extension to D5W3-1 (max(), no summing). Attribute-driven *temporary* out-of-place AoS→SoA (conversion materialized around the hot loop only, amortization-aware) and Cabana's AoSoA tile-granularity knob (which interacts with the C1-1 interaction coefficient — AoSoA tunes the vectorizable fraction directly).
+
+### D5W4-8 — Inlining-rate data: the devirt→inline cascade's measured ceiling stays ≤1.05×
+- **Staged by:** d5-compiler4. **Label:** [MEASURED, mixed grade]. **Tier:** rate data / negative complement. Profile-based inlining up to 1.68× over the *static-heuristic* baseline (baseline-embedded — the honest marginal over a modern tuned inliner is the few-% MLGO band); ~30% of dynamic invocations eliminated by inlining (GCC). Combined with d5-compiler2's devirt rates: ≤1.05× end-to-end. The monomorphic-structure oracle for guard synthesis.
+
+### D5W4-9 — The amortization predicate: conversion cost vs traversal count decides every automatic-layout proposal
+- **Staged by:** d5-compiler4. **Label:** [MEASURED, third-party]. **Tier:** methodology. Balaji & Lucia (IISWC'18): graph reordering pays only when amortized (lightweight 1.47×/2.59×; heavy Gorder ~2.4× but ~15 h preprocessing); one-shot traversals are a net loss. Extension to F9A-2's crossover rule for the layout pipeline: every automatic-layout proposal carries an amortization clause (expected traversals ≥ conversion-cost/gain ratio). **Falsifier (½ day): record S1 conversion wall time in the C5 ladder; break-even = S1-time/(S0−S1)-time per traversal.**
+
+### D5W4-10 — The DSL escape hatch, priced against the 9.27×
+- **Staged by:** d5-compiler4. **Label:** [MODEL over MEASURED parts]. **Tier:** decision rule. Halide-class DSLs deliver up to 5× over expert hand-tuned C on schedule-heavy kernels (PLDI'13), GraphIt beats frameworks 24/32 experiments by up to 4.8× (multithreaded baseline flag), MLIR/TACO cover tensor algebra — but auto-schedules are 5–10× slower than expert schedules and nothing recovers the pointer-elimination share automatically. Priced paths: manual transform (9.27×, ~1 expert-day/kernel, risk 0), DSL port (2–3× net of baseline de-rating, wins at N_kernels ≳ 10), compiler automation (unbuilt; 1.3–2.5× field-layout share, breaks even only at ~40–60 kernels). **Decision rule: embed in a DSL iff expressible + measured ≥2× advantage + port cost amortizes.**
+
+## Division 6 (wave 4) — d6-algo4: compressed-data computation — decode rates and the honest ceiling
+
+Lane context: BitWeaving, ALP/FastLanes decode, FSST, BtrBlocks, zone maps catalogued (phase3/f7a); the decode-share profile, ridge law, dictionary-code arithmetic, USSR, and reader-fast-path ledger were absent. Respects the 12.8× strike; the entries sharpen it.
+
+### D6d-1 — The Parquet decode-share measurement: decoding is ~half of single-core query time on lakehouse data
+- **Staged by:** d6-algo4. **Label:** [MEASURED, single-core profiles]. **Tier:** ceiling constant (caps, never adds). DaMoN'26 (arXiv:2602.18775): Parquet decoding alone ≈ 46% of TPC-H SF=30 runtime on DuckDB; ~half of per-query runtime across TPC-H/ClickBench/TPC-DS. **Max decode-elimination gain ≈ 1.85× [MODEL from the measured share].** Falsifier (½ day): decode-disabled ablation; kill if the share lands <15% at SF=10.
+
+### D6d-2 — The decode-throughput ridge law: f = min(1, T_dec·b/(8β)) — a predictive honest-ceiling instrument
+- **Staged by:** d6-algo4. **Label:** [MEASURED, cross-hardware validation]. **Tier:** instrument (same tier as the walk-share audit). The scan is bandwidth-bound iff b < b* = 8β/T_dec; validated across encodings and two dissimilar ISAs; reproduces FastLanes' "decode free at 3 bits" as the high-T_dec limit. Consequence: most real BI columns sit at/near the ridge — reader engineering (D6d-7/8) is the binding lever, not compression choice. **Falsifier (½ day): predict f for 3 columns, verify against a kperf-counted scan.**
+
+### D6d-3 — The FastLanes File Format (PVLDB'25): the first Parquet successor measured end-to-end
+- **Staged by:** d6-algo4. **Label:** [MEASURED, in-paper + reproducibility package]. **Tier:** T1/T2 lakehouse segment. Native SIMD-consumable bit-plane storage; "win-win" vs Parquet: better compression AND faster decode (~40% better compression; the "40×" is kernel-only — flagged; ~70 values/cycle unpacking). **Band: 1.5–3× end-to-end vs Parquet readers [MODEL].** Falsifier (1 day): TPC-H scan+filter A/B vs DuckDB Parquet path.
+
+### D6d-4 — AnyBlox: self-decoding datasets — the reader becomes per-dataset compiled code
+- **Staged by:** d6-algo4. **Label:** [MEASURED, peer-reviewed]. **Tier:** T1/T2. Ship decoders with the dataset (Wasm-class sandboxed units); 6 GB/s single-thread decode, ~5% scan overhead, ≥2× scan latency vs Parquet path (arXiv PVLDB 18). The structural answer to the reader-gap problem. **Falsifier (1 day): reproducibility-package A/B; kill if <1.3× scan latency.**
+
+### D6d-5 — Dictionary-code arithmetic (2025–26 production wave): group/join/hash on codes, not decoded values
+- **Staged by:** d6-algo4. **Label:** [MEASURED, production PRs + peer-reviewed root]. **Tier:** T2 work-reduction species. Polars PR #30522: dictionary-encoded group-by 1.4–2.4×; quixote: code-domain hash joins 2.2–6×; ClickHouse: hashed LowCardinality keys 1.33×; Databend/MatrixOne corroborate. Composes with layout/batch levers (work-reduction species, f6a argument), then re-measure. **Falsifier (½ day): code-probe vs decoded-string join on the E2f harness; predicted ≥1.5× on low-cardinality keys.**
+
+### D6d-6 — USSR/OMHash (ICDE'20): the fair-CPU-baseline anchor for compressed execution
+- **Staged by:** d6-algo4. **Label:** [MEASURED, peer-reviewed]. **Tier:** T2 anchor. Optimistically-compressed hash tables + strings (Gubner & Leis): 2× end-to-end on real BI workloads, up to 25× on micro-benchmarks, 4–80× on string compare/hash micro-kernels — the independent CPU-native confirmation that compressed execution lands at ~2× E2E (corroborating the phase-3 honest band; the strike holds). **Falsifier (2 days): replicate the OMHash probe segment; kill if <1.2× at our sizes.**
+
+### D6d-7 — Velox SIMD Parquet DELTA decode: the worst reader gap measured and closed
+- **Staged by:** d6-algo4. **Label:** [MEASURED, production engineering, blog-grade]. **Tier:** T2. DELTA decode 8× slower than PLAIN → within 1.8× after SIMD batching; TPC-H Q12 wall 2.9× from the decode path. Companion: JVM Vector-API often does NOT beat C2 auto-vectorized scalar — the portability caveat. **Falsifier (hours): microbench DELTA vs PLAIN on our rig.**
+
+### D6d-8 — The reader fast-path ledger: measured reader-vs-native gaps define the lakehouse T1 headroom
+- **Staged by:** d6-algo4. **Label:** [MEASURED, vendor + peer-reviewed mix]. **Tier:** T1 headroom (2–4× cumulative). ClickHouse 25.8 native Parquet reader (avg 1.81× read improvement), lazy materialization/late decoding (219 s → 139 ms extreme case, flagged), format-comparison constants (Parquet best decode; ORC finer zone maps). No DB entry priced the reader at all. **Falsifier (1 day): {default, pushdown, native-format} paired A/B.**
+
+### D6d-9 — Accelerator offload boundaries: IAA, Membrane, Oasis — priced and purity-flagged
+- **Staged by:** d6-algo4. **Label:** [MEASURED, third-party; purity: non-compliant/flagged]. **Tier:** boundary record. IAA (same-package decode engine, 2.51×/3.15× compression/decompression), Membrane (DRAM-PIM), Oasis (SmartNIC FPGA decode) — recorded so nobody re-derives them; their value is calibration of the decode tax (2–3.15×), corroborating D6d-1's ~1.85× in-core ceiling.
+
+## Division 7 (wave 4) — d7-data4: adaptive/hot-set structures, succinct end-to-end wins
+
+Lane context: Swiss/Iceberg/unchained/MultiTable, learned-index negatives, Robin Hood, production probe paths (D7c) catalogued. The hot/cold production engineering, hot-set overlays, SoA production replication, and succinct end-to-end wins were absent. Purity flags carried per entry.
+
+### D7e-1 — Masstree's single-thread path: key-slice decomposition makes variable-length keys ~free
+- **Staged by:** d7-data4. **Label:** [MEASURED, in-paper + secondary]. **Tier:** anchor. EuroSys'12: variable-length keys handled at ≈1% overhead vs fixed-size B+-tree via 8-byte-slice tries with prefix compression. Portable residue: slice-encoded SIMD-comparable string keys (complements FSST for the index side). **Falsifier (1–2 days): byte-compare vs slice-encoded string-key probe.**
+
+### D7e-2 — The Bw-Tree single-thread verdict: a concurrency design with a measured serial tax
+- **Staged by:** d7-data4. **Label:** [MEASURED, third-party (ATC'17 account); negative anchor]. **Tier:** negative. Mapping-table indirection + delta chains add dependent misses; the ATC'17 faithful re-implementation (fixed, optimized 27–35%) still loses to latched structures. Lesson: never book a structure whose win depends on concurrency without testing the one-core path. **Falsifier (½ day): single-threaded delta-consolidation vs plain B+tree probe.**
+
+### D7e-3 — Production hot/cold splitting (RocksDB tiered compression, ScyllaDB TWCS): compression placement, purity-flagged
+- **Staged by:** d7-data4. **Label:** [MEASURED production; I/O-regime flag]. **Tier:** T2-narrow. Temperature-placed compression (15–30% storage savings, up to 50% space reduction), dynamic level sizing, time-window compaction. Single-core residue: hot-index residency only (≤1.2× [MODEL]); the CPU cost side (decompression on cold reads) is the counterweight. **Falsifier (1 day): RocksDB tiered-vs-uniform compression, hot-range p50.**
+
+### D7e-4 — Explicit hot-set overlays beat self-adjusting trees: HotRing, TASL — the measured completion of the adaptive-structure negative
+- **Staged by:** d7-data4. **Label:** [MEASURED in-paper, single-source each — red-team flags]. **Tier:** T1 skew-only. HotRing (FAST'20): ordered ring with hot-head reordering, up to 2.58× on skewed workloads; TASL (KDD'26): treap hot tier + skip-list cold tier, hot-key lookups up to ~7× at extreme Zipf. The D7b-6 closure holds for self-adjusted pointer trees but NOT for explicit small hot-tier overlays: an explicit, separately-allocated hot set in front of a static structure fits in cache by construction. **Portable form: top-K hot-key hash overlay (~200 lines). Falsifier (1 day): Zipf sweep α 0.6→1.6, 4×L2 working set; kill if the overlay never exceeds 1.05×.**
+
+### D7e-5 — Split-ordered lists: a concurrency mechanism with no single-core content [purity-flag negative]
+- **Staged by:** d7-data4. **Label:** [MEASURED, third-party]. Bit-reversed hash ordering makes CAS-atomic resize possible; single-threaded it is strictly dominated by open addressing (Richter verdict). Logged to prevent rediscovery; 0×.
+
+### D7e-6 — SoA-internal hash tables in production: independent replication of the campaign's SIMD-on-SoA ordering
+- **Staged by:** d7-data4. **Label:** [MEASURED, production + community]. **Tier:** replication anchor. ClickHouse's per-query hash-table specialization family, CockroachDB's columnar joiner, and the 2026 community benchmark wave (flat maps ~5.8× vs node maps at aggregation scale) independently replicate SIMD-on-SoA wins / SIMD-on-AoS negatives. Upgrades the in-house claim toward [REPLICATED, production]. **Falsifier (1 day): SoA-vs-AoS aggregation arm; predicted ≥1.4× SIMD×SoA interaction.**
+
+### D7e-7 — Succinct structures in hot loops: the end-to-end win set, with a shape rule
+- **Staged by:** d7-data4. **Label:** [MEASURED end-to-end, three instances]. **Tier:** T1/T2. BWA-MEM2: 1.7–3.2× end-to-end at bit-identical output (vectorized FM-index inner loops; multicore headline, single-thread column extracted — purity flag); MONI/r-index pangenome alignment: 2–32× construction, 2–11× memory; Ribbon filter (RocksDB 7.8+ default option): ~27–30% filter memory at equal FPR/lookup. **The shape rule:** end-to-end succinct wins require the structure innermost + a heavier representation removed + real working-set residency effects; where any is missing (rank/select microbenchmarks, FM-index joins) no win exists. **Falsifier (1 day): Ribbon arm in the E2f probe; DRAM-resident regime predicted ≥1.05×.**
+
+### D7e-8 — Working-set-aware tree theory 2002–2026: still zero measured wall-clock conversion
+- **Staged by:** d7-data4. **Label:** [ACADEMIC]. One-line extension of D7b-6: the unified-bound lineage (ICALP'02 → SODA'23 tightness; layered WS trees; group access bounds; working-set heaps) completes the theory side; the measured record is unchanged (splay-class constants lose ~30×); lane closed on evidence. 1.0×.
+
+## Division 8 (wave 4) — d8-os4: allocator and first-touch deep dive
+
+Lane context: extends F2-05.1 (Exgen extension in place), D8-OS2-4 (first-touch budget), D8-OS-5/7. "KTQM" dropped as unresolvable (class covered by the compression entry).
+
+### D8-OS4-1 — Exgen-Malloc, extended: the full measured table, design internals, and citation audit (extends F2-05.1)
+- **Staged by:** d8-os4. **Label:** [ACADEMIC]. **Tier:** extension. Full table: 1.15× dlmalloc / 1.09× glibc / 1.04× jemalloc / 1.08× tcmalloc / 1.05× mimalloc (System A; System B similar-to-higher tails). Design: 4 MiB segments (superpage policy in user space), block-size classes, one free list per page, aggregated metadata, deferred commitment. Honest calibration: +1–5% over mimalloc, +9–12% over stock glibc. Composes with D8-OS-3 (MADV_COLLAPSE) — the allocator-side half of the collapse composition. **Falsifier: mimalloc-bench + `MIMALLOC_LARGE_OS_PAGES=1` control — if superpage-backed mimalloc closes the gap, the residual is pure metadata simplification.**
+
+### D8-OS4-2 — Region allocators re-measured 25 years later: clean-heap wins shrink to ≤15%, fragmentation immunity is real
+- **Staged by:** d8-os4. **Label:** [ACADEMIC, MEASURED in-paper (Van Kempen & Berger, arXiv:2605.17119)]. **Tier:** T1/T2. The 2002 "regions up to 44% over Lea" shrinks to ≤15% over mimalloc (mudlle 15%, geometry_nodes 14%; 175.vpr/Clang ≈ 0); but under adversarial allocation, naive allocation slows up to 2× (27% even on mimalloc) while regions are immune — and the clean-heap *benchmark* systematically masks this (a methodological finding for every EV-1 harness). **Falsifier (hours): adversarial-allocation prelude on the E2f probe; kill <2% median.**
+
+### D8-OS4-3 — Region/packed allocators for dynamic graphs: the residual is arena reuse across repeated queries
+- **Staged by:** d8-os4. **Label:** [ACADEMIC + SPECULATIVE]. **Tier:** T2-narrow. LLAMA/Teseo/PMA measured failure modes (locality scatter, rebalance cost) surveyed; the honest residual for one core is the amortization question: CSR built once and reused vs rebuilt per query (conversion cost paid 1× instead of N×). **Falsifier (½ day): rebuild-inside-loop vs build-once arm; <5% closes.**
+
+### D8-OS4-4 — First-touch on macOS vs Linux: the fault policy, not the page size, sets the large-heap warm-up tax
+- **Staged by:** d8-os4. **Label:** [MEASURED, practitioner-grade + MODEL]. **Tier:** T3 / de-risking. Darwin has no fault-around for the file-backed path (Linux ~4× fewer minor faults on the same cached file despite 4 KiB pages); mmap-vs-read crossover at ⅓–⅔ of RAM; MADV_SEQUENTIAL helps +15%, MADV_WILLNEED *hurts* (doubling major faults). Matters to the rig: every campaign benchmark runs on an M-series Mac. **Falsifier (½ h): fault counters on the 2 GB batch harness.**
+
+### D8-OS4-5 — Transparent memory compression: verdict NEGATIVE for hot loops; conditional (avoided-loss) with per-page decomposition
+- **Staged by:** d8-os4. **Label:** [MEASURED practitioner + MODEL; CRAM prototype]. **Tier:** T3 boundary. zram/zswap/VM-compressor: re-touched pages cost ≈3.3 µs (fault + bookkeeping + decompress — decompression is only 10% of it), capping one core at ~1.2 GB/s — a 10–25× cliff per touched page; avoided-loss tier: +13–22% vs disk-swap baselines when the compressed pool holds the hot set. CRAM (in-SRAM compressed pages, ≈98% of DRAM throughput) is prototype-gated. **Falsifier (1 h): cgroup-limited zram run.**
+
+## Division 9 (wave 4) — d9-hist4: the mainframe lineage and the Itanium deferred-fault ledger
+
+Lane context: Elbrus E2K, Multiflow, transputer-adjacent graveyard lanes catalogued; the mainframe lineage (zero entries), Itanium's measured recovery costs, and the iWarp measured record were absent.
+
+### D9H4-1 — The mainframe dynamic-execution ledger: ES/9000 9021 → z990 — the first commercial OoO superscalar, the in-order CMOS retreat, per-instruction checkpointing
+- **Staged by:** d9-hist4. **Label:** [MEASURED, primary papers]. **Tier:** calibration, 0×. IBM's own sequence: dual-decode OoO superscalar (ES/9000, 1990) → deliberate in-order retreat (1994–2004: "the performance improvement did not justify the complexity"; huge caches/TLBs, millicode) → in-order 3-wide grouping (z990) → back to in-order 4.4 GHz (z10). Independent commercial-sector corroboration of the OoO-absorption triad. Per-instruction checkpointing (z990 R-unit) was affordable off the critical path — the cost objection to fine-grained commit is a placement problem, not a bandwidth law. Third-party IPC on commercial code: honest gap (no public measurement exists).
+
+### D9H4-2 — Hitachi Skyline "hierarchical execution": a fast pre-ALU bought a measured 10% for 1.6% hardware
+- **Staged by:** d9-hist4. **Label:** [MEASURED, in-paper (IEEE TC'96)]. **Tier:** T2 minor (in-order regime). Duplicated fast pre-ALU resolves AGI/branch conditions ahead of the main ALU path; 10% average CPU-time gain at 1.6% hardware. On modern OoO: ~1.0× (the window absorbs it); live corner: in-order/short-window cores (3–8% band [MODEL]). **Falsifier (½ day): in-order sim with a fast-path address-adder; <2% closes.**
+
+### D9H4-3 — The z990 shipped hardware silent stores (2004): the producer/traffic side of the silent-store mechanism
+- **Staged by:** d9-hist4. **Label:** [MEASURED, primary paper]. **Tier:** evidence-update to D9H3-5 (cross-referenced, not merged — different mechanism consumer). The z990 compares store data against the previously-read old data and suppresses redundant L2 writes — shipped silicon exploiting the same measured redundancy phenomenon the bypass patent (D9H3-5) targets consumer-side. Single-core band ≤5% end-to-end [MODEL]; the value is corroboration of the redundancy premise. **Falsifier (2 h): store-side duplicate census on the E2f kernels.**
+
+### D9H4-4 — Itanium's measured deferred-fault ledger: recovery tiered 0 / 8 / 18 / ~200 cycles; failures <0.5%
+- **Staged by:** d9-hist4. **Label:** [MEASURED, primary manual (Itanium 2 PRM 251110-003); ACADEMIC abstract-grade for rates]. **Tier:** calibration for the batched-load affordance. chk.a/chk.s common case 0 cycles; ld*.c ALAT miss 8; chk.s NaT 18; Itanium 1's OS-trap path ≈200 cycles (the 200→18 fix is the generational lesson); ALAT = 32 entries, lower-20-bit compare, false conflicts possible; failure rates <0.5% in practice. Amortized deferred-fault cost ≈ 0.09 cycles per hoisted load — the affordance the 1.2–1.7× BatchedDependentLoad band assumes costs ~nothing; the real costs are check slots, recovery-code bloat, and ALAT capacity. **Falsifier: piggybacks the E2f deferred-fault emulation (parameters now measured).**
+
+### D9H4-5 — Elbrus vs Itanium: the deferred-fault models differ materially on the recovery path
+- **Staged by:** d9-hist4. **Label:** Elbrus [VENDOR]; Itanium [MEASURED primary]. **Tier:** analysis/extension. Same speculation semantics; different cost structure (Itanium: static check slots + 18-cycle events + recovery code; Elbrus: commit-time hardware resolution, no check instruction — but vendor-described only, no independent measurement). Campaign action unchanged: use D9H4-4's measured calibration, not the vendor narrative.
+
+### D9H4-6 — The transputer: a 0.33-IPC single-process core; the CSP rendezvous is the 1/N threading law wearing a message-passing costume
+- **Staged by:** d9-hist4. **Label:** [MEASURED, vendor primary + secondary]. **Tier:** negative/calibration. T800 sustained ~0.33 IPC (10 MIPS at 30 MHz); T9000's fetch-limited peak 4 instr/cycle, delivered below; every transputer latency mechanism reduces to the horizontal-threading arithmetic already killed (D9H2-3). SC-REJECTED as a technique; the measured IPC is the graveyard's cleanest sequential-core floor — ILP machinery is worth roughly 3–6× over this floor on general code.
+
+### D9H4-7 — iWarp: systolic register-chain delivery measured; general code ran at ≈1 op/cycle
+- **Staged by:** d9-hist4. **Label:** [MEASURED, in-paper + secondary]. **Tier:** extension to the catalogued iWarp stub. One cell: 20 MIPS peak, communication agent + computation agent with word-by-word flow control, neighbor latency 100–150 ns; system: 1,150 MFLOPS ≈ 90% of peak on systolic matmul — direct producer→consumer register chaining is the cheapest dependency-elimination structure, and it delivers only when the workload *is* the chain structure (the OoO-absorption continuum, fifth data point: transputer 0.33 IPC, iWarp ~1×, TRIPS 0.6×, WaveScalar 1.0×, DiAG 1.18×).
+
+## Division 10 (wave 4) — d10-xdom4: DSP/codec/controls as transfer sources
+
+Lane context: extends D10B-1 (modulo-scheduling substrate) and the catalogued overlap-save/blocking rows; the DSP measured record, codec counter-evidence ledger, and the bounded-error approximation contract were absent.
+
+### D10D-1 — ADDENDUM to D10B-1 — The DSP pipelining record: DSPstone's 8× FIR gap and TI's 90–95%-of-hand contract
+- **Staged by:** d10-xdom4. **Label:** [MEASURED, historical + vendor]. **Tier:** addendum to D10B-1. DSPstone (1994/95): C compilers ran FIR convolution ~8× slower than hand assembly (other kernels 2–4×) — the gap is *expressiveness* (circular addressing, dual-bank assignment, saturating arithmetic, zero-overhead loops), not register pressure. TI C6000: `-o3 -pm` + intrinsics reaches 90–95% of hand-optimized assembly on the 8-slot VLIW. Modern continuation: the pipeliner's *trigger* is the failure point (tilelang-hexagon: LLVM declined to fire where ~2× was available). Transfer band on laptop-class cores: 1.0–1.05× suite; the value is the diagnosis (trigger failures + language-inexpressible idioms are software-addressable). **Falsifier (½–1 day): pipeliner-trigger audit (`-Rpass=pipeliner`) on campaign compute loops.**
+
+### D10D-2 — ADDENDUM to D10B-1 — TriMedia: compiler-scheduled software codecs at production scale, and the serial-chain hardwire point
+- **Staged by:** d10-xdom4. **Label:** [PROVEN-shipped history]. **Tier:** historical evidence. Philips/NXP ran entire codec stacks as compiler-scheduled software on VLIW cores (TM-1000 1997 → TM3282) — and hardwired exactly one component: the bit-stream entropy chain (CABAC-class), the true serial dependency. Production-scale confirmation of both the modulo-scheduling substrate and the serial-chain thesis (the same conclusion E9' reaches, from the media side). CABAC profiling falsifier noted in-report.
+
+### D10D-3 — The polyphase decomposition: exact compute-only-the-kept identity + the commutator as a runtime layout producer
+- **Staged by:** d10-xdom4. **Label:** [THEOREM identity / MEASURED implementations / SPECULATIVE CPU transfer]. **Tier:** T1/T2 segment. Decimate-by-M costs a factor-M operation reduction (textbook identity; the discarded outputs are work provably deleted — the F9D-05 class); the polyphase commutator simultaneously converts interleaved access into per-phase contiguous reads (a packing-class layout producer at zero copy cost). **Band: bounded by the filtered-decimation phase share; transfer candidate where naive filter-then-subsample loops exist.** Falsifier (½ day): decimating-average arm; predicted ≥M/2× on the phase.
+
+### D10D-4 — The video-codec hand-optimization ledger: production codecs leave ~4–5× end-to-end to a compiler-only build
+- **Staged by:** d10-xdom4. **Label:** [MEASURED, third-party shipped software]. **Tier:** de-rating/methodology entry. x264 no-asm ~4.6–5.4× slower; libjpeg-turbo 2–6×; HEVC stage gaps (interpolation 8.1×, IDCT 5.47×; CABAC ~1× — the serial chain); dav1d gather-fix 2–3×; Maleki's auto-vectorizer coverage 18–30% of loops. The SIMD lane's measured gains require hand vectorization or search — compilers capture only a minority; hardens the C5 portfolio arithmetic (whose 1.50× SIMD stage was hand-written NEON). **Falsifier (½ day): autovectorized vs hand-NEON hashjoin arms; captures ≥90% ⇒ narrow the de-rating.**
+
+### D10D-5 — Controls/robotics: the bounded-error approximation contract — fixed-point and LUT approximations are safe by stability margins
+- **Staged by:** d10-xdom4. **Label:** [MEASURED (CMSIS/Peterchev-Sanders) / THEOREM (Schuchman dither)]. **Tier:** T1-embedded lane. Q15 fixed-point ≈26–37% faster than float on the same M4F silicon; LUT+lerp ~6.5× vs sin() microbench; the certification contract (bounded error + stability argument, Schuchman's condition) is the piece generic approximate computing lacks. **Band: ~1.0–1.15× on laptop-class kernels (near-zero expected); the entry prices the T1-embedded sub-portfolio (hardware loop + Q15 + LUT).** Falsifier (1 day): LUT-vs-sinf arm, EV-1.
+
+## Division 11 (wave 4) — d11-auto4: costing Champ-5, the pitfall triad, post-2024 learned heuristics
+
+Lane context: extends f11a (learned-heuristic lane) and D11C-6 (the spec). Infrastructure survey + measurement pitfalls + the post-2024 literature.
+
+### D11D-1 — The autotuning-infrastructure survey: OpenTuner, ytopt, and why Champ-5 hand-rolls UCB1
+- **Staged by:** d11-auto4. **Label:** [MEASURED, in-paper; PyPI/GitHub verified]. **Tier:** infrastructure. OpenTuner (PACT'14): technique-ensemble autotuning, up to 2.8× over prior *automatic* search (not over hand-tuned code) — right tool only above ~200 cells; ytopt: BO + RF surrogates over JSON config spaces (HPC-scale; wrong-sized for 50-cell paired protocols); "ml-suite" does not resolve to an autotuner (deprecated Xilinx repo — boundary note, do not cite). **Verdict: no existing tool substitutes for the runner; Champ-5 is a ~5–6 engineering-day, zero-dependency build (band 4–8), +2–4 days for full taxonomies.**
+
+### D11D-2 — The Champ-5 measurement-pitfall triad: QoS drift, cache-wash, sink elision (with mitigations)
+- **Staged by:** d11-auto4. **Label:** [MEASURED (campaign) + ACADEMIC anchors]. **Tier:** methodology (prices the run before it happens). (1) QoS drift: identical-code ratios shift ~30% with QoS placement (13.8× → 10.59× measured) — pin, interleave, rotate, Welch the paired deltas. (2) Cache-wash between arms: arm identity and residency state correlate by construction (working-set shape changes per axis level) — deliberate timed warmups, residency assertions, EV-2 cross-check. (3) Sink elision: DSE eats exactly the batched/SIMD shapes — per-rep sink accumulator, byte-identity gates, disassembly check; the campaign's two fail-closed catches are the proof the gate is necessary.
+
+### D11D-3 — The post-2024 learned-compiler-heuristics ledger: MLGOPerf, AutoPass, IntOpt, T-LLM, LLM Compiler
+- **Staged by:** d11-auto4. **Label:** [ACADEMIC, primary-verified]. **Tier:** catalogue + boundary. MLGOPerf (arXiv:2207.08389): performance-objective learned inlining ≤2% — the family root, confirming the polish band; AutoPass (arXiv:2606.20373): training-free compiler-introspective LLM agent, 1.043×/1.117× geomean over -O3; IntOpt (arXiv:2602.18511): intent-driven IR optimization above the pass layer (2.66× avg claim quarantined — baseline uninterpretable; the honest band ≤1.1–1.3×); T-LLM Compiler: verification-first LLM transformations; Meta LLM Compiler (CC'25): foundation models reach 77% of autotuning-search potential for code size — the surrogate-vs-oracle datapoint. **Every entry lands inside or below d11-auto2's 1.05–1.23× heuristic-space band; the structurally new ideas (intent layer, surrogate models) both concede that only measured-oracle search above the pass layer can exceed it.**
+
+## Division 12 (wave 4) — d12-alt4: the Goodyear/Connection-Machine/TPU boundary conditions
+
+Lane context: d12-alt1/2/3 own FPGA/PIM/CGRA lanes; the associative/bit-serial generation, TPU scalar paths, and the 2024–25 in-SRAM census were absent. All keeps adopt the D12a-08 consistency rule.
+
+### D12d-1 — The Goodyear generation (STARAN'72, MPP'83, GAPP'84): bit-serial/associative engines measured, and the per-PE arithmetic that always loses
+- **Staged by:** d12-alt4. **Label:** [MEASURED, primary/secondary]. **Tier:** historical bound. MPP: 16,384 PEs, >6 G 8-bit adds/s aggregate — per-PE ~373k adds/s, ~3× slower than a 1983 scalar core; STARAN: ~7.7 MIPS aggregate, 512-pt FFT in 2.7 ms; GAPP: 72 PEs/10 MHz. Every win is lane count; the family's software shadow (SWAR) is already catalogued. **Falsifier: none (bound).**
+
+### D12d-2 — The Connection Machine pathologies (TMC's own 1988 paper): 24 µs/32-bit add/PE; router Send ~600 µs; CM-5 as the admission
+- **Staged by:** d12-alt4. **Label:** [MEASURED primary + MODEL ratios]. **Tier:** historical bound. Bit-serial ALU 0.75 µs/bit → 24 µs per 32-bit add; general router Send ~600 µs; NEWS grid ~96 µs; >20 GFLOPS sustained only on dense resident matmul. CM-5 = TMC shipping a scalar SPARC core beside the vector units — the vendor-made concession that general-purpose time lives on the scalar path. Two independent extinctions of the same shape (CM-2, UPMEM 2025).
+
+### D12d-3 — ASP/ASTRA extinction: the associative-string lineage self-reported dead in 1995
+- **Staged by:** d12-alt4. **Label:** [ACADEMIC, authors' words]. CERN/Orsay/Saclay/Brunel's 4,096-processor associative-string machines declared "no longer competitive with the latest generation of sequential machines" by their own users within three years; the program pivoted to memory-resident PIM. Recorded so no future worker re-derives it.
+
+### D12d-4 — The GSI APU: the commercial associative compute-in-SRAM — 14.1–24.1× measured vs a modern core on edit-distance filtering
+- **Staged by:** d12-alt4. **Label:** [MEASURED on commercial hardware; vendor-collaboration baselines]. **Tier:** T1 conditional (keep). Gemini-II: 96 MB SRAM, ~1M one-bit ALUs, 46 TB/s internal; measured per-op table (vector add/logic 8–23 ns constant-time; mul 77–201 ns; div 664–739 ns; exp 40 µs); Myers bit-parallel edit-distance filtering 14.1× avg / 24.1× max vs single-core Xeon; RAG retrieval 4.8–6.6×. Walls: PCIe host round trip, 96 MB ceiling, mandatory batching. **Falsifier (1–2 days, no hardware): software bit-parallel Myers on the campaign rig; within 3× of the APU ⇒ the 14.1× is baseline-embedded.**
+
+### D12d-5 — CryptoSRAM: exact in-SRAM cryptography — the mechanism works, the modern-core wall-clock does not
+- **Staged by:** d12-alt4. **Label:** [SIMULATED, layout-anchored]. **Tier:** T1 evidence keep. In-SRAM bulk bit-ops run AES 74× / SHA-3 67× faster than MCU software (6× vs the MCU's AES accelerator) — proof that non-MAC exact kernels map to in-SRAM compute; vs a modern core, ≤1× (AES-NI already absorbed the kernel). Second independent instance of the ISA-absorption convergence.
+
+### D12d-6 — The 2024–25 in-SRAM-compute census: the precision wall resolved by digital CIM; all macros remain MAC throughput engines
+- **Staged by:** d12-alt4. **Label:** [MEASURED macros, in-paper]. **Tier:** extension of D12b-4's budget constants. ISSCC 2024–25: 16 nm INT/FP gain-cell CIM (73.3–163.3 TOPS/W), 3 nm fully-digital INT12 (32.5 TOPS/W, 3.78 Mb/mm²), capacitor-reconfigured 818–4094 TOPS/W, full-datapath sparsity, multiply-less approximate (the surviving analog branch). The precision wall (D12b-4) closed via architectural migration to exact digital CIM — at ~L1-access-class MAC latency; every macro still a MAC engine with no single-thread path.
+
+### D12d-7 — TPU scalar paths: a tensor engine is a MAC array that admits it needs a core
+- **Staged by:** d12-alt4. **Label:** [ACADEMIC, primary]. **Tier:** thesis confirmation. The MXU is fed by a scalar unit + VPU because a tensor engine cannot stand alone; MXU utilization ~0 on non-GEMM code; 15–30× perf/W claims are multithreaded server inference (flagged). The third vendor confirmation (after CM-5) that the scalar core is the load-bearing component.
+
+### D12d-8 — CAPE (HPCA'21): the associative engine's modern measured claim — 14× avg over an area-equivalent OoO core, with the Amdahl plateau in its own results
+- **Staged by:** d12-alt4. **Label:** [SIMULATED, synthesis-grade]. **Tier:** T1 conditional. RISC-V + tens of thousands of 2-bit associative cells: 14× avg / 254× peak vs area-equivalent OoO across eight applications; variable-intensity kernels lose ground; sequential residue caps the system — the regularity law measured inside the friendliest paper in the genre.
+
+### D12d-9 — Boundary-condition synthesis for the unconventional engines (meta)
+- **Staged by:** d12-alt4. **Label:** [MEASURED + SIMULATED per member]. **Tier:** governance. The four measured conditions under which any unconventional engine beats one modern core: (a) operands resident in the engine's storage; (b) batched independent work units; (c) regular constant-intensity shape; (d) exactness from digital/bit-logical paths. All surviving results (APU 14.1–24.1×, CAPE ~14×, NeuroPilot ≥3–10×) are T1, Amdahl-limited, batched, under the D12a-08 rule; single-query/non-resident/irregular work: 1.0× or negative.
+
+## Measured-lane entries (wave 4): the composition experiments
+
+### C2-1 — MEASURED: perfect-hash probe deletion beats the portfolio's own bottleneck class — 4.27× total, 4.58× marginal, on top of an already-optimized composition
+- **Staged by:** c2-comp (wave 4 measurement). **Label:** [MEASURED, one workload/machine/program; 7 reps primary run; raw `phase5/raw/c2_comp_quiet.csv` + sinks]. **Tier:** measured result + composition law.
+- **Mechanism:** open-addressing KV point lookup, 2^21 keys in a known dense domain: perfect-hash direct indexing (arm E) vs the measured portfolio (arms A–D: hash AoS/SoA, SIMD, batch-32+prefetch). **Results:** PH marginal on the full portfolio **4.58× warm / 4.84× cold** (paired geomean, every rep >4.3×); total A→E **4.27×/4.14×**; batch-on-top-of-PH **≤ neutral (0.98×) or slower (1.43× cold)** — latency hiding is subsumed by work deletion, never additive with it. **Law-2 reading:** probe deletion is a work-deletion/representation-class mechanism (Law 3), not a latency-hider (Law 2); it composes multiplicatively forward and is ≤ neutral in reverse. Cross-check: d7-data3's D3-7 prediction (2–4×) measured and exceeded at the top of the band.
+- **Single-core:** fully. **Band:** 4.1–4.3× total on dense-domain KV lookups; the domain predicate is the boundary (unpredictable wide-domain keys get nothing).
+- **Cheapest falsifier:** already executed twice (three runs, sign-consistent); the open residual is the footprint-channel isolation (D=2^24 control) and the Fenwick-composition follow-up on update-heavy workloads.
+
+### C2-2 — MEASURED: the KV SIMD-step flip and the batch-on-PH negative — Law-1's coefficient is regime-dependent, confirmed
+- **Staged by:** c2-comp. **Label:** [MEASURED]. **Tier:** law amendment. On the same KV workload: SIMD-after-layout measures **0.87–0.90× (negative)** vs c1's 1.36–1.42× positive — the interaction coefficient flips with regime and workload shape (L2/SLC-resident ~9 ns/probe here vs DRAM-class there); the *ordering rule* (layout first, SIMD never alone, at most one latency-hider) is unchanged. Extends the C1-1 amendment: on KV point lookups the SIMD-after-layout step can be ≤1.0×, and the portfolio's honest value is layout-only until the DRAM regime is reached. Batch-on-top-of-PH (F/E 0.98×) confirms Law-2's max() semantics in the reverse direction. Raw: `phase5/raw/c2_comp_quiet.csv`.
+
+### C3-1 — MEASURED: hugepage×batch-32 composes WEAKLY (~1.2×); the per-stream footprint law; the CPU-time-primary protocol
+- **Staged by:** c3-comp. **Label:** [MEASURED, 28 reps/cell, within-run ratios; raw `phase5/raw/c3_layout_chase_runs.csv` + `c3_layout_chase.c`]. **Tier:** composition-law measurement. Hugepage-reach layout (blk2m surrogate on identical physical memory) buys ~1.2× (1.09–1.30) on top of batch-32's 19.2×, ~1.0× at the STLB point — **amending D3M3-4/P4**: most of the batched-regime step does not reproduce when pool size, placement, and first-touch are held constant; the 1.25–1.30× composition survives only for the full hugepage bundle. **New law: batch-k multiplies the residency requirement ~k×** (32 streams × 2 MiB blocks bust the 16 MB L2; blk2m batch-16 is *slower than serial*, 0.82×) — locality levers provision per concurrent stream; parallelism levers multiply the footprint requirement. Protocol contribution: process-CPU-time measurement + within-run ratios restore anchor-grade stability under co-tenant load (the reusable recipe).
+
+### C3-2 — MEASURED: batch-32 remains the dominant lever in every regime; 19.2× at 256 MiB residency
+- **Staged by:** c3-comp. **Label:** [MEASURED]. Batch-32's per-hop cost is nearly layout-flat (5.30 vs 5.13 vs 4.41 ns/hop across layouts): once 32 loads are in flight, per-hop time is set by MLP amortization, not by where the next hop lives — the saturation-cancellation law measured on a third kernel, in its sharpest form. The campaign's batch family headline (10.59× pinned L2 / 14.8× DRAM estimate) is unaffected; this run's 19.2× is the best batch-32 number yet recorded on this rig.
+
+### C3-3 — MEASURED: the load-confound protocol lesson (what `taskpolicy -c utility` and build storms do to microbenchmarks)
+- **Staged by:** c3-comp (+c2-comp corroboration). **Label:** [MEASURED]. Taskpolicy-clamped runs throttled 93×; co-tenant build load moved wall-clock medians up to 2× pass-to-pass; the mitigations (CPU-time-primary metrics, within-run ratios, interleaved order-rotated reps, load-watcher gating) are the reusable recipe for every future measurement session. Extends the phase-4 D8 statistics entry and d11-auto4's pitfall triad.
+
+### E30-1 — MEASURED (census): the dataflow-extraction question is settled — extraction is not the bottleneck; graph-ILP is
+- **Staged by:** e30_census (E3.0). **Label:** [MEASURED, structure census; raw `experiments/e30_census/polybench_census_raw.json`]. **Tier:** census/verdict. PolyBench corpus (30 kernels, 181 loops): **155/181 (85.6%) AFFINE_DFG** (fully extractable), 0 carried, 10 SCF_FOR, 16 WHILE. Our kernel set: 3 AFFINE_DFG / 2 carried / 1 WHILE — 50% extractable by count, but the carried loops are the time-dominant ones. **Verdict:** the structure question is answered — extraction machinery is not binding; graph-ILP (E3.1) is the bound (consistent with DiAG 1.18× / CG-OoO 0.93×); the 10× path runs through algorithms × representation, not on-core dataflow engines. Limitations: loop-count not time-weighting (E3.0b queued); cgeist segfault on the polybench.h macro layer worked around via shipped MLIR.
+
+*(rt-c5: no new entry — its amendments are applied in place to C5-1 above; see the dated amendment block there. Its C1-related notes (inverted interaction-formula print, t-critical value, KV warm/cold anomaly) are recorded in the Appendix A additions below.)*
+
 ## Wave-2 appendix additions
 
 *(The wave-2 additions to Appendix A and Appendix B are integrated directly into
@@ -1885,3 +2928,119 @@ cross-references (not dropped, not double-counted):
 - **Worker-dropped threads logged in Appendix B (wave-2 additions):** 13 worker lines (~55 individual threads; several "does not exist"/unverifiable names recorded to prevent re-hunting).
 - **New DB total:** 69 (wave 1) + 93 (wave 2) = **162 entries**.
 - **Files touched:** `phase6/NOVELTY_DB.md` only. No git commands run.
+
+---
+
+## Appendix additions for waves 3 and 4
+
+*(Extension entries/amendments and dropped threads logged at merge time;
+same conventions as the wave-2 additions above.)*
+
+**Appendix A additions (extensions/amendments merged with cross-references,
+not dropped):**
+
+| Staged item | Extends / amends | Disposition |
+|---|---|---|
+| d4-semi3 §8 (optical closure) | D12b-05 | Amendment note recorded in the Division-4 wave-3 section |
+| d3-mem3 P4 (TLB×batch composition) | D7 / D8-OS-7 / D3M2-6 composition | Superseded-in-part by C3-1 (wave 4); amendment noted in both entries |
+| d2-exec3 D2E3-6/-7 | D2E-3 (CD-EDGE) | Dependency-tracking bill + checkpoint sensitivities; cross-referenced |
+| d5-compiler4 D5W4-4 (escape analysis) | D8-OS3-5 (RT-5) | Merged in place; boundary statement recorded there |
+| d3-mem4 N1/N2 (prefetch-distance theory/constants) | d7-data3's staged D3-5/D3-6 | Merged as the canonical entries; stubs point here |
+| d2-exec4 D2E4-4 | phase5 N1 (STRAIGHT) | Energy amendment recorded |
+| d1-front4 N-F4-6 | phase5 E2K checklist (s2/s3) | Extended with the priced DBT front-end requirements |
+| d9-hist4 D9H4-4/-5 | phase5 s3 N-1 (Elbrus deferred-fault) | Measured calibration recorded; vendor narrative de-rated |
+| d6-algo4 D6d-1/D6d-2 (decode share, ridge law) | phase3 compressed-execution band | Instruments recorded; the 12.8× strike stands |
+| d11-auto3 D11C-6 + Champ-5 spec | f11a bandit proposal / d11-auto2 §12 | Concretized; supersedes both sketches |
+| d12-alt4 D12d-6 | F12a-01 / D12b-4 (in-SRAM CIM) | Digital-turn census recorded |
+| rt-c5 (C5-1 amendment) | C5-1 | Applied in place (dated amendment block above) |
+| c3-comp C3-1 | D3M3-4 (P4) | Composition amendment recorded in both entries |
+
+**Appendix B additions (worker-dropped threads, by report):**
+
+- **d1-front3:** none staged beyond the scoped negatives — memory-side predecode
+  (D1F3-4) records the absence result; no unverifiable threads remained.
+- **d1-front4:** "Multipath-based indirect branch predictor" (Seznec-attributed) —
+  no primary record surfaced, dropped; JetStream (IBM BTB-history prefetch) —
+  venue-unverifiable, dropped; CBP-2025 LVCP/PIP ensembles — pointers only.
+- **d2-exec4:** CRIB 2.188 mm² area — secondary-graded only (primary thesis PDF
+  unfetched); hybrid-wakeup/selective-match wakeup literature — incremental CAM
+  fixes, dropped as double-booking hazards.
+- **d3-mem4:** "SPIRE" — unresolvable acronym, dropped (do not cite);
+  Chen TODS'07 per-figure optima — figure OCR mangled, ranges quoted only.
+- **d4-semi3:** TRUSS headline percentages — unverifiable at primary grade, dropped;
+  "SARP 2.6×" — unverifiable, dropped; RLDRAM discontinuation post-mortem —
+  weak-source flag carried.
+- **d5-compiler3:** LuaJIT numeric-kernel blog numbers — contradictory, dropped
+  (McGill floor replaces); Halide auto-scheduler standalone CPU numbers —
+  secondhand only, not banked.
+- **d5-compiler4:** "Bundler" (Hirzel & Chilimbi) — unverifiable, dropped
+  (connectivity census kept as a citation note); CoSSJIT — pointer logged,
+  no numbers; pointer-swizzling lineage — noted, no claims.
+- **d6-algo3:** none beyond the staged soft-heap boundary (D6c-9).
+- **d6-algo4:** RLE-direct-aggregation CPU replication — still open, recorded as
+  a pending falsifier; AnyBlox suite-wide extrapolation — not claimed.
+- **d7-data3:** "Griffin MPHF" / "Bipartite PHF join" — no primary sources, dropped;
+  FPGA hash joins — out of single-core scope, excluded.
+- **d7-data4:** HotRing/TASL single-thread columns — flagged, not banked beyond
+  the in-paper ranges; WiscKey/Lethe KV-separation — folded into the D7e-3
+  scope note, no separate entries.
+- **d8-os3:** "Cruise" (OOPSLA'19 JVM warmup) — could not be pulled, dropped;
+  PolyJIT 2.07× — kept only with the primary-unreachable caveat.
+- **d8-os4:** "KTQM" — unresolvable acronym, dropped (class covered by D8-OS4-5).
+- **d9-hist3:** "Flight" (decoupled-era machine) — unresolved, dropped.
+- **d9-hist4:** Fujitsu COMET/GS measured numbers — none found (honest gap);
+  modern transputer successor "H1" — unverifiable, dropped; T9000 "36 MIPS
+  delivered" — secondary only, carried at that strength.
+- **d10-xdom3:** CedarDB — no accessible measured tables, dropped; TRIP (VLDB'20)
+  — secondhand numbers only, carried as citation without factors.
+- **d10-xdom4:** MultiWii-vs-Betaflight fixed-point comparison — confounded
+  (hardware changed with math mode), dropped.
+- **d11-auto3:** "Vulcan" — unverifiable name (likely garbled PPF), dropped; the
+  assignment's "PPP" resolved to PPF/pointer-prefetching lineage instead.
+- **d11-auto4:** "ml-suite" — does not resolve to an autotuner (deprecated Xilinx
+  repo), dropped as infrastructure; IntOpt's 2.66×/272× — quarantined
+  (baseline uninterpretable).
+- **d12-alt3:** "X-28 at 4.75 GHz" — unverifiable, dropped; "4× vs CPU at 1.6×
+  area" — unattributable, dropped.
+- **d12-alt4:** "ASPERR" — unresolvable acronym (nearest: the ASP/ASTRA family),
+  dropped; CM-2 "28 GFLOPS peak" — unverifiable primary, primary's own >20 GFLOPS
+  figure quoted instead.
+- **c2-comp / c3-comp / rt-c5 / e30_census:** no dropped threads — the reports
+  are themselves the measured record.
+
+---
+
+## WAVE 3/4 MERGE REPORT (2027-01-01)
+
+### Wave 3 (this merge)
+
+- **Source reports:** 12 (d1-front3 … d12-alt3).
+- **Staged entries:** 83; **merged final:** 81 new entries + 2 disposition stubs
+  (D7c-5, D7c-6 → merged into wave-4 D3M4-1/D3M4-2).
+- **Edited entries at merge:** D3M3-3/D3M3-4 carry composition amendments
+  (cross-referenced to C3-1); no wave-1/2 entry content was rewritten.
+- **Deconflicted out (pure restatements):** 0; 2 staged items resolve to
+  wave-4 entries by design (prefetch-distance anchors).
+- **Worker-dropped threads logged in Appendix B (wave-3 additions):** across
+  d1-front3 … d12-alt3 (see the list above).
+
+### Wave 4 (this merge)
+
+- **Source reports:** 16 (d1-front4 … d12-alt4, c2-comp, c3-comp, rt-c5,
+  e30_census).
+- **Staged entries:** 81; **merged final:** 80 new entries + 1 disposition stub
+  (D5W4-4 → merged into D8-OS3-5, wave 3).
+- **rt-c5:** applied as an in-place amendment to C5-1 (headline ~11× paired
+  CI 8.0–15.5; strawman-baseline correction; conversion-amortization and
+  L2-residency corrections) — no contradictory duplicate created.
+- **Measured-lane entries:** C2-1, C2-2, C3-1, C3-2, C3-3, E30-1 (raw-CSV
+  pointers in each entry).
+- **Edited entries at merge:** D3M3-4 (amended by C3-1), C5-1 (amended by
+  rt-c5); D8-OS3-5 absorbs d5-compiler4's D5W4-4.
+
+### Totals
+
+- **New DB total after waves 1–4: 162 + 81 + 80 = 323 entries**
+  (wave-1 69 + wave-2 93 + wave-3 81 + wave-4 80).
+- **Files touched:** `phase6/NOVELTY_DB.md` only. No git commands run.
+
