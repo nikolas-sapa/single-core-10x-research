@@ -124,4 +124,4 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 Probe p6-test COMPLETED (capacity confirmed after plan-limit window passed).
 16 launched: d1-front1..d12-alt1 (12 divisions, worker 1/6 each), cd1..cd4.
 Statuses updated on completion notifications only.
-Phase 6 wave-1 progress (completion notifications): d6-algo1, d5-compiler1, d8-os1, d3-mem1, d10-xdom1, d7-data1, d1-front1, cd2, cd1 COMPLETED (9 of 16). Awaiting: d2-exec1, d4-semi1, d9-hist1, d11-auto1, d12-alt1, cd3, cd4.
+Phase 6 wave-1 progress (completion notifications): d6-algo1, d5-compiler1, d8-os1, d3-mem1, d10-xdom1, d7-data1, d1-front1, cd2, cd1, d2-exec1, d4-semi1, d9-hist1, d12-alt1, cd4 COMPLETED (14 of 16). Awaiting: d11-auto1, cd3. Reports on disk: phase6/{d1-front1,d2-exec1,d3-mem1,d4-semi1,d5-compiler1,d7-data1,d8-os1,d9-hist1,d10-xdom1,d12-alt1}.md, phase6/f9a_crossdomain.md, phase6/f9b_crossdomain.md, phase6/f9d_crossdomain.md (cd1/cd2/cd4 outputs), phase6/probe_report.md.
