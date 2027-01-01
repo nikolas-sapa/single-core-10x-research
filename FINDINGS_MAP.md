@@ -51,7 +51,7 @@ what didn't run, what's left. Dated; git history is the provenance.*
 
 ### PENDING / NOT YET RUN
 
-- **E3.0/E3.1** (dataflow-coverage census + graph-ILP ceiling): LLVM 23.1.8 + MLIR installed; Polygeist build + census next.
+- **E3.0/E3.1** (dataflow-coverage census + graph-ILP ceiling): **E3.0-lite DONE (Phase 6)** — llvm-mca static census: dataflow-rich kernel 5.30 IPC vs latency-bound 0.7–1.2 of 6-wide; the static gap matches the measured dynamic batch/representation gains in direction and magnitude. Full Polygeist dynamic census building (llvm-project submodule pinned, build running). `experiments/e30_lite/` [SIMULATED].
 - **External retro-audit of cited published latencies** (7-cpu, IMPICA, AMU baselines) — our own benchmarks are done (Sattolo-corrected).
 - **EV-2** (kperf PMU cycle accounting): **BLOCKED on this machine** — no kperf CLI, no Xcode/xctrace, no passwordless sudo (evidence in `phase5/EXPERIMENTS.md`). Unlock: full Xcode, a sudo session, or a Linux rerun with perf. All speedup claims rest on wall-clock + sink verification meanwhile.
 - **X3** (paired-Welch statistics over all raw data): r4's audit covers Phase-3 data; live re-runs (taskpolicy-pinned, n≥5) still pending for the W2-band claims.
