@@ -95,23 +95,34 @@ static double bfs_gb(void) {
     unsigned levels = 0, n = 1;
     while (n) {
         levels++;
-        // wave = wave.vxm(A, lor_land) masked by !visited (structural complement)
-        GrB_Vector nxt;
-        GrB_Vector_new(&nxt, GrB_BOOL, NV);
+        // unmasked expand, then filter visited in C via extractTuples
+        // (correct and simple; per-level O(frontier) work, fine for F3)
+        GrB_vxm(wave, NULL, NULL, lor_land, wave, A, GrB_NULL);
         GrB_Vector_nvals(&n, wave);
-        (void)n;
-        // mask: visited complement (structural). Use GrB_Vector_mask with
-        // structure complement is not direct; standard trick: compute then
-        // assign-true into visited with replace? Simpler: use descriptor
-        // with mask=visited and complement bit (GrB_DESC_RC).
-        GrB_vxm(wave, visited, NULL, lor_land, wave, A, GrB_DESC_RC);
-        GrB_Vector_nvals(&n, wave);
-        if (n) {
-            for (unsigned i = 0; i < NV; i++) {} // (no per-element scatter loop!)
-            // accumulate visited |= wave: GrB_assign with structural mask of wave
+        if (!n) break;
+        GrB_Index *idx = malloc(n * sizeof *idx);
+        bool *vals = malloc(n);
+        GrB_Vector_extractTuples_BOOL(idx, vals, &n, wave);
+        unsigned keep = 0;
+        for (unsigned i = 0; i < n; i++) {
+            bool v;
+            unsigned vi = (unsigned)idx[i];
+            GrB_Info info = GrB_Vector_extractElement_BOOL(&v, visited, vi);
+            bool visited_now = (info == GrB_SUCCESS) && v;
+            if (!visited_now) {
+                vals[keep] = true;
+                idx[keep] = idx[i];
+                keep++;
+            }
+        }
+        GrB_Vector_clear(wave);
+        if (keep) {
+            GrB_Vector_build_BOOL(wave, idx, vals, keep, GrB_LOR);
+            // visited |= wave
             GrB_Vector_assign_BOOL(visited, wave, NULL, &t, GrB_ALL, 0, GrB_NULL);
         }
-        GrB_Vector_free(&nxt);
+        n = keep;
+        free(idx); free(vals);
     }
     double t1 = now();
     GrB_Vector_free(&wave); GrB_Vector_free(&visited);

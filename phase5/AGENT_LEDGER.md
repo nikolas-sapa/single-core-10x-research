@@ -118,3 +118,9 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 - Launched so far: 38 distinct workers (16 + 6 recoveries + 16). Waves 3–4
   (32) launch after Wave 2 reports, bounded by capacity.
 - Statuses update only on actual completion notifications. Nothing fabricated.
+
+## Phase 6 wave 1 (launched; worker #1 of each division + 4 cross-disciplinary)
+
+Probe p6-test COMPLETED (capacity confirmed after plan-limit window passed).
+16 launched: d1-front1..d12-alt1 (12 divisions, worker 1/6 each), cd1..cd4.
+Statuses updated on completion notifications only.
