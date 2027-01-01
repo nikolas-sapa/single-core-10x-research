@@ -1,0 +1,28 @@
+P7-C-R6 regime-router falsifier | L2 = 16777216 bytes | REPS=5
+cell 1 (hj F=0 D=0 R=0): sinks OK (hj=173980694152990, hits=65549, lv=0, reached=0), features: bytes=5.0MB dram=0 hops=1.15 dense=0 -> LS
+cell 2 (hj F=0 D=0 R=1): sinks OK (hj=173946176512185, hits=65536, lv=0, reached=0), features: bytes=5.0MB dram=0 hops=0.74 dense=1 -> DEL
+cell 3 (hj F=0 D=1 R=0): sinks OK (hj=173975426471029, hits=65547, lv=0, reached=0), features: bytes=4.1MB dram=0 hops=8.02 dense=0 -> LSB
+cell 4 (hj F=0 D=1 R=1): sinks OK (hj=173946197653991, hits=65536, lv=0, reached=0), features: bytes=4.1MB dram=0 hops=7.74 dense=1 -> DEL
+cell 5 (hj F=1 D=0 R=0): sinks OK (hj=701108706571088, hits=263656, lv=0, reached=0), features: bytes=132.0MB dram=1 hops=1.13 dense=0 -> LSP
+cell 6 (hj F=1 D=0 R=1): sinks OK (hj=697089783094717, hits=262144, lv=0, reached=0), features: bytes=132.0MB dram=1 hops=0.75 dense=1 -> DEL
+cell 7 (hj F=1 D=1 R=0): sinks OK (hj=701092605880342, hits=263650, lv=0, reached=0), features: bytes=104.0MB dram=1 hops=8.11 dense=0 -> LSB
+cell 8 (hj F=1 D=1 R=1): sinks OK (hj=697088970382289, hits=262144, lv=0, reached=0), features: bytes=104.0MB dram=1 hops=7.73 dense=1 -> DEL
+cell 9 (kv F=0 D=0 R=0): sinks OK (kv=140398287360351, hits=65539, lv=0, reached=0), features: bytes=5.0MB dram=0 hops=1.33 dense=0 -> LS
+cell 10 (kv F=0 D=0 R=1): sinks OK (kv=173954786454865, hits=65536, lv=0, reached=0), features: bytes=5.0MB dram=0 hops=1.00 dense=1 -> DEL
+cell 11 (kv F=0 D=1 R=0): sinks OK (kv=140754444008311, hits=65539, lv=0, reached=0), features: bytes=3.0MB dram=0 hops=2.23 dense=0 -> LS
+cell 12 (kv F=0 D=1 R=1): sinks OK (kv=173954720861316, hits=65536, lv=0, reached=0), features: bytes=3.0MB dram=0 hops=1.38 dense=1 -> DEL
+cell 13 (kv F=1 D=0 R=0): sinks OK (kv=563293140472545, hits=262306, lv=0, reached=0), features: bytes=36.0MB dram=1 hops=1.32 dense=0 -> LSBP
+cell 14 (kv F=1 D=0 R=1): sinks OK (kv=695716210867936, hits=262144, lv=0, reached=0), features: bytes=36.0MB dram=1 hops=1.00 dense=1 -> DEL
+cell 15 (kv F=1 D=1 R=0): sinks OK (kv=563519862498566, hits=262334, lv=0, reached=0), features: bytes=20.0MB dram=1 hops=2.28 dense=0 -> LSBP
+cell 16 (kv F=1 D=1 R=1): sinks OK (kv=695715718394420, hits=262144, lv=0, reached=0), features: bytes=20.0MB dram=1 hops=1.30 dense=1 -> DEL
+[bfs_build] nv=131072 deg=2 ne=262144 src=0
+cell 17 (bfs F=0 D=0 R=-1): sinks OK (bfs=224432033834602, hits=0, lv=30, reached=104580), features: bytes=4.0MB dram=0 hops=0.00 dense=0 -> LS
+[bfs_build] nv=131072 deg=8 ne=1048576 src=0
+cell 18 (bfs F=0 D=1 R=-1): sinks OK (bfs=281357574154283, hits=0, lv=9, reached=131021), features: bytes=10.0MB dram=0 hops=0.00 dense=0 -> LS
+[bfs_build] nv=1048576 deg=2 ne=2097152 src=0
+cell 19 (bfs F=1 D=0 R=-1): sinks OK (bfs=1793498104295543, hits=0, lv=34, reached=835350), features: bytes=32.0MB dram=1 hops=0.00 dense=0 -> LSBP
+[bfs_build] nv=1048576 deg=8 ne=8388608 src=0
+cell 20 (bfs F=1 D=1 R=-1): sinks OK (bfs=2250976391513561, hits=0, lv=11, reached=1048205), features: bytes=80.0MB dram=1 hops=0.00 dense=0 -> LSBP
+cell 21 (scan F=0 D=0 R=-1): sinks OK (scan=140916200721597, hits=0, lv=0, reached=0), features: bytes=4.0MB dram=0 hops=0.00 dense=0 -> LS
+cell 22 (scan F=1 D=0 R=-1): sinks OK (scan=2252714840533669, hits=0, lv=0, reached=0), features: bytes=64.0MB dram=1 hops=0.00 dense=0 -> LS
+DONE 22 cells

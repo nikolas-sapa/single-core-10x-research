@@ -1,0 +1,33 @@
+configs in A3: 17
+
+== A1 paired-vs-unpaired (log-scale SE per arm-comparison) ==
+comparisons: 34
+paired SE:   median 0.0495  mean 0.0675
+unpaired SE: median 0.0672  mean 0.0936
+variance-reduction factor (unpaired-var/paired-var): median 1.89x  mean 4.79x  IQR 1.03-3.08
+reps unpaired needed to match paired n=7 width: median 13  mean 33
+per-arm rep log-std: median gallop 0.1110, lin 0.1090, diff 0.1309
+
+== A2 between-session absolute-time drift (same config, same arm) ==
+comparable config-arm cells: 34; |A3/B3 mean-log-time shift|: median 0.251  IQR 0.145-0.398  max 0.640
+
+== A3 bootstrap vs t at n=7 (simulation seeded from campaign rep distributions) ==
+populations: 34, mean within-cell log-std 0.1669
+n=7 per draw; truth = population mean (n>=7 reps):
+  95% t-interval on logs:          coverage 0.916  mean width 0.2787
+  percentile bootstrap (B=1000):   coverage 0.872  mean width 0.1983
+  paired n=7 power at true +5% effect (diff-std 0.1309): 0.131
+  one-sided: 0.129
+
+== A4 Wald SPRT expected-sample-number, E-CH2 parameters ==
+  sigma=0.020: E[N|H1]≈0.8 pulls, E[N|H0]≈0.9 pulls, fixed-80%-power n≈2.4 pulls
+  sigma=0.050: E[N|H1]≈5.0 pulls, E[N|H0]≈5.6 pulls, fixed-80%-power n≈14.9 pulls
+  sigma=0.075: E[N|H1]≈11.3 pulls, E[N|H0]≈12.6 pulls, fixed-80%-power n≈33.5 pulls
+  sigma=0.100: E[N|H1]≈20.1 pulls, E[N|H0]≈22.4 pulls, fixed-80%-power n≈59.6 pulls
+
+== A5 drift autocorrelation from e_ch2 anchor series ==
+anchor measurements: 79; median 114.8 ns; swing band min 88.3 max 158.7 (1.80x)
+lag-1 autocorr of consecutive anchor measurements (pooled, cross-session): 0.38
+  e_ch2_trace.csv: n=19 lag1-ac 0.05 within-session range 0.86-1.29 of mean
+  e_ch2_trace_stress.csv: n=15 lag1-ac 0.39 within-session range 0.88-1.17 of mean
+  e_ch2_trace_s2b.csv: n=22 lag1-ac 0.05 within-session range 0.83-1.26 of mean
