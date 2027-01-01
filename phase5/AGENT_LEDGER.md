@@ -130,3 +130,4 @@ Phase 6 wave-1 progress (completion notifications): d6-algo1, d5-compiler1, d8-o
 
 14 launched: d1-front2..d12-alt2 (12 divisions, worker 2/6 each), c1-comp (4-arm layout×SIMD×batch ladder on KV/BFS), c5-comp (composed portfolio under the 3 measured composition laws).
 Statuses updated on completion notifications only.
+Phase 6 wave-1 FINAL: 16/16 COMPLETED (last: cd3 -> phase6/f9c_crossdomain.md). db-merge1 merged 69 entries into phase6/NOVELTY_DB.md. Wave 2 launched (14: d1-front2..d12-alt2, c1-comp, c5-comp); completions so far: c5-comp, c1-comp, d9-hist2, d6-algo2, d10-xdom2, d4-semi2, d7-data2. Awaiting: d1-front2, d2-exec2, d3-mem2, d5-compiler2, d8-os2, d9-hist2(done), d11-auto2, d12-alt2.
