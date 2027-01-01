@@ -66,7 +66,7 @@ int main(void) {
     int *perm = next; // reuse buffer
     for (int i = 0; i < N; i++) perm[i] = i;
     for (int i = N - 1; i > 0; i--) {
-        int j = (int)(xorshift() % (unsigned)(i + 1));
+        int j = (int)(xorshift() % (unsigned)i); /* SATTOLO: j in [0,i-1] -> single cycle, no self-cache (rho audit, phase5) */
         int t = perm[i]; perm[i] = perm[j]; perm[j] = t;
     }
 

@@ -32,12 +32,12 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
 
 | ID | Recovers | Launched | Status | Output |
 |---|---|---|---|---|
-| f1a-r2 | W1-F1a | LAUNCHED (Phase 5B) | RUNNING | phase5/f1a_frontend.md |
-| f3a-r2 | W1-F3a | LAUNCHED (Phase 5B) | RUNNING | phase5/f3a_memory.md |
-| f4a-r2 | W1-F4a | LAUNCHED (Phase 5B) | RUNNING | phase5/f4a_execution.md |
-| f9a-r2 | W1-F9a | LAUNCHED (Phase 5B) | RUNNING | phase5/f9a_crossdomain.md |
-| f10a-r2 | W1-F10a | LAUNCHED (Phase 5B) | RUNNING | phase5/f10a_historical.md |
-| s1-r2 | W1-S1 | LAUNCHED (Phase 5B) | RUNNING | phase5/s1_patents.md |
+| f1a-r2 | W1-F1a | LAUNCHED (Phase 5B) | COMPLETED | phase5/f1a_frontend.md |
+| f3a-r2 | W1-F3a | LAUNCHED (Phase 5B) | COMPLETED | phase5/f3a_memory.md |
+| f4a-r2 | W1-F4a | LAUNCHED (Phase 5B) | FAILED (plan limit) | phase5/f4a_execution.md |
+| f9a-r2 | W1-F9a | LAUNCHED (Phase 5B) | FAILED (plan limit) | phase5/f9a_crossdomain.md |
+| f10a-r2 | W1-F10a | LAUNCHED (Phase 5B) | FAILED (plan limit) | phase5/f10a_historical.md |
+| s1-r2 | W1-S1 | LAUNCHED (Phase 5B) | FAILED (plan limit) | phase5/s1_patents.md |
 
 ## Wave 2 (12 "b" specialists + 4 red-team/replication)
 
@@ -110,7 +110,11 @@ Statuses: LAUNCHED → COMPLETED / FAILED / INTERRUPTED.
   `f1a-r2`, `f3a-r2`, `f4a-r2`, `f9a-r2`, `f10a-r2`, `s1-r2` (attempt-2 IDs; the
   original names are permanently reserved). Original 6 wave-1 rows stay FAILED
   (they are the historical record); these attempt-2 rows are the live ones.
-- **Wave 2: all 16 launched** (12 "b" specialists + r1–r4 red teams).
+- **Wave 2: all 16 launched; 1 COMPLETED (r4 — statistics audit, delivered the
+  full paired-Welch verdict table), 15 FAILED** on the *Vibe plan* monthly usage
+  limit ("resets 2027-01-01; enable pay-as-you-go"). Waves 3–4 cannot launch.
+- f1a-r2 and f3a-r2 recoveries COMPLETED (reports in phase5/); f4a-r2, f9a-r2,
+  f10a-r2, s1-r2 FAILED on the same plan limit.
 - Launched so far: 38 distinct workers (16 + 6 recoveries + 16). Waves 3–4
   (32) launch after Wave 2 reports, bounded by capacity.
 - Statuses update only on actual completion notifications. Nothing fabricated.

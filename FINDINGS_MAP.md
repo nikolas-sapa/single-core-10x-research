@@ -31,6 +31,7 @@ what didn't run, what's left. Dated; git history is the provenance.*
 - **DiAG (ASPLOS 2021): dataflow with mapping solved in hardware ≈1.18×** on general code → the frontier is graph-ILP/algorithms, not mapping machinery. [ACADEMIC, baseline audited fair]
 - **Elbrus E2K deferred-fault speculation ships today** (in-order wide core + speculation bits + commit-time fault resolution) — the ISA affordance our compiler track needs. [PROVEN-shipped]
 - **ρ-cycle benchmark trap:** random-mapping pointer chases self-cache after ~√N hops; published latency numbers can be wrong by ~50×. [MEASURED, methodological]
+- **Retro-audit applied to OUR OWN benchmarks (Phase 5B):** Fisher–Yates permutations carry the trap (~32–50% revisits); after the Sattolo fix the layout result *strengthens* to ~5.2× and batch recovery to ~13.7× — our chain latencies were under-stated, now corrected at the source. [MEASURED, `phase5/audit_rho.md`]
 
 ### WEAK (single-source, regime-limited, or author-reported only)
 
@@ -48,11 +49,13 @@ what didn't run, what's left. Dated; git history is the provenance.*
 
 ### PENDING / NOT YET RUN
 
-- **E3.0/E3.1** (dataflow-coverage census + graph-ILP ceiling): LLVM 23.1.8 + MLIR now installed; Polygeist build + census next.
+- **E3.0/E3.1** (dataflow-coverage census + graph-ILP ceiling): LLVM 23.1.8 + MLIR installed; Polygeist build + census next.
+- **External retro-audit of cited published latencies** (7-cpu, IMPICA, AMU baselines) — our own benchmarks are done (Sattolo-corrected).
 - **EV-2** (kperf PMU cycle accounting): settles mechanisms by measurement.
 - **X3** (paired-Welch statistics over all raw data): retires medians-only.
 - **F3** (GraphBLAS vs hand-tuned CSR): decides the representation-switch class.
 - **E2f-falsifier** (ODeSSy/UJOpt on our kernels): 1-day tests.
+- **Swarm recovery status:** wave-1 recoveries 2/6 done (f1a-r2, f3a-r2); wave-2 1/16 done (r4 stats audit); everything else FAILED on the Vibe plan monthly limit (resets 2027-01-01; pay-as-you-go lifts it). Ledger and assignments ready for relaunch.
 - **E9'** (speculative dependent-load issue / Ravenel HPCA'25 + speculative VA→PA): the serial-chain hardware endgame.
 - **Retro-audit** of cited latency measurements against the ρ-cycle trap.
 

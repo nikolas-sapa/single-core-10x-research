@@ -46,17 +46,19 @@ e2d2 = parse_csv("x" and p3 / "e2d_run2.txt")
 # e2d S1: chase dep vs batch16, keyed by (run, table_mb)
 s1 = {}  # (mb) -> (dep[r1,r2], batch[r1,r2])
 for run_id, rows in ((1, e2d1), (2, e2d2)):
-    for variant, mb, ms in rows:
+    for row in rows:
+        if len(row) != 3:
+            continue
+        variant, mb, ms = row
         if variant in ("dep", "batch16"):
             s1.setdefault((mb, variant), []).append(float(ms))
 
-# e2d S2 hashjoin: 2 runs
-s2 = {"naive": [], "batch16": [], "pf": []}
+# e2d S2 hashjoin: 2 runs (only 2-field rows; S1 rows have 3 fields and must
+# not leak their table-size column into the timing lists)
+s2 = {"naive": [], "batch16": [], "batch16+pf": []}
 for rows in (e2d1, e2d2):
     for parts in rows:
-        if parts[0] == "variant":
-            continue
-        if parts[0] in s2:
+        if len(parts) == 2 and parts[0] in s2:
             s2[parts[0]].append(float(parts[1]))
 
 # e2d S3 bfs: 6 interleaved pairs (3 per run)
@@ -181,8 +183,8 @@ def paired(a, b):
 
 def welch(a, b):
     """two-sample Welch on logs; speedup = geomean(a)/geomean(b)."""
-    la, lb = [math.log(x) for x in a], [math.log(x) for y0 in [] for y0 in [0]] and [math.log(x) for x in b]
-    la = [math.log(x) for x in a]; lb = [math.log(x) for x in b]
+    la = [math.log(x) for x in a]
+    lb = [math.log(x) for x in b]
     na, nb = len(la), len(lb)
     ma, mb = mean(la), mean(lb)
     va, vb = var(la), var(lb)
@@ -223,8 +225,8 @@ for mb in ("1", "4", "16"):
            "n=2: paired CI brutal by construction"))
 P(show("E2d-S2 hashjoin batch16/naive (p3)", s2["naive"], s2["batch16"],
        "1.55x", "phase-3-only; D8 session below"))
-P(show("E2d-S2 +pf on batch16 (p3)", s2["batch16"], s2["pf"],
-       "~1.0 (prefetch weak on batch)", "sign flips across runs"))
+P(show("E2d-S2 +prefetch on batch16 (p3)", s2["batch16"], s2["batch16+pf"],
+       "~1.0 (prefetch weak on batch)", "sign flips across runs; n=2"))
 P(show("S3 bfs prefetch (p3, 6 interleaved pairs)",
        s3_n, s3_pf, "1.17x", "the 'most at-risk' number"))
 P(show("E2f chain vs batch16 (p3 only)", p3ef["chain"], p3ef["chain_batch16"],
@@ -284,23 +286,13 @@ print()
 print("=" * 118)
 print("D7 exp1 (layout x SIMD) — 3 runs x 3 reps, paired by (run,rep), sinks exact")
 print("=" * 118)
-e1 = parse_d7("exp1")
-e2 = parse_d7("exp2")
-for a, b, claim in [
-    ("chain_scalar", "contig_simd", "layout alone ~5-6x (D7 '3.7-6x' class)"),
-    ("chain_scalar", "contig_simd_batch", "best combined"),
-    ("chain_scalar", "chain_simd4", "SIMD alone on chain"),
-    ("chain_scalar", "chain_lock4", "lock4 on chain"),
-    ("contig_scalar", "contig_simd", "SIMD on top of layout"),
-    ("contig_simd", "contig_simd_batch", "batching on top (weak?)"),
-]:
-    a_v, b_v = pairs_by_rep(e1) if False else pairs_by_rep(e1)  # placeholder
-    a_v, b_v = pairs_by_rep(e1)
-
 print()
 print("=" * 118)
 print("D7 exp2 (batch x compression) — paired by (run,rep), sinks exact")
 print("=" * 118)
+
+e1 = parse_d7("exp1")
+e2 = parse_d7("exp2")
 
 def pairs_by_rep(data, aname, bname):
     a, b = [], []

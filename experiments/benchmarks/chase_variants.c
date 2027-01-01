@@ -60,7 +60,7 @@ int main(void) {
     int starts[64];
     for (int i = 0; i < N; i++) perm[i] = i;
     for (int i = N - 1; i > 0; i--) {
-        int j = (int)(xs() % (unsigned)(i + 1));
+        int j = (int)(xs() % (unsigned)i); /* SATTOLO fix */
         int t = perm[i]; perm[i] = perm[j]; perm[j] = t;
     }
     for (int i = 0; i < 64; i++) starts[i] = (int)(xs() & (N - 1));
