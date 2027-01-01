@@ -1,0 +1,17 @@
+layout,variant,n_reps,wall_nsph_min,wall_nsph_median,cpu_nsph_min,cpu_nsph_median,cpu_nsph_max,cpu_nsph_stdev,sink_unique_count
+rand,serial1,28,99.26,101.94,99.26,101.94,118.89,7.07,1
+rand,batch16,28,8.54,8.94,8.54,8.94,9.93,0.47,1
+rand,batch32,28,4.99,5.30,4.99,5.30,5.84,0.26,1
+blk32m,serial1,28,46.42,54.27,46.42,54.27,67.16,5.00,1
+blk32m,batch16,28,8.57,8.73,8.57,8.73,12.55,0.74,1
+blk32m,batch32,28,4.96,5.13,4.96,5.13,5.59,0.13,1
+blk2m,serial1,28,5.03,6.07,5.03,6.07,8.08,0.93,1
+blk2m,batch16,28,6.95,7.36,6.95,7.36,9.30,0.64,1
+blk2m,batch32,28,4.29,4.41,4.29,4.41,5.46,0.26,1
+# derived (cpu ns/hop; poolmin = pooled min over 28 reps; pasmed = per-pass median ratios)
+# rand: batch16x=11.40 batch32x=19.23 (medians)
+# blk32m: batch16x=6.22 batch32x=10.58 (medians)
+# blk2m: batch16x=0.82 batch32x=1.38 (medians)
+# layout gain on serial:   rand/blk32m=1.88 rand/blk2m=16.79 (medians)
+# layout gain on batch16:  rand/blk32m=1.02 rand/blk2m=1.21 (medians)
+# layout gain on batch32:  rand/blk32m=1.03 rand/blk2m=1.20 (medians)
