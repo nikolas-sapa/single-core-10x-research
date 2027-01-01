@@ -108,3 +108,46 @@ Every number above traces to a committed raw CSV or a cited primary source in
 the per-worker reports; the 323-entry DB carries evidence labels, deconfliction
 appendices, and ~90 dropped-thread records. Phase 1–5 content is preserved
 untouched; amendments are dated and attributed.
+
+---
+
+## ADDENDUM (wave 5, same day) — the three ranked falsifiers ran
+
+1. **IMV falsifier (e-imv): REJECTED.** Prefetch × SIMD-probing at 32 MB
+   composes at 0.93–0.95 (the Law-2 signature), 10 configs, 2 independent
+   runs, sink-verified. Law-2's exception list remains empty at this design
+   point.
+2. **Work-deletion census (e-wdcensus): F9D-05 gate PASSES conditionally.**
+   The share is bimodal — ≈0% for dense-numeric suites (T1-only there),
+   structurally ~100% of hot loops probe-shaped in the data-structure/search
+   lane (hash join, JSON parsing). F9D enters the portfolio as a
+   workload-predicated entry (third such predicate alongside D10-05, F9A-2).
+3. **Champ-5 (e-champ): VALIDATED with a caveat.** The UCB1 bandit found the
+   exhaustive optimum (k=32, d=64; 0.5% agreement) using 39% of the exhaustive
+   budget — automated combination-space search works. The binding cost is
+   environmental drift (all 5 sessions aborted on the 10% guard; code-identical
+   cells spread 15.5%), now measured with mitigations staged. **One candidate
+   Law-2 exception flagged:** one-hop successor-prefetch composes with
+   batching monotonically in k (+35% at k=32, replicated 5×, Welch-significant,
+   iso-in-flight contour violation) — CANDIDATE status pending an independent
+   falsifier; not yet bookable.
+4. **Protocol findings (d8-os5):** utility QoS ≈1.005× idle (our pinned
+   numbers stand) but 20–100× under load; no true affinity exists on Apple
+   Silicon; the uncore clock is an uncontrolled frequency axis. CPU-time
+   primary is now required under load.
+5. **Canon closures (d6-algo5, d9-hist5, d2-exec5):** BFS/sort/scan/grep
+   standard algorithms closed; async/wave-pipelining/TTA lanes saturated at
+   ~1.0×; the Soviet/Japanese seams mined to exhaustion — two independent
+   hardware validations of the batch/staging topology (NEC SX ADB, Hitachi
+   PVP) and one live in-order-regime lever (PVP 1.1–1.3× MODEL).
+6. **New mechanism classes (wave 5):** bytecode-dispatch front-end co-design
+   (+3.2% IPC CPython), predictor-warming recovery for short-lived processes
+   (+43%, Ignite MICRO'23), profile inference (+30% on the PGO class),
+   bit-slice LUT elimination (1.5–3× on table-bound paths), scatter-add
+   privatization (2–3×), eDRAM LLC (1.1–1.4×, no X3D tax), pulse-superopt
+   (verified wins over production libraries).
+
+**Revised open list:** (1) independent falsifier for the candidate Law-2
+exception (successor-prefetch × batch); (2) E3.0b time-weighted census;
+(3) CD-EDGE stage-1 abort-overhead probe; (4) EV-2 PMU (environment-blocked);
+(5) merge wave-5 into the DB (running).
