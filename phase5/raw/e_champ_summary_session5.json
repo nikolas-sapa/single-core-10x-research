@@ -1,0 +1,333 @@
+{
+ "machine": "Apple M3 (T8122), macOS 27.0.1, clang -O2, taskpolicy -c utility",
+ "harness": "experiments/benchmarks/e_champ.c  N=2^24 HOPS=2^21 Sattolo single-cycle",
+ "mission": "phase-6 ranked item 6 (e-champ): smallest automated combination-space search",
+ "perm_checksum": 140737479966720,
+ "seed": 20270101,
+ "budget": 200,
+ "reps_per_pull": 5,
+ "guard_every": 20,
+ "drift_abort": 0.1,
+ "n_cells": 36,
+ "started_utc": "2027-01-01T08:39:57+00:00",
+ "result": {
+  "champion_cell": "k32xd8",
+  "champion_bandit_mean_ns": 3.46,
+  "exhaustive_argmin_cell": "k32xd8",
+  "exhaustive_argmin_ns": 3.22,
+  "bandit_found_exhaustive_argmin_cell": true,
+  "bandit_in_best_region": true,
+  "best_region_by_exhaustive": "k=32, d>0",
+  "dependent_k1d0_ns_per_hop": 113.82,
+  "speedup_champion_vs_dependent_exhaustive": 35.347826086956516,
+  "first_pull_measuring_exhaustive_argmin": 13,
+  "stable_incumbent_at_opt_from_pull": null,
+  "bandit_pulls": 41,
+  "guard_pulls": 1,
+  "total_measurements_incl_exhaustive": 77,
+  "aborted": "drift 26.7% > 10% on incumbent (32, 64) at pull 41",
+  "guards": [
+   {
+    "pull": 41,
+    "cell": [
+     32,
+     64
+    ],
+    "stored_ns": 3.37,
+    "fresh_ns": 4.27,
+    "drift": 0.2670623145400592
+   }
+  ]
+ },
+ "per_cell": [
+  {
+   "cell": "k1xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 113.82,
+   "bandit_med_ns": 113.82,
+   "exhaustive_med_ns": 82.25,
+   "speedup_vs_dependent": 1.3838297872340424
+  },
+  {
+   "cell": "k1xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 82.89,
+   "bandit_med_ns": 82.89,
+   "exhaustive_med_ns": 78.13,
+   "speedup_vs_dependent": 1.4568027646230641
+  },
+  {
+   "cell": "k1xd8",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 79.51,
+   "bandit_med_ns": 79.51,
+   "exhaustive_med_ns": 82.68,
+   "speedup_vs_dependent": 1.3766328011611029
+  },
+  {
+   "cell": "k1xd16",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 75.58,
+   "bandit_med_ns": 75.58,
+   "exhaustive_med_ns": 78.58,
+   "speedup_vs_dependent": 1.4484601679816747
+  },
+  {
+   "cell": "k1xd32",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 80.66,
+   "bandit_med_ns": 80.66,
+   "exhaustive_med_ns": 83.93,
+   "speedup_vs_dependent": 1.3561301084236863
+  },
+  {
+   "cell": "k1xd64",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 79.72,
+   "bandit_med_ns": 79.72,
+   "exhaustive_med_ns": 80.09,
+   "speedup_vs_dependent": 1.4211512048944936
+  },
+  {
+   "cell": "k2xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 54.88,
+   "bandit_med_ns": 54.88,
+   "exhaustive_med_ns": 56.06,
+   "speedup_vs_dependent": 2.0303246521584013
+  },
+  {
+   "cell": "k2xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 44.09,
+   "bandit_med_ns": 44.09,
+   "exhaustive_med_ns": 42.94,
+   "speedup_vs_dependent": 2.6506753609687936
+  },
+  {
+   "cell": "k2xd8",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 46.7,
+   "bandit_med_ns": 46.7,
+   "exhaustive_med_ns": 42.26,
+   "speedup_vs_dependent": 2.6933270231897777
+  },
+  {
+   "cell": "k2xd16",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 43.12,
+   "bandit_med_ns": 43.12,
+   "exhaustive_med_ns": 43.18,
+   "speedup_vs_dependent": 2.635942566002779
+  },
+  {
+   "cell": "k2xd32",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 43.01,
+   "bandit_med_ns": 43.01,
+   "exhaustive_med_ns": 42.89,
+   "speedup_vs_dependent": 2.653765446491023
+  },
+  {
+   "cell": "k2xd64",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 51.2,
+   "bandit_med_ns": 51.2,
+   "exhaustive_med_ns": 43.74,
+   "speedup_vs_dependent": 2.6021947873799722
+  },
+  {
+   "cell": "k4xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 25.94,
+   "bandit_med_ns": 25.94,
+   "exhaustive_med_ns": 26.2,
+   "speedup_vs_dependent": 4.344274809160305
+  },
+  {
+   "cell": "k4xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 21.98,
+   "bandit_med_ns": 21.98,
+   "exhaustive_med_ns": 22.94,
+   "speedup_vs_dependent": 4.961639058413251
+  },
+  {
+   "cell": "k4xd8",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 24.13,
+   "bandit_med_ns": 24.13,
+   "exhaustive_med_ns": 22.98,
+   "speedup_vs_dependent": 4.953002610966057
+  },
+  {
+   "cell": "k4xd16",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 27.24,
+   "bandit_med_ns": 27.24,
+   "exhaustive_med_ns": 21.97,
+   "speedup_vs_dependent": 5.180700955848885
+  },
+  {
+   "cell": "k4xd32",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 25.66,
+   "bandit_med_ns": 25.66,
+   "exhaustive_med_ns": 21.94,
+   "speedup_vs_dependent": 5.18778486782133
+  },
+  {
+   "cell": "k4xd64",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 21.67,
+   "bandit_med_ns": 21.67,
+   "exhaustive_med_ns": 22.05,
+   "speedup_vs_dependent": 5.161904761904761
+  },
+  {
+   "cell": "k8xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 14.89,
+   "bandit_med_ns": 14.89,
+   "exhaustive_med_ns": 14.68,
+   "speedup_vs_dependent": 7.753405994550408
+  },
+  {
+   "cell": "k8xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 11.11,
+   "bandit_med_ns": 11.11,
+   "exhaustive_med_ns": 13.06,
+   "speedup_vs_dependent": 8.715160796324655
+  },
+  {
+   "cell": "k8xd8",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 11.53,
+   "bandit_med_ns": 11.53,
+   "exhaustive_med_ns": 12.06,
+   "speedup_vs_dependent": 9.43781094527363
+  },
+  {
+   "cell": "k8xd16",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 12.34,
+   "bandit_med_ns": 12.34,
+   "exhaustive_med_ns": 11.89,
+   "speedup_vs_dependent": 9.572750210260722
+  },
+  {
+   "cell": "k8xd32",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 11.72,
+   "bandit_med_ns": 11.72,
+   "exhaustive_med_ns": 12.68,
+   "speedup_vs_dependent": 8.976340694006309
+  },
+  {
+   "cell": "k8xd64",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 12.49,
+   "bandit_med_ns": 12.49,
+   "exhaustive_med_ns": 11.85,
+   "speedup_vs_dependent": 9.60506329113924
+  },
+  {
+   "cell": "k16xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 8.15,
+   "bandit_med_ns": 8.15,
+   "exhaustive_med_ns": 8.32,
+   "speedup_vs_dependent": 13.68028846153846
+  },
+  {
+   "cell": "k16xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 6.32,
+   "bandit_med_ns": 6.32,
+   "exhaustive_med_ns": 6.64,
+   "speedup_vs_dependent": 17.14156626506024
+  },
+  {
+   "cell": "k16xd8",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 12.34,
+   "bandit_med_ns": 12.34,
+   "exhaustive_med_ns": 6.63,
+   "speedup_vs_dependent": 17.167420814479637
+  },
+  {
+   "cell": "k16xd16",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 6.37,
+   "bandit_med_ns": 6.37,
+   "exhaustive_med_ns": 6.42,
+   "speedup_vs_dependent": 17.72897196261682
+  },
+  {
+   "cell": "k16xd32",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 6.11,
+   "bandit_med_ns": 6.11,
+   "exhaustive_med_ns": 6.06,
+   "speedup_vs_dependent": 18.782178217821784
+  },
+  {
+   "cell": "k16xd64",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 6.26,
+   "bandit_med_ns": 6.26,
+   "exhaustive_med_ns": 8.15,
+   "speedup_vs_dependent": 13.96564417177914
+  },
+  {
+   "cell": "k32xd0",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 4.43,
+   "bandit_med_ns": 4.43,
+   "exhaustive_med_ns": 4.85,
+   "speedup_vs_dependent": 23.468041237113404
+  },
+  {
+   "cell": "k32xd4",
+   "bandit_pulls": 1,
+   "bandit_mean_ns": 4.51,
+   "bandit_med_ns": 4.51,
+   "exhaustive_med_ns": 3.37,
+   "speedup_vs_dependent": 33.77448071216617
+  },
+  {
+   "cell": "k32xd8",
+   "bandit_pulls": 2,
+   "bandit_mean_ns": 3.46,
+   "bandit_med_ns": 3.46,
+   "exhaustive_med_ns": 3.22,
+   "speedup_vs_dependent": 35.347826086956516
+  },
+  {
+   "cell": "k32xd16",
+   "bandit_pulls": 2,
+   "bandit_mean_ns": 3.7,
+   "bandit_med_ns": 3.7,
+   "exhaustive_med_ns": 3.4,
+   "speedup_vs_dependent": 33.476470588235294
+  },
+  {
+   "cell": "k32xd32",
+   "bandit_pulls": 2,
+   "bandit_mean_ns": 3.875,
+   "bandit_med_ns": 3.875,
+   "exhaustive_med_ns": 3.45,
+   "speedup_vs_dependent": 32.99130434782608
+  },
+  {
+   "cell": "k32xd64",
+   "bandit_pulls": 3,
+   "bandit_mean_ns": 3.67,
+   "bandit_med_ns": 3.41,
+   "exhaustive_med_ns": 3.3,
+   "speedup_vs_dependent": 34.49090909090909
+  }
+ ],
+ "finished_utc": "2027-01-01T08:39:57+00:00"
+}
