@@ -1,0 +1,17 @@
+run,arm,cache,median_cpu_ms,mean_cpu_ms,min_cpu_ms,iqr_pct
+quiet32_primary,A_oa_scalar,warm,17.961,17.833,16.764,6.7
+quiet32_primary,A_oa_scalar,cold,17.848,17.756,16.786,5.7
+quiet32_primary,B_portfolio_csr_simd_batch16,warm,22.242,22.328,20.780,10.4
+quiet32_primary,B_portfolio_csr_simd_batch16,cold,21.903,23.316,21.484,7.3
+quiet32_primary,C_portfolio_plus_ph_direct,warm,4.011,4.125,3.714,12.2
+quiet32_primary,C_portfolio_plus_ph_direct,cold,3.748,3.697,3.120,15.7
+quiet32_primary,D_ph_plus_batch32_pf,warm,4.138,4.649,3.377,35.6
+quiet32_primary,D_ph_plus_batch32_pf,cold,6.331,7.057,5.980,33.0
+dram256_control,A_oa_scalar,warm,9.171,9.281,8.918,5.1
+dram256_control,A_oa_scalar,cold,9.055,9.369,8.895,1.9
+dram256_control,B_portfolio_csr_simd_batch16,warm,24.467,24.466,24.070,1.9
+dram256_control,B_portfolio_csr_simd_batch16,cold,24.082,24.501,23.828,4.2
+dram256_control,C_portfolio_plus_ph_direct,warm,3.814,3.793,3.645,4.6
+dram256_control,C_portfolio_plus_ph_direct,cold,3.799,3.770,3.639,5.8
+dram256_control,D_ph_plus_batch32_pf,warm,6.296,6.348,6.213,2.6
+dram256_control,D_ph_plus_batch32_pf,cold,6.504,6.548,6.339,5.0

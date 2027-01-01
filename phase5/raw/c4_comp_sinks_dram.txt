@@ -1,0 +1,23 @@
+build costs ms (untimed in reps): OA 433.6 | CSR 554.4 | PH 268.0
+config: build side 33554432 keys (256 MB SoA), domain 2^26 (PH table 256 MB), probes 1048576, DRAM control (256MB-class)
+SINKS OK sum=694884856562776 hits=262144/1048576 (all 4 arms identical)
+
+warm paired per-rep ratios (geomean [min,max]):
+  A/B portfolio-over-fair (A_oa_scalar/B_portfolio_csr_simd_batch16): 0.379 [0.367,0.398]
+  B/C ph-marginal-on-portfolio (B_portfolio_csr_simd_batch16/C_portfolio_plus_ph_direct): 6.453 [6.321,6.604]
+  C/D batch-on-ph-subsumption (C_portfolio_plus_ph_direct/D_ph_plus_batch32_pf): 0.597 [0.546,0.626]
+  A/C total (A_oa_scalar/C_portfolio_plus_ph_direct): 2.447 [2.341,2.590]
+  B/D ph-marginal-on-full-portfolio (B_portfolio_csr_simd_batch16/D_ph_plus_batch32_pf): 3.855 [3.607,3.984]
+  A/D total-on-full-portfolio (A_oa_scalar/D_ph_plus_batch32_pf): 1.462 [1.368,1.548]
+
+cold paired per-rep ratios (geomean [min,max]):
+  A/B portfolio-over-fair (A_oa_scalar/B_portfolio_csr_simd_batch16): 0.381 [0.363,0.444]
+  B/C ph-marginal-on-portfolio (B_portfolio_csr_simd_batch16/C_portfolio_plus_ph_direct): 6.498 [6.277,7.099]
+  C/D batch-on-ph-subsumption (C_portfolio_plus_ph_direct/D_ph_plus_batch32_pf): 0.576 [0.558,0.602]
+  A/C total (A_oa_scalar/C_portfolio_plus_ph_direct): 2.477 [2.305,3.153]
+  B/D ph-marginal-on-full-portfolio (B_portfolio_csr_simd_batch16/D_ph_plus_batch32_pf): 3.742 [3.539,3.972]
+  A/D total-on-full-portfolio (A_oa_scalar/D_ph_plus_batch32_pf): 1.426 [1.286,1.764]
+median cpu_ms A_oa_scalar: warm 9.17 cold 9.05
+median cpu_ms B_portfolio_csr_simd_batch16: warm 24.47 cold 24.08
+median cpu_ms C_portfolio_plus_ph_direct: warm 3.81 cold 3.80
+median cpu_ms D_ph_plus_batch32_pf: warm 6.30 cold 6.50
