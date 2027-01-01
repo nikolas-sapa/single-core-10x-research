@@ -14,6 +14,7 @@ what didn't run, what's left. Dated; git history is the provenance.*
 | 3 | 5-agent evidence campaign: struck the 12.8× compressed-execution pillar, corrected AMU's regime, measured layout/batch on real workloads | `phase3/SYNTHESIS.md`, `phase3/lane_*.md`, E2d/E2f + raw data |
 | 4 | 8-division breakthrough hunt: ~20 new techniques, interaction graph, 3 measured composition laws, ρ-cycle trap discovered | `phase4/SYNTHESIS.md`, `phase4/NOVELTY_DB.md`, `interaction_graph.json`, `exp_d7/` |
 | 5 | 64-worker swarm (10/64 completed — API spending limit killed the rest, resets 2027-01-01); wave-1 novelty DB (2,422 lines); measured X1/X2 | `phase5/AGENT_LEDGER.md`, `phase5/NOVELTY_DB.md`, `phase5/EXPERIMENTS.md` |
+| 6 | 58-worker + 2-editor discovery swarm (4 waves, all completed); 323-entry DB; 5 measured experiments; E3.0 census (dataflow closed); rt-c5 fair-baseline amendment; 4 new composition laws | `phase6/SYNTHESIS.md`, `phase6/NOVELTY_DB.md`, `phase5/raw/c*_*.csv`, `phase6/e30_census.md` |
 
 ## 2. The findings, graded
 
