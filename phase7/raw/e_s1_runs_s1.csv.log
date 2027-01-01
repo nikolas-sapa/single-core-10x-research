@@ -883,3 +883,4 @@ arm=A batch=1000000 rep=0 cpu_ms=3423.28 reps=1
 GATE FAIL s1 b1000000 rep0 try1 nsink=1 wallcpu_viol=2 load=3.05
 arm=A batch=1000000 rep=0 cpu_ms=3071.86 reps=1
 arm=B batch=1000000 rep=0 cpu_ms=16167.06 reps=1
+arm=C batch=1000000 rep=0 cpu_ms=21364.39 reps=1
