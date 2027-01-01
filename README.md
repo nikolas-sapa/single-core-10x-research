@@ -1,8 +1,10 @@
 # Research: Achieving 10× Single-Core CPU Performance
 
-> **New here?** Read [`FINDINGS_MAP.md`](FINDINGS_MAP.md) — everything found so
-> far, graded strong/weak/pending, plus the unfinished-worker relaunch queue and
-> the honest map of what's left.
+> **Start here:** [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) — the 5-minute version:
+> the five strongest verified results, the methodology, and the honest limitations.
+>
+> **Then:** [`FINDINGS_MAP.md`](FINDINGS_MAP.md) — every finding, graded, and
+> [`phase6/SYNTHESIS.md`](phase6/SYNTHESIS.md) — the full argument.
 
 > **Origin:** This research campaign started from [this post](https://x.com/AniC_dev/status/2136991992500687068)
 > by [@AniC_dev](https://x.com/AniC_dev) on X.
@@ -11,8 +13,19 @@ An exhaustive, evidence-driven investigation into every technically plausible wa
 achieve a 10× improvement in single-core CPU performance, relative to a defined
 reference processor.
 
-**Status: research in progress.** Every quantitative claim in this repository is
-labelled with an evidence class:
+**Status: Phase 6 complete — discovery saturated, all 12 research divisions closed.**
+131 research-worker runs across 6 waves; 446-entry novelty database; 10 measured
+experiments with fail-closed correctness verification; 7 measured composition laws;
+every claim labeled with an evidence class; every headline result red-teamed, with
+the corrections published.
+
+**The honest answer:** 2–5× on general-purpose workloads against *fair* baselines.
+10×+ is real but regime-specific (serial pointer-chase latency 27×; representation-broken
+baselines up to 5,300×; superlinear work-deletion 4.3–6.5× and rising with structure).
+The remaining path to a general 10× is an explicit queue of designed-but-unrun
+falsifiers — see `phase6/SYNTHESIS.md` (Addendum 4) and `phase6/hypergraph/composition_model_v2.py`.
+
+Every quantitative claim in this repository is labelled with an evidence class:
 
 | Label | Meaning |
 |---|---|
@@ -40,6 +53,15 @@ citation; where numbers come from this project's models they are reproducible fr
 
 ## Repository layout
 
+    EXECUTIVE_SUMMARY.md        Start here: results, methodology, limitations
+    FINDINGS_MAP.md             All findings, graded, with the honest map
+    phase2/ ... phase6/         Six research phases (reports, databases, syntheses)
+    phase6/NOVELTY_DB.md        446-entry novelty database with evidence labels
+    phase6/hypergraph/          Interaction hypergraph v2 + executable composition model
+    phase5/AGENT_LEDGER.md      Truthful ledger of all 131 agent runs
+    phase5/SEARCH_LOG.md        Search methodology + saturation evidence
+    phase5/FAILED_APPROACHES.md Consolidated negative-results index
+    phase5/raw/, phase5/raw/    Raw measurement data (CSV) for every experiment
     performance_baseline.md     Reference CPU, workloads, target definition
     research_objectives.md      Formal objectives and success criteria
     research_methodology.md     How the research was conducted; quality rules
