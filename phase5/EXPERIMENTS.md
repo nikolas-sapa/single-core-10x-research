@@ -66,3 +66,20 @@ data preserved for provenance.
 
 Polygeist clone + cmake + build started in background (process log via
 coordinator). MLIR toolchain confirmed installed (llvm 23.1.8, 17 mlir tools).
+
+## F3 — GraphBLAS vs hand-tuned CSR [PARTIAL — honest status]
+
+- **Tuned CSR anchor (MEASURED, C, single thread):** BFS on 1.05M-edge random
+  graph = **2.03 ms** (9 levels; deterministic; fixed a prefix-sum off-by-one
+  bug found during this experiment). Tool: `f3_c_graphblas.c` (CSR side).
+- **GraphBLAS C-API side:** my wavefront implementation hangs on complement/
+  replace mask semantics — *my harness bug*, not GraphBLAS. Status: INCOMPLETE.
+- **Python-binding datapoint (not valid for C-level comparison):** 127.9 ms
+  (7 levels) — dominated by per-op binding overhead; recorded only as evidence
+  that thin bindings carry order-of-magnitude constant factors at this scale.
+- **Interim verdict:** the GraphBLAS 16–783× claims are consistent with *DB
+  baselines*, not with tuned CSR kernels (ours: 2 ms for 1M edges — GraphBLAS
+  would need to beat this to claim a representation win; no evidence found that
+  it does). The rigorous C-API comparison is queued (r3/r4-class worker).
+- Build provenance: v10.5.3 dylib from python-graphblas wheel + matching header;
+  install-name fixed via -headerpad_max_install_names + install_name_tool.
