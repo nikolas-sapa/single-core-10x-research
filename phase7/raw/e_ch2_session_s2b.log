@@ -1,0 +1,102 @@
+pre-registered thresholds written to /Users/nikolassapalidis/single-core-10x-research/phase7/raw/e_ch2_sprt_params.json (before any measurement)
+== champ5b: SPRT + anchor-relative Champ-5 (E-CH2, phase 7) ==
+verify gate PASS: single-cycle OK, 12/12 oracle sink checks, checksum=140737479966720
+[bandit] cold start: 36 cells, budget 200 pulls, 2 timed reps/cell pull, anchor every 5 pulls, SPRT cap 12 pulls/cell, seed-order shuffled
+  [drift] pull 43: anchor 144.3 ns/hop vs standing 117.2 -> 23.1% -> transient (session continues)
+  [audit] pull 48: incumbent (32, 4) abs drift 17.9% (old guard WOULD ABORT), anchored drift 18.4% (no abort by design)
+  [drift] pull 63: anchor 157.3 ns/hop vs standing 129.0 -> 21.9% -> transient (session continues)
+  [audit] pull 78: incumbent (32, 32) abs drift 4.7% (old guard ok), anchored drift 1.3% (no abort by design)
+  [drift] pull 98: anchor 155.8 ns/hop vs standing 124.5 -> 25.1% -> CONFIRMED (session continues)
+  [outlier] pull 99: k32x16 med 4.17 ns/hop vs cell median 10.18 (2.1x off in anchored ratio) -> discarded, will re-pull
+  [audit] pull 108: incumbent (32, 8) abs drift 10.1% (old guard WOULD ABORT), anchored drift 3.8% (no abort by design)
+  [drift] pull 118: anchor 153.7 ns/hop vs standing 126.9 -> 21.1% -> transient (session continues)
+  [drift] pull 123: anchor 158.7 ns/hop vs standing 125.9 -> 26.1% -> CONFIRMED (session continues)
+  [drift] pull 133: anchor 128.7 ns/hop vs standing 107.6 -> 19.6% -> transient (session continues)
+  [audit] pull 138: incumbent (32, 4) abs drift 13.7% (old guard WOULD ABORT), anchored drift 8.8% (no abort by design)
+[bandit] CONVERGED at pull 144: every non-incumbent cell has a verdict
+exhaustive ground truth: 36 cells x 5 reps = 180 timed reps (outside bandit budget)
+
+== RESULT ==
+  tag: s2b
+  seed: 20270103
+  budget: 200
+  completed_without_abort: True
+  aborted: None
+  wall_clock_s: 119.1
+  champion_cell: k32x4
+  champion_bandit_mean_ns: 4.56
+  exhaustive_argmin_cell: k32x16
+  exhaustive_argmin_ns: 4.19
+  found_optimum_region: True
+  found_optimum_exact_cell: False
+  first_pull_in_optimal_region: 2
+  pulls_to_optimal_region: 3
+  reps_to_optimal_region: 7
+  stable_incumbent_at_argmin_from_pull: None
+  best_region_by_exhaustive: k=32, d>0
+  bandit_pulls_total: 144
+  bandit_pulls_by_phase: {'anchor': 22, 'bandit': 106, 'guard': 12, 'audit': 4}
+  bandit_timed_reps_total: 322
+  exhaustive_timed_reps: 180
+  fixed_rep_equivalent_at_same_pulls: 720
+  rep_savings_vs_fixed_rep_at_same_pulls_pct: 55.3
+  verdict_histogram: {'worse': 28, 'not_better': 5, 'capped': 2}
+  cells_undecided_at_end: 1
+  n_outlier_discards: 1
+  n_drift_events: 6
+  n_confirmed_drifts: 2
+  n_transient_drifts: 4
+  old_guard_would_abort_count: 3
+  anchor_points: 30
+
+Exhaustive surface (median ns/hop; column = d):
+        d0      d4      d8      d16     d32     d64  
+k=1    145.12   126.68   150.96   138.93   140.56   136.62 
+k=2     62.25    73.83    55.41    55.58    53.63    50.23 
+k=4     29.37    24.26    24.66    34.30    34.91    31.71 
+k=8     16.44    17.61    17.34    15.62    17.35    17.80 
+k=16    12.07     9.68     7.74     9.02     9.16     9.31 
+k=32     6.38     4.87     6.40     4.19     4.76     4.94 
+
+Per-cell SPRT accounting (bandit phase):
+  cell      pulls  reps  verdict      at_pull  bandit_mean  exhaustive
+  k32x4       12    24   undecided        -       4.56       4.87
+  k32x8       12    24   capped         143       4.80       6.40
+  k32x64      12    24   capped         144       4.89       4.94
+  k32x32       3     6   worse           38       4.95       4.76
+  k32x0        5    10   not_better     110       6.87       6.38
+  k16x4        3     6   not_better      94       7.95       9.68
+  k16x32       3     6   worse           95       8.55       9.16
+  k32x16       3     6   not_better     100       8.73       4.19
+  k16x16       2     4   not_better      52       9.58       9.02
+  k16x0        2     4   not_better      50      10.34      12.07
+  k16x64       2     4   worse           53      10.96       9.31
+  k16x8        2     4   worse           54      11.96       7.74
+  k8x64        2     4   worse           57      15.09      17.80
+  k8x32        2     4   worse           60      15.13      17.35
+  k8x4         2     4   worse           64      15.34      17.61
+  k8x8         2     4   worse           55      15.80      17.34
+  k8x16        2     4   worse           59      16.84      15.62
+  k8x0         2     4   worse           65      19.28      16.44
+  k4x32        2     4   worse           67      30.52      34.91
+  k4x64        2     4   worse           68      34.04      31.71
+  k4x4         2     4   worse           69      38.25      24.26
+  k4x0         2     4   worse           72      38.36      29.37
+  k4x8         2     4   worse           70      42.20      24.66
+  k4x16        2     4   worse           75      42.94      34.30
+  k2x32        2     4   worse           77      56.67      53.63
+  k2x8         2     4   worse           74      59.28      55.41
+  k2x16        2     4   worse           73      62.47      55.58
+  k2x4         2     4   worse           79      63.67      73.83
+  k2x0         2     4   worse           80      64.28      62.25
+  k1x64        2     4   worse           83     115.48     136.62
+  k2x64        2     4   worse           82     116.31      50.23
+  k1x4         2     4   worse           84     119.16     126.68
+  k1x16        2     4   worse           88     120.14     138.93
+  k1x32        2     4   worse           89     125.42     140.56
+  k1x8         2     4   worse           85     132.74     150.96
+  k1x0         2     4   worse           87     134.75     145.12
+
+trace: /Users/nikolassapalidis/single-core-10x-research/phase7/raw/e_ch2_trace_s2b.csv
+drift events: /Users/nikolassapalidis/single-core-10x-research/phase7/raw/e_ch2_drift_events_s2b.csv
+summary: /Users/nikolassapalidis/single-core-10x-research/phase7/raw/e_ch2_summary_s2b.json

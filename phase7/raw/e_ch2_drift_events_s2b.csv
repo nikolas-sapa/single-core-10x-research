@@ -1,0 +1,7 @@
+pull,kind,fresh_med_ns,standing_level_ns,drift_pct,confirm_meds_ns,confirmed,action,load1
+43,scheduled-anchor,144.29,117.2,23.1,109.79;115.08,False,transient,4.8
+63,scheduled-anchor,157.31,129.03,21.9,141.97;135.07,False,transient,4.7
+98,scheduled-anchor,155.79,124.53,25.1,156.24;116.85,True,CONFIRMED,4.6
+118,scheduled-anchor,153.74,126.92,21.1,133.25;125.87,False,transient,4.6
+123,scheduled-anchor,158.67,125.87,26.1,155.36;106.04,True,CONFIRMED,4.5
+133,scheduled-anchor,128.69,107.58,19.6,122.65;122.59,False,transient,4.3

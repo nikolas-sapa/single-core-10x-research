@@ -1,0 +1,40 @@
+{
+ "pre_registered_before_any_measurement": true,
+ "written_utc": "2027-01-01T09:38:58+00:00",
+ "sprt": {
+  "test": "Wald SPRT, Gaussian plug-in, per PULL (process invocation, median of 2 timed reps), on anchored log-ratios",
+  "independence_note": "reps within one process are correlated (<0.1% spread); the pull is the independent unit",
+  "H0": "cell mean = incumbent mean (anchored log space)",
+  "H1_better": "incumbent mean + log(1-DELTA)",
+  "H1_worse": "incumbent mean + log(1+DELTA)",
+  "delta": 0.05,
+  "alpha": 0.05,
+  "beta": 0.05,
+  "A": 18.999999999999996,
+  "B": 0.052631578947368425,
+  "ln_A": 2.9444,
+  "ln_B": -2.9444,
+  "max_cell_pulls": 12,
+  "min_pulls_before_verdict": 2,
+  "outlier_rule": "pull >2x off cell running median discarded and re-pulled; 2 consecutive = real shift, kept",
+  "sigma_init": 0.05,
+  "sigma_floor": 0.02,
+  "variance": "pooled between-pull variance (pull median vs cell mean) across cells, >=4 dof, else SIGMA_INIT"
+ },
+ "anchor": {
+  "cell": "k1xd0",
+  "reps": 3,
+  "every_pulls": 5,
+  "interpolation": "log-linear between anchor measurements"
+ },
+ "drift": {
+  "confirm_threshold_pct": 15.0,
+  "confirm_pulls": 2,
+  "abort_rule": ">= 3 confirmed drifts within 15 pulls",
+  "old_guard_counterfactual_abs_pct": 10.0
+ },
+ "budget": 200,
+ "reps_per_cell_pull": 2,
+ "seed": 20270101,
+ "qos_clamped": false
+}
