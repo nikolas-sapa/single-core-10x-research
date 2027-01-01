@@ -1,0 +1,51 @@
+Anchor: audited compressed execution 2.02x [AUDITED, real BI, query-agnostic layout]
+
+== Calibration family (q = bytes/element ratio, phi = mid share) ==
+  q   phi    s_c floor 1/s_c u=b_in+b_idx
+  3  0.05  0.193       5.19x        0.757
+  3  0.15      -           -  infeasible
+  3  0.25      -           -  infeasible
+  4  0.05  0.277       3.61x        0.673
+  4  0.15  0.177       5.66x        0.673
+  4  0.25      -           -  infeasible
+  6  0.05  0.344       2.91x        0.606
+  6  0.15  0.244       4.10x        0.606
+  6  0.25      -           -  infeasible
+  8  0.05  0.373       2.68x        0.577
+  8  0.15  0.273       3.66x        0.577
+  8  0.25  0.173       5.78x        0.577
+
+== Composed T2 band (compression + fusion + SIMD on residual) ==
+fusion removes phi of traffic; SIMD v in {1.0, 1.2} on residual s_c
+q=3 phi=0.05 v=1.0: composed 2.25x
+q=3 phi=0.05 v=1.2: composed 2.42x
+q=4 phi=0.05 v=1.0: composed 2.25x
+q=4 phi=0.05 v=1.2: composed 2.51x
+q=4 phi=0.15 v=1.0: composed 2.90x
+q=4 phi=0.15 v=1.2: composed 3.17x
+q=6 phi=0.05 v=1.0: composed 2.25x
+q=6 phi=0.05 v=1.2: composed 2.58x
+q=6 phi=0.15 v=1.0: composed 2.90x
+q=6 phi=0.15 v=1.2: composed 3.29x
+q=8 phi=0.05 v=1.0: composed 2.25x
+q=8 phi=0.05 v=1.2: composed 2.61x
+q=8 phi=0.15 v=1.0: composed 2.90x
+q=8 phi=0.15 v=1.2: composed 3.34x
+q=8 phi=0.25 v=1.0: composed 4.08x
+q=8 phi=0.25 v=1.2: composed 4.62x
+
+COMPOSED T2 BAND: 2.25x - 4.62x suite geomean
+Naive product of the booked bands would claim 4.2x (2.02 x fusion 1.4 x SIMD 1.5) -- not legal.
+
+== Consistency check: reproduce xd5's measured ML-stack point ==
+(marginal-on-improved-baseline saturation: int8 measured ON TOP of an
+ already-fused baseline sees a smaller traffic share, so its marginal
+ is below its standalone 2-4x band -- the shared-budget mechanism)
+s_c=0.35 q_eff=4.33 f=1.5: standalone S_q0=2.0x, fused-baseline marginal=1.74x (xd5 measured band 1.3-1.6x [third-party MEASURED])
+s_c=0.35 q_eff=4.33 f=2.0: standalone S_q0=2.0x, fused-baseline marginal=1.59x (xd5 measured band 1.3-1.6x [third-party MEASURED])
+s_c=0.45 standalone S_q0=2.0: needs q_eff=11.0 -> outside int4..int8 byte ratios; that standalone band would have to be partly arithmetic (VNNI), not bytes -- excluded
+s_c=0.45 standalone S_q0=2.4: needs q_eff=-16.5 -> outside int4..int8 byte ratios; that standalone band would have to be partly arithmetic (VNNI), not bytes -- excluded
+-> the marginal shrinks below the standalone band purely from shared-
+   account saturation (no interaction term needed); at f*q -> inf the
+   phase floors at 1/s_c. Same shape as the campaign's Law-2 max()
+   reading, now with a continuous budget form.

@@ -1,0 +1,3347 @@
+{
+ "blind-algo: self-adjusting computation": {
+  "self-adjusting": {
+   "db": [
+    [
+     2841,
+     "### D7e-4 \u2014 Explicit hot-set overlays beat self-adjusting trees: HotRing, TASL \u2014 the measured completion of the adaptive-structure negative"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-alg3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-algo: differential dataflow/Naiad": {},
+ "blind-algo: pruned exact search": {
+  "admissible": {
+   "db": [
+    [
+     1259,
+     "- **Cheapest falsifier (1 day):** take an enumerate-all-candidates segment (subset/path enumeration under a cost constraint, or synthetic at 10\u2077\u201310\u2079 c"
+    ],
+    [
+     2445,
+     "- **Mechanism:** fixed M-bit array + k hashes replaces the exact visited set; coverage loss is measurable at runtime by re-running with independent ha"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-num2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-algo: FM-index vs scan": {
+  "FM.?index": {
+   "db": [
+    [
+     2851,
+     "- **Staged by:** d7-data4. **Label:** [MEASURED end-to-end, three instances]. **Tier:** T1/T2. BWA-MEM2: 1.7\u20133.2\u00d7 end-to-end at bit-identical output ("
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-xd4.md",
+    "P7-alg2.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 3
+  },
+  "Bowtie": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-xd4.md"
+   ],
+   "rep_count": 1
+  },
+  "BWT": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds1.md",
+    "P7-xd4.md",
+    "P7-alg2.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-algo: Boyer-Moore": {
+  "Boyer": {
+   "db": [
+    [
+     3801,
+     "- **Single-core:** exact (bits = lanes in one register file). **Band:** ~0\u00d7 on AES-NI-class hardware (absorbed \u2014 D10E-2); 2\u201310\u00d7 on cipher primitives *"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [],
+   "rep_count": 0
+  }
+ },
+ "blind-algo: FFT vs convolution": {
+  "FFT": {
+   "db": [
+    [
+     1288,
+     "- **Why it matters to the campaign's thesis:** the measured winners (layout\u2192SIMD, batch decoupling) are constant-factor levers fighting latency walls;"
+    ],
+    [
+     1752,
+     "- **Mechanism:** for a divisor fixed across a batch, precompute one magic multiplier; per element, multiply-high + shift replaces the multi-cycle `div"
+    ],
+    [
+     2059,
+     "- **Cheapest falsifier (\u00bd day):** FFTW wisdom vs hand-written -O3 on a transform-segment campaign kernel; <20% over hand code \u21d2 the representation-sea"
+    ],
+    [
+     2061,
+     "### D11B-2 \u2014 FFTW wisdom: the production proof that measured-oracle plan search beats vendor tuning by up to 3\u00d7 [MEASURED, production]"
+    ],
+    [
+     2062,
+     "- **Staged by:** d11-auto2. **Label:** [MEASURED, production, Proc. IEEE 2005]. **Tier:** T1/T2 (FFT-class segments)."
+    ],
+    [
+     2064,
+     "- **Evidence:** FFTW faster than all public DFT software; documented **\"factor of three contrast\" vs IBM ESSL** on specific hardware (ESSL = expert ve"
+    ]
+   ],
+   "db_count": 11,
+   "reps": [
+    "P7-num5.md",
+    "P7-auto3.md",
+    "P7-isa3.md",
+    "P7-auto2.md",
+    "P7-alg1.md",
+    "P7-alt4.md",
+    "P7-xd3.md",
+    "P7-xd4.md",
+    "P7-xd1.md",
+    "P7-alg3.md"
+   ],
+   "rep_count": 13
+  },
+  "Strassen": {
+   "db": [
+    [
+     1055,
+     "### D11-3 \u2014 AlphaEvolve: search-found tiling (23% in production) + a Strassen-beating decomposition"
+    ],
+    [
+     1057,
+     "- **Mechanism:** evolutionary program search (Gemini ensemble proposing mutations, automated evaluators on real hardware, best-so-far program database"
+    ],
+    [
+     1059,
+     "- **Single-core:** **partial** \u2014 the 23%/0.7% numbers are GPU/datacenter (out of scope as-is); the *mechanism* (search over kernel decompositions scor"
+    ],
+    [
+     1087,
+     "2. **Search over representation switches (the X2 class)** \u2014 the campaign's largest result (BFS CSR \u22485,300\u00d7) was found by human insight; no system sear"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-num1.md",
+    "P7-num4.md",
+    "P7-xd3.md",
+    "P7-num3.md"
+   ],
+   "rep_count": 4
+  }
+ },
+ "blind-algo: HLL sketches": {
+  "HyperLogLog": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-alg5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-algo: incremental graph": {
+  "dynamic (shortest|graph)": {
+   "db": [
+    [
+     2866,
+     "### D8-OS4-3 \u2014 Region/packed allocators for dynamic graphs: the residual is arena reuse across repeated queries"
+    ],
+    [
+     3663,
+     "- **Findings:** (a) **static CSR beats all four dynamic graph stores on analytics by up to 11\u00d7**, and every dynamic structure pays **4.1\u20138.9\u00d7 space** "
+    ]
+   ],
+   "db_count": 2,
+   "reps": [],
+   "rep_count": 0
+  }
+ },
+ "blind-algo: Roaring": {
+  "Roaring": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-alg4.md",
+    "P7-xd4.md",
+    "P7-ds3.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-mem: Eytzinger/S+": {
+  "Eytzinger": {
+   "db": [
+    [
+     1742,
+     "### D6b-4 \u2014 Eytzinger-layout branch-free search with prefetch: batched binary search [MEASURED, academic, widely replicated]"
+    ],
+    [
+     1744,
+     "- **Mechanism:** store the sorted array implicit-heap-style (Eytzinger) so a search reads cache lines in BFS order of the search path; issue k-ahead p"
+    ],
+    [
+     1748,
+     "- **Cheapest falsifier (\u00bd day):** 10\u2078-element sorted array, lower_bound vs Eytzinger+prefetch, out-of-L2, EV-1 paired; kill if <1.3\u00d7."
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-ds5.md",
+    "P7-alg2.md",
+    "P7-isa5.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 4
+  },
+  "S\\+ tree": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds2.md"
+   ],
+   "rep_count": 1
+  },
+  "static search tree": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-mem: jump-pointer prefetch": {
+  "jump.?pointer": {
+   "db": [
+    [
+     1555,
+     "### D3M2-1 \u2014 The chase-prediction lineage 1996\u20132005: jump pointers \u2192 DGP/CPROB \u2192 push prefetching; the honest historical band for pure chase predictio"
+    ],
+    [
+     1557,
+     "- **Mechanism:** break the serial chase by giving the mechanism lookahead into chain shape: jump pointers (Luk & Mowry, ASPLOS'96); hardware jump-poin"
+    ],
+    [
+     1560,
+     "- **Cheapest falsifier:** in the E2f probe, add two chain-shaped jump pointers at build time vs the measured batch-16 baseline; kill if jump-pointer g"
+    ],
+    [
+     1598,
+     "- **The table (per regime):** chain shape known to software \u2192 ~100% of chain latency subject to the MLP envelope (14.8\u00d7 microbench; 1.35\u20131.6\u00d7 real has"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [],
+   "rep_count": 0
+  },
+  "Roth": {
+   "db": [
+    [
+     1509,
+     "- **Evidence:** Hilton, Nagarakatte, Roth, HPCA 2009: **+11% over runahead, +9% over SLTP** (SPECint); several benchmarks \u226540%; tolerates all cache le"
+    ],
+    [
+     1557,
+     "- **Mechanism:** break the serial chase by giving the mechanism lookahead into chain shape: jump pointers (Luk & Mowry, ASPLOS'96); hardware jump-poin"
+    ],
+    [
+     1558,
+     "- **Evidence:** Roth & Sohi: memory-stall time **\u221272% (SW) / \u221283% (coop) / \u221255% (HW)**; speedups **+15/+20/+22%**. DGP/CPROB: +7% over tagged next-lin"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-hist2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-mem: MLP batching": {
+  "memory.?level parallelism": {
+   "db": [
+    [
+     2014,
+     "- **Evidence:** Tang et al., \"Co-optimizing Memory-Level Parallelism and Cache-Level Parallelism,\" PACT 2019: MLP-first +11.31%, MLP+CLP balanced **+1"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-X-TINYLFU.md",
+    "P7-mem5.md"
+   ],
+   "rep_count": 2
+  },
+  "MLP": {
+   "db": [
+    [
+     1360,
+     "- **Single-core:** fully (one thread; the only concurrency is the MLP the laws price)."
+    ],
+    [
+     1486,
+     "- **Mechanism:** vanilla runahead wastes energy on short/unproductive periods and re-fetches after abort. Variants: enter only on predicted-productive"
+    ],
+    [
+     1598,
+     "- **The table (per regime):** chain shape known to software \u2192 ~100% of chain latency subject to the MLP envelope (14.8\u00d7 microbench; 1.35\u20131.6\u00d7 real has"
+    ],
+    [
+     1670,
+     "- **Single-core:** pure ILP/MLP. **Caveats:** Apple `-mllvm` pipeline \u2260 upstream LLVM 23; session variance high (IQR ~8\u201315%, the D8 E/P confound) but "
+    ],
+    [
+     2011,
+     "### D10B-3 \u2014 \"Occupancy\" is a CPU-cache design rule: S independent streams \u00d7 footprint \u2264 cache capacity, co-tuned with MLP \u2014 the closed-form knob poli"
+    ],
+    [
+     2013,
+     "- **Mechanism:** GPU occupancy tuning's CPU analogue: choose S (independent streams/coroutines/batched chains) and B (batch size) subject to **S \u00b7 foo"
+    ]
+   ],
+   "db_count": 13,
+   "reps": [
+    "P7-isa3.md",
+    "P7-mem2.md",
+    "P7-isa2.md",
+    "P7-num4.md",
+    "P7-xd2.md",
+    "P7-alg1.md",
+    "P7-ua4.md",
+    "P7-X-TINYLFU.md",
+    "RT-ext2.md",
+    "P7-ua1.md"
+   ],
+   "rep_count": 16
+  }
+ },
+ "blind-mem: huge pages/TLB": {
+  "huge.?page": {
+   "db": [
+    [
+     872,
+     "Deconfliction: huge pages as a generic TLB lever (phase-1 compendium), direct"
+    ],
+    [
+     878,
+     "`dtlb_load_misses.walk_duration`** before THP; enabling huge pages cut TLB"
+    ],
+    [
+     885,
+     "- **Mechanism:** Linux THP promotes at 2 MB / fault-time / all-or-nothing. HawkEye (Panwar, Bansal, Gopinath, ASPLOS 2019, IISc) manages huge pages at"
+    ],
+    [
+     888,
+     "- **Cheapest falsifier (\u00bd day):** Linux arm64 box: probe with {THP never/always/madvise} \u00d7 {khugepaged on/off}; `perf stat -e dTLB-load-misses,dtlb_wa"
+    ],
+    [
+     892,
+     "- **Mechanism:** multi-size THP (mTHP, Ryan Roberts/Arm): anonymous large folios at 16K\u20131M between 4K and 2M; **contpte** (Linux 6.9): 16 adjacent 4K "
+    ],
+    [
+     899,
+     "- **Mechanism:** MADV_COLLAPSE (Linux 6.1; Zach O'Keefe, Google) lets the *process* synchronously collapse a 4K-backed range into a THP on demand, byp"
+    ]
+   ],
+   "db_count": 25,
+   "reps": [
+    "P7-mem2.md",
+    "P7-hist2.md",
+    "P7-os1.md",
+    "P7-os5.md",
+    "P7-os2.md",
+    "RT-ext2.md",
+    "P7-os3.md",
+    "P7-hist1.md",
+    "P7-mem4.md",
+    "P7-mem5.md"
+   ],
+   "rep_count": 12
+  },
+  "TLB": {
+   "db": [
+    [
+     657,
+     "- **Mechanism/evidence:** Bullseye predictor (arXiv:2506.06773, 2025; 28 KB subsystem on top of 159 KB TAGE-SC-L); IP-CaT (ISCA 2026, arXiv:2605.12433"
+    ],
+    [
+     872,
+     "Deconfliction: huge pages as a generic TLB lever (phase-1 compendium), direct"
+    ],
+    [
+     878,
+     "`dtlb_load_misses.walk_duration`** before THP; enabling huge pages cut TLB"
+    ],
+    [
+     886,
+     "- **Evidence:** up to **2\u00d7 over Linux THP, geomean 1.3\u00d7, TLB miss rate \u22122.9\u00d7 average** (paper's own end-to-end runs)."
+    ],
+    [
+     888,
+     "- **Cheapest falsifier (\u00bd day):** Linux arm64 box: probe with {THP never/always/madvise} \u00d7 {khugepaged on/off}; `perf stat -e dTLB-load-misses,dtlb_wa"
+    ],
+    [
+     892,
+     "- **Mechanism:** multi-size THP (mTHP, Ryan Roberts/Arm): anonymous large folios at 16K\u20131M between 4K and 2M; **contpte** (Linux 6.9): 16 adjacent 4K "
+    ]
+   ],
+   "db_count": 46,
+   "reps": [
+    "P7-num1.md",
+    "P7-mem2.md",
+    "P7-hist2.md",
+    "P7-ds4.md",
+    "P7-comp4.md",
+    "P7-xd2.md",
+    "P7-os1.md",
+    "P7-os5.md",
+    "P7-os2.md",
+    "P7-ua5.md"
+   ],
+   "rep_count": 14
+  }
+ },
+ "blind-mem: CSB+ / cache-conscious": {
+  "CSB\\+": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds5.md"
+   ],
+   "rep_count": 1
+  },
+  "cache.?conscious": {
+   "db": [
+    [
+     1845,
+     "- **The residue worth logging:** CO structures need no tuning constants, so on legacy binaries (T3) a DBT-as-optimizer can *emulate* CO layout (van Em"
+    ],
+    [
+     3607,
+     "- **Mechanism (and its verdict):** vEB-style hierarchical adjacency layouts + cache-oblivious bucket heaps reduce I/Os up to ~\u221aB for BFS/SSSP on spars"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-ds4.md",
+    "P7-os3.md"
+   ],
+   "rep_count": 2
+  },
+  "Rao & Ross|Rao and Ross": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-mem: DMP/Markov prefetch": {
+  "Augury": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-mem5.md"
+   ],
+   "rep_count": 1
+  },
+  "DMP|data.?memory.?dependent": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-mem5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-mem: runahead/AVD": {
+  "runahead": {
+   "db": [
+    [
+     623,
+     "- **Why missed:** every DB branch entry is an *accuracy* entry; BTB capacity/latency as a fetch-bandwidth limiter was never catalogued; \"branch runahe"
+    ],
+    [
+     1399,
+     "compendium F5 (\"decoupled fetch/branch unit\") + branch runahead; logged here"
+    ],
+    [
+     1470,
+     "## Division 2 (wave 2) \u2014 d2-exec2: runahead variants, address-delta prediction, iCFP, scheduling honesty"
+    ],
+    [
+     1476,
+     "### D2E2-1 \u2014 AVD: Address-Value Delta prediction makes runahead survive pointer chasing [ACADEMIC]"
+    ],
+    [
+     1478,
+     "- **Mechanism:** runahead stalls on dependent misses \u2014 the next chase address isn't returned yet. AVD exploits `next_pointer = this_pointer + delta` s"
+    ],
+    [
+     1479,
+     "- **Evidence:** Mutlu, Kim, Patel, MICRO 2005: **\u221212.1% execution time on pointer-intensive apps on top of runahead** (mcf 32%, tsp 27%); runahead+AVD"
+    ]
+   ],
+   "db_count": 26,
+   "reps": [
+    "P7-isa2.md",
+    "P7-mem3.md",
+    "P7-alt5.md",
+    "P7-ua3.md",
+    "P7-ua4.md",
+    "P7-alt2.md"
+   ],
+   "rep_count": 6
+  },
+  "address.?value": {
+   "db": [
+    [
+     717,
+     "- **Mechanism:** a Stable Load Detector builds confidence (increment on address+value match, halve otherwise, threshold 30) that a PC's load always re"
+    ],
+    [
+     722,
+     "- **Cheapest falsifier (1 day):** perf/LDQ-instrumented census on OUR kernels (Sattolo-corrected chains included): dynamic loads whose address+value m"
+    ],
+    [
+     1476,
+     "### D2E2-1 \u2014 AVD: Address-Value Delta prediction makes runahead survive pointer chasing [ACADEMIC]"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [],
+   "rep_count": 0
+  }
+ },
+ "blind-compiler: SPIRAL/FFTW": {
+  "SPIRAL": {
+   "db": [
+    [
+     2054,
+     "### D11B-1 \u2014 SPIRAL: search over the formula space beats vendor hand-tuned libraries ~2\u00d7 (up to 4\u00d7), scalar [MEASURED]"
+    ],
+    [
+     2056,
+     "- **Mechanism:** transforms expressed in a matrix-operator algebra (SPL); SPIRAL *searches the space of recursive factorizations* \u2014 algorithm formulas"
+    ],
+    [
+     2088,
+     "- **Single-core:** partial-flag (nothing *requires* multicore; SPIRAL/OSKI/Orio/FFTW prove the pattern without learned models). **Band:** 1.1\u20131.6\u00d7 vs "
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 3
+  },
+  "FFTW": {
+   "db": [
+    [
+     2059,
+     "- **Cheapest falsifier (\u00bd day):** FFTW wisdom vs hand-written -O3 on a transform-segment campaign kernel; <20% over hand code \u21d2 the representation-sea"
+    ],
+    [
+     2061,
+     "### D11B-2 \u2014 FFTW wisdom: the production proof that measured-oracle plan search beats vendor tuning by up to 3\u00d7 [MEASURED, production]"
+    ],
+    [
+     2064,
+     "- **Evidence:** FFTW faster than all public DFT software; documented **\"factor of three contrast\" vs IBM ESSL** on specific hardware (ESSL = expert ve"
+    ],
+    [
+     2066,
+     "- **Cheapest falsifier (\u00bd day):** FFTW3 vs hand-rolled -O3 radix-2 (and vs vDSP single-thread) on a campaign kernel under the D8 harness; search \u2264 han"
+    ],
+    [
+     2088,
+     "- **Single-core:** partial-flag (nothing *requires* multicore; SPIRAL/OSKI/Orio/FFTW prove the pattern without learned models). **Band:** 1.1\u20131.6\u00d7 vs "
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-num5.md",
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-xd3.md",
+    "P7-xd1.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 6
+  }
+ },
+ "blind-compiler: Halide/Ansor": {
+  "Halide": {
+   "db": [
+    [
+     2410,
+     "- **Evidence:** Ansor (OSDI'20) 1.1\u201322.5\u00d7 on Intel CPU operators vs AutoTVM/FlexTensor/Halide-scheduler; TensorIR/MetaSchedule (ASPLOS'23) competitive"
+    ],
+    [
+     2795,
+     "- **Staged by:** d5-compiler4. **Label:** [MODEL over MEASURED parts]. **Tier:** decision rule. Halide-class DSLs deliver up to 5\u00d7 over expert hand-tu"
+    ],
+    [
+     3183,
+     "(McGill floor replaces); Halide auto-scheduler standalone CPU numbers \u2014"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-xd3.md"
+   ],
+   "rep_count": 1
+  },
+  "Ansor": {
+   "db": [
+    [
+     2083,
+     "### D11B-5 \u2014 Ansor/Chameleon: surrogate-rank + measure-top-K \u2014 the learned cost model is a search ACCELERATOR, not the judge [MEASURED, purity-flagged"
+    ],
+    [
+     2086,
+     "- **Evidence:** Ansor 1.1\u201314.2\u00d7 vs manual libraries and other auto-schedulers (14.2\u00d7 never quoted in single-core math); honest single-thread CPU band "
+    ],
+    [
+     2408,
+     "### D5W3-4 \u2014 TVM/Ansor/MetaSchedule autoscheduling on CPU: measured strong on regular dense operators, structurally blind to dependent-load recurrence"
+    ],
+    [
+     2410,
+     "- **Evidence:** Ansor (OSDI'20) 1.1\u201322.5\u00d7 on Intel CPU operators vs AutoTVM/FlexTensor/Halide-scheduler; TensorIR/MetaSchedule (ASPLOS'23) competitive"
+    ],
+    [
+     2627,
+     "- **Staged by:** d11-auto3. **Label:** negative answer [ACADEMIC, verified per-system]; spec [SPECULATIVE until run]. **Tier:** methodology/proposal. "
+    ],
+    [
+     2765,
+     "Lane context: PreFix/HeapSiteSplit, Hundt field layout, data views, MLIR sparse, Sympiler, TVM/Ansor catalogued (wave-2/D5W3). MemProf status, MTC, OO"
+    ]
+   ],
+   "db_count": 6,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-xd5.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 4
+  },
+  "autotun": {
+   "db": [
+    [
+     2047,
+     "autotuning entries \u2014 not re-logged. This worker prices the *classical* search"
+    ],
+    [
+     2087,
+     "- **Significance:** f11a catalogued learned cost models and agentic autotuning but not this *architecture* (surrogate-ranks, measurement-decides) \u2014 th"
+    ],
+    [
+     2923,
+     "### D11D-1 \u2014 The autotuning-infrastructure survey: OpenTuner, ytopt, and why Champ-5 hand-rolls UCB1"
+    ],
+    [
+     2924,
+     "- **Staged by:** d11-auto4. **Label:** [MEASURED, in-paper; PyPI/GitHub verified]. **Tier:** infrastructure. OpenTuner (PACT'14): technique-ensemble a"
+    ],
+    [
+     2955,
+     "- **Staged by:** d11-auto4. **Label:** [ACADEMIC, primary-verified]. **Tier:** catalogue + boundary. MLGOPerf (arXiv:2207.08389): performance-objectiv"
+    ],
+    [
+     3114,
+     "- **d10-xdom2:** polyphase/multirate signal processing as loop restructuring \u2014 duplicates catalogued streaming pipelining + blocking; speculative deco"
+    ]
+   ],
+   "db_count": 8,
+   "reps": [
+    "P7-auto3.md",
+    "P7-num1.md",
+    "P7-auto2.md",
+    "P7-xd3.md",
+    "P7-xd5.md",
+    "P7-auto4.md"
+   ],
+   "rep_count": 6
+  }
+ },
+ "blind-compiler: runtime spec JIT": {
+  "HyPer": {
+   "db": [
+    [
+     697,
+     "- **Mechanism:** the block-atomic recovery tax (whole 128-instruction hyperblock discard, per-block LSQ flush, two-step block-exit prediction) is name"
+    ],
+    [
+     832,
+     "### D7D-1 \u2014 Unchained dense-key hash tables for join processing (TUM/HyPer, DaMoN 2024)"
+    ],
+    [
+     1127,
+     "### D12a-03 \u2014 Regex/string matching: 8\u201375\u00d7 vs the best-of-class CPU engine (Hyperscan)"
+    ],
+    [
+     1130,
+     "- **Evidence:** XAV (arXiv:2403.16533, 2024): **75 Gbps on Snort rules vs ~1 Gbps for Hyperscan** (Intel's best-of-class CPU engine \u2014 like-for-like ru"
+    ],
+    [
+     1132,
+     "- **Single-core:** as D12a-02; Hyperscan itself is the CPU-side champion, making this the **best-audited** FPGA win category. **Band:** 8\u201375\u00d7 per-kern"
+    ],
+    [
+     1133,
+     "- **Cheapest falsifier (\u00bd day, no FPGA hardware):** run Hyperscan on the campaign rig (pinned, EV-1) on Snort rules; normalize published FPGA numbers "
+    ]
+   ],
+   "db_count": 17,
+   "reps": [
+    "P7-ds1.md",
+    "P7-auto2.md",
+    "E-CD1.md",
+    "P7-alg4.md",
+    "P7-xd2.md",
+    "RT-ext1.md",
+    "P7-alg5.md",
+    "RT-ext2.md",
+    "P7-mem5.md",
+    "P7-auto4.md"
+   ],
+   "rep_count": 10
+  },
+  "PyPy": {
+   "db": [
+    [
+     2412,
+     "### D5W3-5 \u2014 JIT representation specialization: solved for collections (PyPy strategies, V8 elements kinds), unsolved for struct fields \u2014 the sharpest"
+    ],
+    [
+     2414,
+     "- **Mechanism/evidence:** PyPy list strategies (OOPSLA'13 storage strategies), V8 elements kinds, JSC unboxed arrays: automatic, default-on, shipped r"
+    ],
+    [
+     2534,
+     "- **Evidence:** JVM warmup \u224821 s, constant across data sizes (Lion et al., OSDI'16); V8 tier thresholds ~8/~500/~6,000 invocations (Ignition\u2192Sparkplug"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-comp5.md",
+    "P7-os2.md"
+   ],
+   "rep_count": 2
+  },
+  "LuaJIT": {
+   "db": [
+    [
+     3182,
+     "- **d5-compiler3:** LuaJIT numeric-kernel blog numbers \u2014 contradictory, dropped"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-comp5.md",
+    "P7-os2.md"
+   ],
+   "rep_count": 2
+  },
+  "compil(ed|ing) quer": {
+   "db": [
+    [
+     2586,
+     "### D10C-02 \u2014 The specialization ladder, measured: adaptive execution of compiled queries (Kohn'18) + JITHub (2026)"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-comp5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-compiler: superoptimization": {
+  "STOKE": {
+   "db": [
+    [
+     1029,
+     "Deconfliction: superoptimization (STOKE/Souper frame), LLM superoptimization"
+    ],
+    [
+     1044,
+     "- **Why missed:** phase4 catalogued superoptimization in its STOKE frame (\"too slow, toy\") and moved on; f11a covered the 2025+ LLM branch and treated"
+    ],
+    [
+     1222,
+     "- **Evidence:** Sanchez-Gonzalez et al., ICML 2020: **4\u00d7\u201322\u00d7 vs ground-truth CFD solvers on the same CPU hardware** with roll-out fidelity retained. F"
+    ],
+    [
+     2098,
+     "### D11B-7 \u2014 STOKE's production-kernel number: ~1.6\u00d7 over EXPERT handwritten assembly on OpenSSL Montgomery multiplication \u2014 amends the SW9 frame [MEA"
+    ],
+    [
+     2100,
+     "- **Mechanism:** MCMC search over x86-64 instruction sequences, SMT-equivalence correctness, cost = measured runtime of correctness-candidates. The DB"
+    ],
+    [
+     2101,
+     "- **Significance:** direct evidence that \"code humans already tuned\" is not a ceiling for instruction-sequence search on **dependency-chain-dominated*"
+    ]
+   ],
+   "db_count": 12,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 3
+  },
+  "Souper": {
+   "db": [
+    [
+     1029,
+     "Deconfliction: superoptimization (STOKE/Souper frame), LLM superoptimization"
+    ],
+    [
+     2094,
+     "- **Significance:** five independent systems over 25 years (this + MLGO +1.5% + IRCompass 1.09% + Souper ~2% + stochastic RA \u22645%) fix the heuristic-sp"
+    ],
+    [
+     2105,
+     "### D11B-8 \u2014 Souper's production reality check: ~2% runtime at 5\u201325\u00d7 compile time \u2014 the baseline the catalogued Hydra entry must be read against [MEAS"
+    ],
+    [
+     2621,
+     "- **Staged by:** d11-auto3. **Label:** [SIMULATED, both primaries verified]. **Tier:** boundary. Positive pole: BranchNet (MICRO'20) offline CNN targe"
+    ],
+    [
+     3837,
+     "## Division 11 (wave 5) \u2014 d11-auto5: the superoptimization frontier beyond Souper/STOKE \u2014 verification is the new binding constraint"
+    ],
+    [
+     3839,
+     "Lane context: the STOKE/Souper frame (SW9; amended by D11B-7/8), the Souper"
+    ]
+   ],
+   "db_count": 13,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 3
+  },
+  "AlphaDev": {
+   "db": [
+    [
+     1027,
+     "## Division 11 \u2014 Auto-discovery: the AlphaDev program (d11-auto1)"
+    ],
+    [
+     1032,
+     "catalogued (phase4 + f11a), not re-logged. **The gap:** the entire *AlphaDev"
+    ],
+    [
+     1035,
+     "`alphadev|alphatensor|alphaevolve` across all catalogues: zero hits)."
+    ],
+    [
+     1040,
+     "### D11-1 \u2014 AlphaDev: the only AI-discovered routine shipped in a mainstream language runtime"
+    ],
+    [
+     1046,
+     "- **Cheapest falsifier (\u00bd day):** build the W2 kernels with post-LLVM-16 libc++ vs pre-AlphaDev libc++ `std::sort` on sort-heavy workloads; verify the"
+    ],
+    [
+     1048,
+     "### D11-2 \u2014 AlphaDev networks as sort base cases: up to ~2\u00d7 from a base-case substitution"
+    ]
+   ],
+   "db_count": 11,
+   "reps": [
+    "P7-auto3.md",
+    "P7-alg1.md",
+    "P7-X-RADIX.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 4
+  },
+  "superoptimiz": {
+   "db": [
+    [
+     214,
+     "merged D11B-7   from d11-auto2        \u2014 edited (amends SW9 superoptimization frame)"
+    ],
+    [
+     1029,
+     "Deconfliction: superoptimization (STOKE/Souper frame), LLM superoptimization"
+    ],
+    [
+     1044,
+     "- **Why missed:** phase4 catalogued superoptimization in its STOKE frame (\"too slow, toy\") and moved on; f11a covered the 2025+ LLM branch and treated"
+    ],
+    [
+     1058,
+     "- **Why missed:** the DB's search-lane entries are heuristics/configs or classical superoptimizers; an evolutionary agent finding both tiling wins *an"
+    ],
+    [
+     2107,
+     "- **Evidence:** \"A Synthesizing Superoptimizer\" (arXiv:1711.04422 / STTT): ~**2% average runtime** over -O2/-O3 (sometimes negative: 4.4% smaller but "
+    ],
+    [
+     2422,
+     "- **Evidence:** FlashMeta (OOPSLA'15) is PBE tooling \u2014 negative for kernel optimization. GreenThumb (CC'16, DOI 10.2895/\u2026): extensible superoptimizer "
+    ]
+   ],
+   "db_count": 19,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-compiler: PGO/BOLT": {
+  "BOLT": {
+   "db": [
+    [
+     637,
+     "- **Mechanism:** compiler emits prefetch/prioritization metadata along cold\u2192hot transitions; hardware prefetches at L1I/L2I with the hints. Software k"
+    ],
+    [
+     948,
+     "- **Single-core:** perfect by construction. **Band:** 0\u00d7 to adopt (no silicon path); a **calibration datum** \u2014 spatial execution bolted onto an OoO co"
+    ],
+    [
+     2235,
+     "- **Mechanism:** DCR (ISMM'06, Blackburn et al., IBM/Jikes RVM) reorders code at every JIT recompilation from the dynamic call graph \u2014 up to 16% (sim)"
+    ],
+    [
+     3527,
+     "Lane context: PGO/LTO/BOLT/Propeller-class and the devirt/inlining kill are"
+    ],
+    [
+     3535,
+     "- **Evidence table (each with its baseline named):** Pettis\u2013Hansen (PLDI'90): BB reordering +0.6\u201316.2%, +procedure reordering +2.1\u201320.3% (VAX, pre-PGO"
+    ],
+    [
+     3538,
+     "- **Caveats carried inline:** BOLT's \"52.1% without FDO/LTO\" is [unverified-exact \u2014 check Table 2 before citing]; Codestitcher's baseline composition "
+    ]
+   ],
+   "db_count": 13,
+   "reps": [
+    "P7-comp4.md",
+    "P7-os1.md",
+    "P7-comp5.md",
+    "P7-comp2.md",
+    "P7-comp3.md",
+    "P7-os3.md"
+   ],
+   "rep_count": 6
+  },
+  "PGO": {
+   "db": [
+    [
+     1691,
+     "### D5C2-5 \u2014 PGO+LTO measured gaps on real apps: the AutoFDO ceiling confirmed from six independent fleets [MEASURED, production \u2014 corroboration]"
+    ],
+    [
+     1693,
+     "- **Evidence:** Chromium M85 (up to +10% page loads; Speedometer 2.0 +11.4%/+7.7%); PostgreSQL+ClickBench (scan queries +10\u201317%; **AutoFDO ~nothing wi"
+    ],
+    [
+     1694,
+     "- **Reading:** the PGO+LTO class on real apps is **1.05\u20131.15\u00d7**, tails to ~1.2\u00d7 on database scans \u2014 the >1.2\u00d7 hope must come from passes *consuming* t"
+    ],
+    [
+     1695,
+     "- **Cheapest falsifier:** none needed (the campaign's own standard: cap PGO-class at +10% net of baseline)."
+    ],
+    [
+     1700,
+     "- **Why rate \u2260 gain:** an indirect call costs ~1\u20132 cycles over direct on modern OoO; the real win would need the inlining/unswitching cascade, capped "
+    ],
+    [
+     1900,
+     "- **Mechanism:** the catalogued tier-ladder floors (phase5 F2a \u00a73) price *steady-state*; the **warmup tax** (interpreted-tier execution + compile cycl"
+    ]
+   ],
+   "db_count": 21,
+   "reps": [
+    "P7-hist2.md",
+    "P7-auto2.md",
+    "P7-comp4.md",
+    "P7-alt1.md",
+    "P7-comp1.md",
+    "P7-os1.md",
+    "P7-comp5.md",
+    "P7-comp2.md",
+    "P7-comp3.md",
+    "P7-os3.md"
+   ],
+   "rep_count": 14
+  },
+  "AutoFDO": {
+   "db": [
+    [
+     166,
+     "merged D5C2-5   from d5-compiler2     \u2014 edited (corroborates phase4 AutoFDO ceiling)"
+    ],
+    [
+     1691,
+     "### D5C2-5 \u2014 PGO+LTO measured gaps on real apps: the AutoFDO ceiling confirmed from six independent fleets [MEASURED, production \u2014 corroboration]"
+    ],
+    [
+     1692,
+     "- **Staged by:** d5-compiler2. **Label:** [MEASURED, vendor/community, single-thread-relevant components]. **Tier:** corroboration of phase4's AutoFDO"
+    ],
+    [
+     1693,
+     "- **Evidence:** Chromium M85 (up to +10% page loads; Speedometer 2.0 +11.4%/+7.7%); PostgreSQL+ClickBench (scan queries +10\u201317%; **AutoFDO ~nothing wi"
+    ],
+    [
+     3069,
+     "| D5C2-5 (d5-compiler2) | phase4 AutoFDO ceiling | Corroboration (six independent fleets); no double-counting |"
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-comp2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-compiler: MLGO": {
+  "MLGO": {
+   "db": [
+    [
+     1030,
+     "(SuperCoder), MLGO bound, agentic/RL schedule search (ComPilot et al.), RL pass"
+    ],
+    [
+     1080,
+     "- **Why logged at all:** it converts f11a's \"polish layer\" verdict into a **two-regime law**: learned *heuristics* = polish (MLGO +1.5%); learned *dis"
+    ],
+    [
+     2046,
+     "FunSearch and the two-regime law \u2014 not re-logged); f11a's MLGO/cost-model/"
+    ],
+    [
+     2094,
+     "- **Significance:** five independent systems over 25 years (this + MLGO +1.5% + IRCompass 1.09% + Souper ~2% + stochastic RA \u22645%) fix the heuristic-sp"
+    ],
+    [
+     2111,
+     "### D11B-9 \u2014 Stochastic/evolutionary register allocation: big static wins, small runtime wins \u2014 explains MLGO's +1.5% [MEASURED, negative-space bounda"
+    ],
+    [
+     2113,
+     "- **Evidence:** stochastic RA improves **static spill cost ~40% over Appel\u2013George greedy** and ~5% over other strong approaches, but **runtime gains a"
+    ]
+   ],
+   "db_count": 12,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto2.md",
+    "P7-comp1.md",
+    "P7-comp3.md",
+    "P7-auto5.md",
+    "P7-auto1.md",
+    "P7-auto4.md"
+   ],
+   "rep_count": 7
+  }
+ },
+ "blind-compiler: layout choreography": {
+  "AoS|SoA": {
+   "db": [
+    [
+     1348,
+     "- **Mechanism:** 4-arm composition ladder (AoS scalar / +SIMD control / layout / layout+SIMD / +batch32+prefetch) run on a KV point-lookup (open addre"
+    ],
+    [
+     1349,
+     "- **Evidence:** KV: layout 1.28\u20131.29\u00d7, SIMD-on-AoS **0.88\u20130.89\u00d7 (negative)**, SIMD-on-SoA 1.36\u20131.42\u00d7, interaction (C/B)/(A/A2) **1.52\u20131.61\u00d7** \u2014 supera"
+    ],
+    [
+     1352,
+     "- **Band:** confirms the phase-4 T2 portfolio arithmetic; BFS's large layout step is the X2 representation result seen from the linked-adjacency end \u2014"
+    ],
+    [
+     2006,
+     "- **Novelty:** compendium A2 catalogs *blocking* (in-place tiling), not (a) packing as explicit copy-then-compute, (b) the TLB co-sizing rule, (c) the"
+    ],
+    [
+     2389,
+     "## Division 5 (wave 3) \u2014 d5-compiler3: automating the CSR/SoA transformation"
+    ],
+    [
+     2391,
+     "Lane context: answer to \"what could automate the 9.27\u00d7 CSR/SoA transformation for arbitrary structs?\" \u2014 nothing shipped does it profile-driven and ful"
+    ]
+   ],
+   "db_count": 22,
+   "reps": [
+    "E-IMV2.md",
+    "RT-ext2.md",
+    "P7-SZ23.md",
+    "P7-mem4.md"
+   ],
+   "rep_count": 4
+  },
+  "heap layout|data (re)?layout": {
+   "db": [
+    [
+     510,
+     "| 5 \u2014 Compiler (heap layout) | d5-compiler1 | 1 | 1 | d5-compiler2 | 7 | 7 |"
+    ],
+    [
+     793,
+     "## Division 5 \u2014 Compiler: profile-guided heap layout (d5-compiler1)"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-num1.md",
+    "P7-hist2.md",
+    "P7-alg4.md",
+    "P7-os1.md",
+    "P7-os2.md",
+    "P7-xd1.md",
+    "P7-os3.md",
+    "P7-mem1.md"
+   ],
+   "rep_count": 8
+  }
+ },
+ "blind-compiler: agentic kernels": {
+  "KernelEvolve": {
+   "db": [
+    [
+     1077,
+     "### D11-6 \u2014 KernelEvolve / CUDA-L2 / MaxCode: agentic-RL kernel discovery in production (boundary entry)"
+    ],
+    [
+     1079,
+     "- **Mechanism:** Meta's KernelEvolve (ISCA 2026 / arXiv:2512.23236): agentic RL generates and validates kernels in production with a **self-evolving s"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-auto3.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 2
+  },
+  "agentic": {
+   "db": [
+    [
+     1030,
+     "(SuperCoder), MLGO bound, agentic/RL schedule search (ComPilot et al.), RL pass"
+    ],
+    [
+     1077,
+     "### D11-6 \u2014 KernelEvolve / CUDA-L2 / MaxCode: agentic-RL kernel discovery in production (boundary entry)"
+    ],
+    [
+     1079,
+     "- **Mechanism:** Meta's KernelEvolve (ISCA 2026 / arXiv:2512.23236): agentic RL generates and validates kernels in production with a **self-evolving s"
+    ],
+    [
+     2087,
+     "- **Significance:** f11a catalogued learned cost models and agentic autotuning but not this *architecture* (surrogate-ranks, measurement-decides) \u2014 th"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-num5.md",
+    "P7-auto2.md",
+    "P7-comp1.md",
+    "P7-auto1.md"
+   ],
+   "rep_count": 4
+  },
+  "Kernel(Agent)?": {
+   "db": [
+    [
+     625,
+     "- **Band:** T3-concentrated (30\u201340% class on large-footprint binaries); ~1.0\u00d7 on tight T1/T2 kernels."
+    ],
+    [
+     626,
+     "- **Cheapest falsifier (~\u00bd day):** EV-2 kperf topdown (`frontend_retired.l1i_miss`-class, BTB-miss-class events) on our T2 kernels + one large legacy "
+    ],
+    [
+     651,
+     "- **Mechanism:** front-end stalls occupy **15\u201330% of all pipeline slots** on production fleet code (Kanev et al., ISCA 2015); many jobs show 5\u201310% of "
+    ],
+    [
+     691,
+     "- **Band (honest, law-constrained):** ~**1.5\u20131.9\u00d7** on memory-latency-bound segments as a *replacement* for software batch \u2014 a kilo-window is a latenc"
+    ],
+    [
+     721,
+     "- **Honesty cross-link (constraint on existing STRONG findings):** duplicate-load frequency is the upper bound on double-counting in serial-chain esti"
+    ],
+    [
+     722,
+     "- **Cheapest falsifier (1 day):** perf/LDQ-instrumented census on OUR kernels (Sattolo-corrected chains included): dynamic loads whose address+value m"
+    ]
+   ],
+   "db_count": 233,
+   "reps": [
+    "P7-num5.md",
+    "E-EV2S.md",
+    "P7-auto3.md",
+    "P7-num1.md",
+    "P7-isa3.md",
+    "P7-mem2.md",
+    "P7-hist3.md",
+    "P7-isa2.md",
+    "P7-mem3.md",
+    "P7-hist2.md"
+   ],
+   "rep_count": 68
+  }
+ },
+ "blind-data: FastLanes/bitpack": {
+  "FastLanes": {
+   "db": [
+    [
+     2799,
+     "Lane context: BitWeaving, ALP/FastLanes decode, FSST, BtrBlocks, zone maps catalogued (phase3/f7a); the decode-share profile, ridge law, dictionary-co"
+    ],
+    [
+     2805,
+     "- **Staged by:** d6-algo4. **Label:** [MEASURED, cross-hardware validation]. **Tier:** instrument (same tier as the walk-share audit). The scan is ban"
+    ],
+    [
+     2807,
+     "### D6d-3 \u2014 The FastLanes File Format (PVLDB'25): the first Parquet successor measured end-to-end"
+    ],
+    [
+     3673,
+     "- **Content:** the sweep found the same failure mode in every compression entry the DB owns (f7a-D7, f7a-D8, ALP/FastLanes, FSST): the lookup/scan sid"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-ds3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-data: X100 dict+vectorized": {
+  "X100": {
+   "db": [
+    [
+     1589,
+     "### D3M2-6 \u2014 Memory-side address generation: DX100 (ISCA'25) programmable-indirection accelerator [ACADEMIC, shared-accelerator FLAG]"
+    ],
+    [
+     1594,
+     "- **Cheapest falsifier (1 day):** in the D7 batch harness, software-model DX100 (sort/cluster indices before the gather loop) vs plain batch-16; if so"
+    ],
+    [
+     2301,
+     "- **Mechanism:** the enhanced memory controller executes dependent consumer \u00b5ops locally the moment miss data arrives, deleting the core\u2194MC round trip"
+    ],
+    [
+     2601,
+     "### D10C-07 \u2014 The MonetDB\u2192X100 materialization-grain lesson (graveyard amendment to the engine-switch entry)"
+    ],
+    [
+     2602,
+     "- **Staged by:** d10-xdom3. **Label:** [MEASURED, in-paper]. **Tier:** graveyard amendment. MonetDB v4 was columnar and abandoned anyway \u2014 it material"
+    ],
+    [
+     3478,
+     "- **Software-extractable fix:** page/bank-aware index ordering before a batched gather/scatter (bucket indices by page so a burst hits fewer rows) \u2014 e"
+    ]
+   ],
+   "db_count": 7,
+   "reps": [
+    "P7-xd2.md",
+    "P7-ds3.md"
+   ],
+   "rep_count": 2
+  },
+  "MonetDB": {
+   "db": [
+    [
+     2601,
+     "### D10C-07 \u2014 The MonetDB\u2192X100 materialization-grain lesson (graveyard amendment to the engine-switch entry)"
+    ],
+    [
+     2602,
+     "- **Staged by:** d10-xdom3. **Label:** [MEASURED, in-paper]. **Tier:** graveyard amendment. MonetDB v4 was columnar and abandoned anyway \u2014 it material"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-xd2.md",
+    "P7-xd3.md"
+   ],
+   "rep_count": 2
+  },
+  "dictionary encod": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-data: SwissTable/SIMD hash": {
+  "Swiss": {
+   "db": [
+    [
+     821,
+     "## Division 7 \u2014 Data structures: hashing beyond Swiss/F14 (d7-data1)"
+    ],
+    [
+     823,
+     "Deconfliction: Swiss/F14 metadata-first class (f7a-D1), IcebergHT (f7a-D2),"
+    ],
+    [
+     826,
+     "cache-touch/miss-latency bottleneck \u21d2 **max() against the catalogued Swiss/F14"
+    ],
+    [
+     834,
+     "- **Mechanism:** delete the chain *and* the open-addressed slot array's coupling: keys in a dense insertion-ordered array, values in a parallel array,"
+    ],
+    [
+     840,
+     "### D7D-2 \u2014 MultiTable: Swiss-class throughput at load factor up to 1.0"
+    ],
+    [
+     842,
+     "- **Mechanism:** bucketed layout with SIMD-scanned **8-bit byte filters** (uses all 8 bits Swiss wastes on the occupancy bit); lookups probe at most o"
+    ]
+   ],
+   "db_count": 16,
+   "reps": [
+    "P7-ds4.md",
+    "P7-alg4.md",
+    "RT-ext1.md"
+   ],
+   "rep_count": 3
+  },
+  "SIMD.*(hash|metadata)|hash.*SIMD": {
+   "db": [
+    [
+     834,
+     "- **Mechanism:** delete the chain *and* the open-addressed slot array's coupling: keys in a dense insertion-ordered array, values in a parallel array,"
+    ],
+    [
+     842,
+     "- **Mechanism:** bucketed layout with SIMD-scanned **8-bit byte filters** (uses all 8 bits Swiss wastes on the occupancy bit); lookups probe at most o"
+    ],
+    [
+     847,
+     "### D7D-3 \u2014 Tiny Pointer Hash Tables: O(1)-bit metadata, SIMD-fast"
+    ],
+    [
+     849,
+     "- **Mechanism:** per-key location metadata in O(1) bits (\"tiny pointer,\" 2\u20133 bits/slot regime) instead of Swiss's full byte/slot, then SIMD-scan finge"
+    ],
+    [
+     1348,
+     "- **Mechanism:** 4-arm composition ladder (AoS scalar / +SIMD control / layout / layout+SIMD / +batch32+prefetch) run on a KV point-lookup (open addre"
+    ],
+    [
+     1349,
+     "- **Evidence:** KV: layout 1.28\u20131.29\u00d7, SIMD-on-AoS **0.88\u20130.89\u00d7 (negative)**, SIMD-on-SoA 1.36\u20131.42\u00d7, interaction (C/B)/(A/A2) **1.52\u20131.61\u00d7** \u2014 supera"
+    ]
+   ],
+   "db_count": 18,
+   "reps": [
+    "P7-auto3.md",
+    "P7-ds4.md",
+    "P7-alg4.md",
+    "RT-ext1.md",
+    "E-IMV2.md"
+   ],
+   "rep_count": 5
+  }
+ },
+ "blind-data: PTHash/MPHF": {
+  "PTHash": {
+   "db": [
+    [
+     2518,
+     "- **Mechanism:** when the key domain is known/dense/static, `key \u2212 min` indexes the value array directly \u2014 the probe is *deleted*, not accelerated (Du"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-ds2.md"
+   ],
+   "rep_count": 1
+  },
+  "MPHF|perfect hash": {
+   "db": [
+    [
+     2476,
+     "Lane context: metadata-first (f7a-D1), Iceberg (f7a-D2), unchained/MultiTable/tiny-pointer/funnel/rapidhash (d7-data1), learned-index negative wave (d"
+    ],
+    [
+     2516,
+     "### D7c-7 \u2014 Perfect hashing in query engines: DuckDB perfect-hash aggregation + the MPH wave"
+    ],
+    [
+     3191,
+     "- **d7-data3:** \"Griffin MPHF\" / \"Bipartite PHF join\" \u2014 no primary sources, dropped;"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-ds5.md",
+    "P7-auto3.md",
+    "P7-alt5.md",
+    "RT-ext1.md",
+    "P7-comp2.md",
+    "P7-xd1.md",
+    "P7-auto1.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 8
+  }
+ },
+ "blind-data: pointer-free arrays": {
+  "implicit (index|tree)|pointer.?free": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-uarch: CPR/CFP": {
+  "CPR": {
+   "db": [
+    [
+     666,
+     "API limit and never ran. Dedup verdicts from the worker: CPR, kilo-instruction"
+    ],
+    [
+     688,
+     "- **Mechanism:** a core that (a) extracts DFG regions *at runtime* from an ordinary instruction stream (DiAG/CRIB-class: register-lane tags build the "
+    ],
+    [
+     689,
+     "- **Evidence:** CPR MICRO 2003 measured tables; CPROB IEEE 2009; Trace Processors MICRO 1999; DiAG ASPLOS 2021 (in-order bound 1.18\u00d7); Palacharla ISCA"
+    ],
+    [
+     700,
+     "### D2E-5 \u2014 CPROB: the checkpoint-commit lineage was alive until 2009"
+    ],
+    [
+     701,
+     "- **Staged by:** d2-exec1. **Label:** [ACADEMIC]. **Tier:** \u2014 (strengthening citation; extends the catalogued CPR entry)."
+    ],
+    [
+     702,
+     "- **Mechanism/evidence:** \"Checkpoint Processing with Opportunistic Minimal Recovery\" (IEEE, 2009) \u2014 the last published descendant of the CPR line. Es"
+    ]
+   ],
+   "db_count": 16,
+   "reps": [
+    "P7-alt5.md",
+    "E-CD1.md",
+    "P7-ua4.md",
+    "P7-auto5.md"
+   ],
+   "rep_count": 4
+  },
+  "checkpoint processing": {
+   "db": [
+    [
+     702,
+     "- **Mechanism/evidence:** \"Checkpoint Processing with Opportunistic Minimal Recovery\" (IEEE, 2009) \u2014 the last published descendant of the CPR line. Es"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-ua4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-uarch: FDIP": {
+  "FDIP": {
+   "db": [
+    [
+     622,
+     "- **Evidence:** Asheim et al. (NTNU), BTB-X, HPCA 2023 (arXiv:2301.03899): **geomean 39% speedup over FDIP on server workloads (up to 83%)** at fixed "
+    ],
+    [
+     623,
+     "- **Why missed:** every DB branch entry is an *accuracy* entry; BTB capacity/latency as a fetch-bandwidth limiter was never catalogued; \"branch runahe"
+    ],
+    [
+     630,
+     "- **Mechanism:** plain FDIP prefetches every predicted path; PDIP ranks prefetch candidates by branch-prediction confidence + branch density, spending"
+    ],
+    [
+     631,
+     "- **Evidence:** Godala et al. (Princeton/CMU), ASPLOS 2024: **+3.2% IPC geomean across 16 server workloads, up to +5.1% (Cassandra)** over FDIP at a 4"
+    ],
+    [
+     638,
+     "- **Evidence:** ASPLOS 2025: **+6.6% average over FDIP** on 11 server workloads."
+    ],
+    [
+     2214,
+     "### D1F3-2 \u2014 FDIP re-baselining family (ISPASS'21 industry perspective; Twig; Entangling/wrong-path; miss-regions)"
+    ]
+   ],
+   "db_count": 8,
+   "reps": [],
+   "rep_count": 0
+  },
+  "fetch.?directed": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-hist1.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-uarch: value prediction": {
+  "value prediction": {
+   "db": [
+    [
+     1473,
+     "value prediction). Sibling d2-exec1's CD-EDGE/Trace-Processor entries not"
+    ],
+    [
+     1478,
+     "- **Mechanism:** runahead stalls on dependent misses \u2014 the next chase address isn't returned yet. AVD exploits `next_pointer = this_pointer + delta` s"
+    ],
+    [
+     1969,
+     "- **Mechanism/finding:** the dissertation + \"Approaching 10 IPC via Superspeculation\" (IEEE Computer 1997) predicted **9 IPC harmonic mean (up to 19)*"
+    ],
+    [
+     1975,
+     "reconfirmed a **second time, with post-2015 evidence**: value prediction's own"
+    ],
+    [
+     2258,
+     "- **Single-core:** exact (per-PC tables, one stream). Not value prediction \u2014 order metadata only."
+    ],
+    [
+     2573,
+     "- **Staged by:** d9-hist3. **Label:** [ACADEMIC (PACT'00) + MEASURED patent record]. **Tier:** T3 niche. Predict store-silence, let dependent loads by"
+    ]
+   ],
+   "db_count": 9,
+   "reps": [
+    "P7-mem3.md",
+    "P7-ua3.md",
+    "P7-ua4.md",
+    "P7-ua1.md",
+    "P7-hist5.md"
+   ],
+   "rep_count": 5
+  },
+  "EVES": {
+   "db": [
+    [
+     1772,
+     "### D6b-8 \u2014 Hyperscan-class SIMD automata matching: shufti/truffle sieves + hybrid NFA/DFA [MEASURED, production + peer-reviewed]"
+    ],
+    [
+     1774,
+     "- **Mechanism:** two-layer transform: (1) SIMD character-class sieves (shufti/truffle) disqualify most stream positions with one shuffle/compare befor"
+    ],
+    [
+     2780,
+     "- **Staged by:** d5-compiler4. **Label:** [ACADEMIC]. **Tier:** enabler. Query-directed selective heap cloning achieves exhaustive-cloning precision a"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-alg1.md",
+    "P7-alg5.md",
+    "P7-comp2.md",
+    "P7-xd4.md",
+    "P7-ua4.md",
+    "RT-ext3.md",
+    "RT-ext2.md",
+    "P7-xd5.md",
+    "P7-os3.md",
+    "P7-alg3.md"
+   ],
+   "rep_count": 15
+  }
+ },
+ "blind-uarch: branch > TAGE": {
+  "Bullseye": {
+   "db": [
+    [
+     657,
+     "- **Mechanism/evidence:** Bullseye predictor (arXiv:2506.06773, 2025; 28 KB subsystem on top of 159 KB TAGE-SC-L); IP-CaT (ISCA 2026, arXiv:2605.12433"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-ua2.md",
+    "P7-ua1.md",
+    "P7-auto5.md"
+   ],
+   "rep_count": 3
+  },
+  "BranchNet": {
+   "db": [
+    [
+     2620,
+     "### D11C-4 \u2014 Learned branch-training policies, bounded from both poles: BranchNet vs MLP-TAGE"
+    ],
+    [
+     2621,
+     "- **Staged by:** d11-auto3. **Label:** [SIMULATED, both primaries verified]. **Tier:** boundary. Positive pole: BranchNet (MICRO'20) offline CNN targe"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-ua1.md",
+    "P7-auto5.md",
+    "P7-isa5.md"
+   ],
+   "rep_count": 3
+  },
+  "indirect branch": {
+   "db": [
+    [
+     2677,
+     "- **Staged by:** d1-front4 (N-F4-1). **Label:** [ACADEMIC, primary]. **Tier:** T2/T3. The lane was never priced: perfect prediction of ALL indirect br"
+    ],
+    [
+     3171,
+     "- **d1-front4:** \"Multipath-based indirect branch predictor\" (Seznec-attributed) \u2014"
+    ],
+    [
+     3314,
+     "### N-F5-1 \u2014 Software-supplied dispatch-target metadata + hardware lookahead engine: the dispatch indirect branch does not need to be predicted at all"
+    ],
+    [
+     3325,
+     "- **Evidence:** eliminating dispatch mispredictions yielded **up to 3.17\u00d7 over threaded-code interpreters** on 2003-era CPUs; switch-dispatch mispredi"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-comp4.md",
+    "P7-ua1.md",
+    "P7-isa5.md"
+   ],
+   "rep_count": 3
+  },
+  "TAGE": {
+   "db": [
+    [
+     4,
+     "entry staged by the fourteen wave-1 division/cross-domain reports in `phase6/`"
+    ],
+    [
+     22,
+     "staged CANDIDATE/pending-confirmation, not amended into the law."
+    ],
+    [
+     26,
+     "`phase5/NOVELTY_DB.md` (full, incl. all staged-entry sections)."
+    ],
+    [
+     502,
+     "**Entry counts per division** (staged \u2192 merged; \"merged\" = final entries in this file):"
+    ],
+    [
+     504,
+     "| Division / section | Wave-1 source | Staged | Merged | Wave-2 source(s) | W2 staged | W2 merged |"
+    ],
+    [
+     521,
+     "| **Total** | | **70 staged** | **69 merged** | | **97 staged** | **93 merged (incl. 2 absorbed into wave-1 entries)** |"
+    ]
+   ],
+   "db_count": 567,
+   "reps": [
+    "P7-num5.md",
+    "E-EV2S.md",
+    "P7-ds5.md",
+    "P7-auto3.md",
+    "P7-num1.md",
+    "P7-isa3.md",
+    "P7-mem2.md",
+    "P7-ds1.md",
+    "P7-hist3.md",
+    "P7-isa2.md"
+   ],
+   "rep_count": 59
+  }
+ },
+ "blind-uarch: store sets": {
+  "store set": {
+   "db": [
+    [
+     2255,
+     "### D2E3-1 \u2014 Store sets (Chrysos & Emer, ISCA'98): the catalogued phrase with no catalogued paper"
+    ],
+    [
+     2264,
+     "- **Mechanism:** color sets classify loads/stores into speculation levels; dependence enforced by color order \u2014 at small table sizes beats store sets "
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-isa2.md",
+    "P7-mem3.md",
+    "P7-ua3.md",
+    "P7-ua5.md"
+   ],
+   "rep_count": 4
+  },
+  "memory dependence": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-mem3.md",
+    "P7-ua3.md",
+    "P7-SZ23.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-uarch: Pythia/SPP/Bingo": {
+  "Pythia": {
+   "db": [
+    [
+     2609,
+     "Lane context: RL prefetchers (Bingo/Pythia/MLOP) and MLGO-class catalogued; the supervised/classifier pole, compiler-metadata-to-prefetcher co-design,"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-auto5.md"
+   ],
+   "rep_count": 1
+  },
+  "Bingo": {
+   "db": [
+    [
+     2609,
+     "Lane context: RL prefetchers (Bingo/Pythia/MLOP) and MLGO-class catalogued; the supervised/classifier pole, compiler-metadata-to-prefetcher co-design,"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-auto5.md"
+   ],
+   "rep_count": 1
+  },
+  "SPP\\+?PPF": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-auto5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-uarch: AI/RL DSE": {
+  "AlphaZero": {
+   "db": [
+    [
+     1042,
+     "- **Mechanism:** sorting reframed as a single-player \"AssemblyGame\": AlphaZero-lineage RL (deep network + MCTS) plays moves = x86 instructions against"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [],
+   "rep_count": 0
+  }
+ },
+ "blind-uarch: TLS/helper threads": {
+  "helper thread": {
+   "db": [
+    [
+     977,
+     "- **Single-core:** yes \u2014 reduces busy-waiting; no second core needed (SMT-helper variant flagged out-of-scope for strict single-core). **Band:** \u22480 on"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-ua4.md"
+   ],
+   "rep_count": 1
+  },
+  "pre.?execution": {
+   "db": [
+    [
+     1499,
+     "### D2E2-4 \u2014 Front-End Dependence Chain Extraction (2026) \u2014 and its coverage hole, which bounds ALL history-based pre-execution [ACADEMIC, recent]"
+    ],
+    [
+     2253,
+     "Lane context: fills the entire memory-dependence-prediction (MDP) literature gap (the phase-4 header's two words \"memory rename/disambiguation\" had ze"
+    ],
+    [
+     2310,
+     "- **Cheapest falsifier (2 days, sim):** ChampSim-class pre-execution engine vs manual batch-16 (4.11\u00d7 anchor): kill if <80% of batch on structure-know"
+    ]
+   ],
+   "db_count": 3,
+   "reps": [
+    "P7-ua3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-isa: AES/SHA/CLMUL": {
+  "AES.?NI": {
+   "db": [
+    [
+     2974,
+     "- **Staged by:** d12-alt4. **Label:** [SIMULATED, layout-anchored]. **Tier:** T1 evidence keep. In-SRAM bulk bit-ops run AES 74\u00d7 / SHA-3 67\u00d7 faster th"
+    ],
+    [
+     3801,
+     "- **Single-core:** exact (bits = lanes in one register file). **Band:** ~0\u00d7 on AES-NI-class hardware (absorbed \u2014 D10E-2); 2\u201310\u00d7 on cipher primitives *"
+    ],
+    [
+     3803,
+     "### D10E-2 \u2014 The AES-NI lesson: the measured software\u2192ISA absorption ladder, its adoption timeline, and its boundary rule (with a counter-example)"
+    ],
+    [
+     3805,
+     "- **The ladder:** software table AES ~15\u201318 c/B (2000s) \u2192 bitsliced CT AES **7.59 c/B** (2009) \u2192 AES-NI **1.28\u20131.76 c/B** (Westmere 2010, vendor) \u2192 VA"
+    ],
+    [
+     3807,
+     "- **The boundary rule + counter-example:** AES-NI won because AES is *fixed-function-shaped* (fixed rounds, fixed S-box, no data-dependent control flo"
+    ],
+    [
+     3812,
+     "- **The table:** AES-128-ECB AES-NI 1.28 c/B; VAES-GCM ~0.5\u20131 c/B (design 0.16); ChaCha20 AVX2 1.36\u20131.43 c/B (Goll & Gueron, Haswell); SHA-256: softwa"
+    ]
+   ],
+   "db_count": 6,
+   "reps": [
+    "P7-isa2.md"
+   ],
+   "rep_count": 1
+  },
+  "SHA.?NI": {
+   "db": [
+    [
+     3812,
+     "- **The table:** AES-128-ECB AES-NI 1.28 c/B; VAES-GCM ~0.5\u20131 c/B (design 0.16); ChaCha20 AVX2 1.36\u20131.43 c/B (Goll & Gueron, Haswell); SHA-256: softwa"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [],
+   "rep_count": 0
+  },
+  "CLMUL": {
+   "db": [
+    [
+     1759,
+     "- **Mechanism:** CRC-32 = polynomial remainder over GF(2); `PCLMULQDQ`/`pmull` folds 64-byte blocks into the running CRC (Barrett final reduction) \u2014 a"
+    ],
+    [
+     1760,
+     "- **Evidence:** ~8 bytes/cycle on Skylake-class vs ~1\u20131.5 for slicing-by-8 tables; 12\u219230\u219261\u219281 GB/s (portable\u2192CLMUL\u2192AVX2\u2192AVX512) in independent 2024\u20132"
+    ],
+    [
+     1762,
+     "- **Cheapest falsifier (hours):** benchmark the campaign build with table CRC vs CLMUL-folded CRC at 1 MiB/4 KiB buffers, identical CRC outputs; kill "
+    ],
+    [
+     3789,
+     "Lane context: domain ISA units (compendium E3), CLMUL-CRC (D6b-6), SWAR"
+    ],
+    [
+     3799,
+     "- **Mechanism:** constant-time code cannot index memory by secret data (leak + unhideable load-use latency); the escape replaces the memory read with "
+    ],
+    [
+     3827,
+     "- **Staged by:** d10-xdom5. **Label:** [MEASURED, peer-reviewed (arXiv:1503.03465; J. Cryptographic Engineering), single-core, Haswell]. **Tier:** T2 "
+    ]
+   ],
+   "db_count": 8,
+   "reps": [
+    "P7-isa1.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-isa: AMX/SME": {
+  "AMX": {
+   "db": [
+    [
+     1115,
+     "- **Single-core:** compliant as a hardware co-processor invoked from the single thread \u2014 the same class the DB grants AMX/SME and AMU. **Band:** not a"
+    ],
+    [
+     1123,
+     "- **Single-core:** same definitional question as AMX \u2014 if AMX/SME are in-bounds as core-attached engines invoked from one thread, this is in-bounds (n"
+    ],
+    [
+     1163,
+     "- **Single-core:** as D12a-02 \u2014 an on-die fabric clocked from the same thread is the AMX analogy taken to its limit. **Band:** enabler constant; the f"
+    ],
+    [
+     1320,
+     "- **Mechanism (the rule):** the campaign already admits core-attached fixed-function engines invoked from the single thread (AMX/SME \"ISA baseline\", A"
+    ],
+    [
+     2005,
+     "- **Mechanism:** the BLAS lineage separates compute from layout with an explicit **packing step**: copy sub-panels into contiguous padded buffers size"
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-num1.md",
+    "P7-isa3.md",
+    "P7-isa2.md",
+    "P7-num4.md",
+    "P7-alt4.md",
+    "P7-alt3.md",
+    "P7-isa1.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 8
+  },
+  "SME": {
+   "db": [
+    [
+     7,
+     "attribution preserved, evidence labels preserved, single-core assessment,"
+    ],
+    [
+     970,
+     "- **Why it earns a slot:** the \"ecosystem kills non-von-Neumann ISAs\" claim currently rests on one era (2000s US academia); Sigma-1/EM-4 extend it to "
+    ],
+    [
+     1115,
+     "- **Single-core:** compliant as a hardware co-processor invoked from the single thread \u2014 the same class the DB grants AMX/SME and AMU. **Band:** not a"
+    ],
+    [
+     1123,
+     "- **Single-core:** same definitional question as AMX \u2014 if AMX/SME are in-bounds as core-attached engines invoked from one thread, this is in-bounds (n"
+    ],
+    [
+     1320,
+     "- **Mechanism (the rule):** the campaign already admits core-attached fixed-function engines invoked from the single thread (AMX/SME \"ISA baseline\", A"
+    ],
+    [
+     1332,
+     "assessment \u00b7 potential band \u00b7 cheapest falsifier. The two MEASURED experiment"
+    ]
+   ],
+   "db_count": 9,
+   "reps": [
+    "P7-isa3.md",
+    "P7-isa2.md",
+    "P7-hist2.md",
+    "P7-auto2.md",
+    "P7-alt5.md",
+    "P7-alt1.md",
+    "RT-ext4.md",
+    "P7-alt4.md",
+    "P7-alt3.md",
+    "P7-ua5.md"
+   ],
+   "rep_count": 14
+  }
+ },
+ "blind-isa: AVX-512/SVE/RVV": {
+  "AVX.?512": {
+   "db": [
+    [
+     1738,
+     "- **Evidence:** Google vqsort (2022): ~**10\u00d7 vs std::sort on AVX-512**; Blacher, Giesen, Kuehne, \"Vectorized and performance-portable Quicksort\" (arXi"
+    ],
+    [
+     1739,
+     "- **Single-core:** fully. **Band:** 5\u201310\u00d7 (AVX-512) / 2\u20134\u00d7 (AVX-2) vs std::sort on sort segments; exact-same output."
+    ],
+    [
+     1740,
+     "- **Cheapest falsifier (\u00bd day):** sort 10\u2077 int64 + 10\u2077 uint16 keys single-thread vs std::sort, identical sinks; kill if <2\u00d7 on AVX-512."
+    ],
+    [
+     1760,
+     "- **Evidence:** ~8 bytes/cycle on Skylake-class vs ~1\u20131.5 for slicing-by-8 tables; 12\u219230\u219261\u219281 GB/s (portable\u2192CLMUL\u2192AVX2\u2192AVX512) in independent 2024\u20132"
+    ],
+    [
+     3434,
+     "### R3 \u2014 SIMD scatter-add with hardware conflict detection: AVX-512CD is the shipping mechanism, and its measured record is honestly mixed"
+    ],
+    [
+     3435,
+     "- **Staged by:** d3-mem5. **Label:** [MEASURED, primary table (Mu\u0142a, 0x80.pl, Xeon W-2104)] + [MEASURED, secondary, pending verification (Colfax SKL-A"
+    ]
+   ],
+   "db_count": 9,
+   "reps": [
+    "P7-num1.md",
+    "P7-hist3.md",
+    "RT-ext2.md",
+    "P7-os3.md",
+    "P7-isa1.md",
+    "P7-ds3.md",
+    "P7-isa5.md",
+    "P7-isa4.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 9
+  },
+  "SVE": {
+   "db": [
+    [
+     3436,
+     "- **Mechanism:** `VPGATHERDD` \u2192 add \u2192 `VPCONFLICTD` detects intra-vector duplicate indices \u2192 resolution (or Mu\u0142a's no-resolution-loop variant) \u2192 `VPSC"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-num1.md",
+    "P7-isa3.md",
+    "P7-isa2.md",
+    "P7-auto2.md",
+    "P7-isa1.md",
+    "P7-isa5.md",
+    "P7-isa4.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 8
+  },
+  "RVV": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-isa3.md",
+    "P7-isa1.md",
+    "P7-isa5.md",
+    "P7-isa4.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 5
+  },
+  "predicat": {
+   "db": [
+    [
+     1019,
+     "- **Single-core:** fully \u2014 canonical implementations single-threaded. **Band:** ~N/log N-class force-evaluation reduction on wide-timescale-range syst"
+    ],
+    [
+     1305,
+     "- **Staged by:** d10-xdom1. **Label:** [MEASURED, third-party, cross-field]. **Tier:** methodology \u2014 a *predicate*, not a multiplier; attach as a boun"
+    ],
+    [
+     1308,
+     "- **Single-core:** fully \u2014 both classes are single-core; the criterion is a workload predicate. **Band:** de-rating/applicability entry; no direct \u00d7."
+    ],
+    [
+     1316,
+     "- **Band:** de-rating entry \u2014 caps where F9A-1/F9A-3-class claims apply. **Cheapest falsifier:** not needed for the rule; the rule is a requirement im"
+    ],
+    [
+     1737,
+     "- **Mechanism:** SIMD partition \u2014 compare a full vector against the pivot, compress-store matches to both sides (`vpcompressb`-class): a branchless pa"
+    ],
+    [
+     1801,
+     "- **Mechanism:** Bloom answers only membership; SuRF is a fast succinct trie (LOUDS-dense/ sparse) that also answers *range* predicates and range coun"
+    ]
+   ],
+   "db_count": 23,
+   "reps": [
+    "P7-isa2.md",
+    "P7-auto2.md",
+    "E-BDL.md",
+    "P7-alt5.md",
+    "P7-alg4.md",
+    "P7-xd2.md",
+    "P7-comp1.md",
+    "P7-comp5.md",
+    "P7-alg5.md",
+    "P7-xd1.md"
+   ],
+   "rep_count": 18
+  }
+ },
+ "blind-isa: ERMSB": {
+  "ERMSB": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-isa4.md"
+   ],
+   "rep_count": 1
+  },
+  "REP MOVSB|rep movs": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-isa4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-isa: ZOL": {
+  "zero.?overhead loop": {
+   "db": [
+    [
+     2905,
+     "- **Staged by:** d10-xdom4. **Label:** [MEASURED, historical + vendor]. **Tier:** addendum to D10B-1. DSPstone (1994/95): C compilers ran FIR convolut"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-hist1.md"
+   ],
+   "rep_count": 1
+  },
+  "hardware loop": {
+   "db": [
+    [
+     2917,
+     "- **Staged by:** d10-xdom4. **Label:** [MEASURED (CMSIS/Peterchev-Sanders) / THEOREM (Schuchman dither)]. **Tier:** T1-embedded lane. Q15 fixed-point "
+    ],
+    [
+     3331,
+     "- **Evidence:** ~8.5\u00d7 faster than the pure interpreter, ~2.1\u00d7 slower than a warmed JIT on simple all-hardware loops (embedded.com analysis \u2014 ratios bl"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-hist3.md",
+    "P7-hist5.md"
+   ],
+   "rep_count": 2
+  },
+  "loop buffer": {
+   "db": [
+    [
+     1390,
+     "## Division 1 (wave 2) \u2014 d1-front2: \u00b5op-cache miss handling, predecode, loop buffers, wide-supply purity, large BTBs, L2I policy"
+    ],
+    [
+     1421,
+     "- **Evidence:** UC-Check (MICRO 2021, SNU): first systematic characterization of shipping x86 \u00b5op caches \u2014 miss = *decoder-re-engagement* penalty, uti"
+    ],
+    [
+     1426,
+     "### D1F2-4 \u2014 Loop buffers under SMT-off: SKL150 proves loop-capture correctness is SMT-bound; the SMT-off upsizing is unshipped [MEASURED vendor+third"
+    ],
+    [
+     1428,
+     "- **Mechanism:** Intel killed the LSD on Skylake via microcode for erratum **SKL150** \u2014 an SMT-*only* correctness bug; with SMT off the whole LSD bug "
+    ],
+    [
+     1429,
+     "- **Evidence:** SKL150 (microcode withdrawal, 2017); Arm Cortex-A77 loop buffer; Dougall Johnson Firestorm census."
+    ],
+    [
+     2221,
+     "### D1F3-3 \u2014 LSD-vs-\u00b5op-cache measured verdict: industry dropped the loop buffer (counter-amendment to D1F2-4)"
+    ]
+   ],
+   "db_count": 7,
+   "reps": [
+    "P7-alt5.md",
+    "P7-ua2.md",
+    "P7-hist1.md",
+    "P7-hist5.md"
+   ],
+   "rep_count": 4
+  }
+ },
+ "blind-isa: PEXT/BMI": {
+  "PEXT": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-isa2.md",
+    "P7-ds4.md",
+    "P7-ds3.md",
+    "P7-isa4.md"
+   ],
+   "rep_count": 4
+  },
+  "PDEP": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ds4.md",
+    "P7-ds3.md",
+    "P7-isa4.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-isa: VLIW/Itanium": {
+  "VLIW": {
+   "db": [
+    [
+     939,
+     "(s4 N-S4-2), MTA/XMT, VLIW/EPIC, TTA \u2014 all catalogued; \"TRAPT\" does not exist."
+    ],
+    [
+     1931,
+     "bits, Monsoon, VLIW/EPIC-class \u2014 all catalogued; d9-hist1's entries untouched."
+    ],
+    [
+     1939,
+     "- **Single-core:** fully (VLIW is one instruction stream)."
+    ],
+    [
+     1997,
+     "- **Mechanism:** Iterative Modulo Scheduling (Rau, MICRO'94 \u2014 II-exact kernel schedule, rotating registers, explicit prologue/epilogue; the algorithm "
+    ],
+    [
+     2000,
+     "- **Band:** standalone on an OoO core ~1\u20133% suite-level; >5% on loops the window couldn't overlap (in-order/small-window regimes historically pay 2\u20134\u00d7"
+    ],
+    [
+     2575,
+     "### D9H3-6 \u2014 Trace-scheduling follow-ups: percolation (\u2192DAISY, closure), sentinel scheduling (\u2192Itanium ld.s, closure), tree-VLIW (STRAIGHT-subsumed fa"
+    ]
+   ],
+   "db_count": 16,
+   "reps": [
+    "P7-hist3.md",
+    "P7-hist2.md",
+    "P7-alt1.md",
+    "P7-alt4.md",
+    "RT-ext3.md",
+    "P7-alt2.md",
+    "P7-SZ23.md"
+   ],
+   "rep_count": 7
+  },
+  "Itanium": {
+   "db": [
+    [
+     2575,
+     "### D9H3-6 \u2014 Trace-scheduling follow-ups: percolation (\u2192DAISY, closure), sentinel scheduling (\u2192Itanium ld.s, closure), tree-VLIW (STRAIGHT-subsumed fa"
+    ],
+    [
+     2576,
+     "- **Staged by:** d9-hist3. **Label:** [ACADEMIC]. All three: no new mechanism; percolation became DAISY's engine (already inherited via the T3 plan); "
+    ],
+    [
+     2727,
+     "- **Staged by:** d3-mem4 (N1); **merged-with D7c-5** (d7-data3's staged anchor). **Label:** [MEASURED, peer-reviewed; simulator on Itanium 2]. **Tier:"
+    ],
+    [
+     2875,
+     "## Division 9 (wave 4) \u2014 d9-hist4: the mainframe lineage and the Itanium deferred-fault ledger"
+    ],
+    [
+     2877,
+     "Lane context: Elbrus E2K, Multiflow, transputer-adjacent graveyard lanes catalogued; the mainframe lineage (zero entries), Itanium's measured recovery"
+    ],
+    [
+     2888,
+     "### D9H4-4 \u2014 Itanium's measured deferred-fault ledger: recovery tiered 0 / 8 / 18 / ~200 cycles; failures <0.5%"
+    ]
+   ],
+   "db_count": 11,
+   "reps": [
+    "P7-hist3.md",
+    "P7-isa2.md",
+    "P7-hist2.md",
+    "P7-xd2.md",
+    "P7-comp1.md",
+    "P7-comp3.md",
+    "P7-alt2.md",
+    "P7-os3.md",
+    "P7-isa4.md"
+   ],
+   "rep_count": 9
+  },
+  "Multiflow": {
+   "db": [
+    [
+     1928,
+     "## Division 9 (wave 2) \u2014 d9-hist2: graveyard sweep 2 \u2014 Multiflow, LISP machines, HEP/MTA arithmetic, trace processors"
+    ],
+    [
+     1934,
+     "### D9H2-1 \u2014 Multiflow TRACE: the measured capture rate of a static scheduler \u2014 41.6% of peak, the graveyard's HIGHEST \u2014 extends D9H-0 [MEASURED, in-p"
+    ],
+    [
+     1941,
+     "- **Cheapest falsifier (\u00bd day):** `llvm-mca` (or an MIR trace-scheduling pass) on E2f hash-join/BFS kernels at a synthetic 7-wide model; if a modern s"
+    ],
+    [
+     2558,
+     "Lane context: tagged-token/ETS, AMULET, Multiflow, DAISY, Rock scout all catalogued; the Manchester dataflow machine, counterflow, silent-store patent"
+    ],
+    [
+     2877,
+     "Lane context: Elbrus E2K, Multiflow, transputer-adjacent graveyard lanes catalogued; the mainframe lineage (zero entries), Itanium's measured recovery"
+    ],
+    [
+     3113,
+     "- **d9-hist2:** none dropped \u2014 all candidate machines resolved by deconfliction rulings (iAPX 432/tagged memory and Tera MTA-as-machine catalogued; Mo"
+    ]
+   ],
+   "db_count": 6,
+   "reps": [
+    "RT-ext3.md"
+   ],
+   "rep_count": 1
+  },
+  "EPIC": {
+   "db": [
+    [
+     939,
+     "(s4 N-S4-2), MTA/XMT, VLIW/EPIC, TTA \u2014 all catalogued; \"TRAPT\" does not exist."
+    ],
+    [
+     1931,
+     "bits, Monsoon, VLIW/EPIC-class \u2014 all catalogued; d9-hist1's entries untouched."
+    ],
+    [
+     2387,
+     "**Amendment note (append to D12b-05, not a new entry):** the 2025 EPIC proposal (arXiv:2510.03943) still assigns short-reach low-latency communication"
+    ],
+    [
+     3113,
+     "- **d9-hist2:** none dropped \u2014 all candidate machines resolved by deconfliction rulings (iAPX 432/tagged memory and Tera MTA-as-machine catalogued; Mo"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-hist2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-isa: TSX/HTM": {
+  "TSX": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ua4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-os: DPDK/SPDK": {
+  "DPDK": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-os4.md"
+   ],
+   "rep_count": 1
+  },
+  "SPDK": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-os4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-os: exokernel": {},
+ "blind-os: Arrakis": {},
+ "blind-os: io_uring": {
+  "io_uring": {
+   "db": [
+    [
+     1862,
+     "- **Mechanism:** a user-registered eBPF hook executes *inside the NVMe driver's completion path*: an index lookup (B+tree internal-node reads) chains "
+    ],
+    [
+     1865,
+     "- **Cheapest falsifier (1 day):** single-threaded B+tree-point-lookup-over-NVMe three ways \u2014 read() loop / io_uring single-issuer / XRP \u2014 EV-1 paired "
+    ],
+    [
+     1913,
+     "### D8-OS2-9 \u2014 FUSE over io_uring (Linux 6.14): per-core shared-memory rings for user-space filesystems [MEASURED, kernel]"
+    ],
+    [
+     1918,
+     "- **Cheapest falsifier (\u00bd day):** FUSE passthrough FS, /dev/fuse loop vs 6.14 fuse-over-io_uring, single job, EV-1."
+    ],
+    [
+     1920,
+     "### D8-OS2-10 \u2014 io_uring passthrough (IORING_OP_URING_CMD): bypassing VFS+block for NVMe [MEASURED, blog-grade rigor]"
+    ],
+    [
+     1922,
+     "- **Mechanism/evidence:** raw NVMe command submission through io_uring passthrough bypasses VFS and the block layer; reported **~20% throughput gains*"
+    ]
+   ],
+   "db_count": 10,
+   "reps": [
+    "P7-hist3.md",
+    "P7-os4.md",
+    "P7-os2.md"
+   ],
+   "rep_count": 3
+  },
+  "io.?uring": {
+   "db": [
+    [
+     1862,
+     "- **Mechanism:** a user-registered eBPF hook executes *inside the NVMe driver's completion path*: an index lookup (B+tree internal-node reads) chains "
+    ],
+    [
+     1865,
+     "- **Cheapest falsifier (1 day):** single-threaded B+tree-point-lookup-over-NVMe three ways \u2014 read() loop / io_uring single-issuer / XRP \u2014 EV-1 paired "
+    ],
+    [
+     1913,
+     "### D8-OS2-9 \u2014 FUSE over io_uring (Linux 6.14): per-core shared-memory rings for user-space filesystems [MEASURED, kernel]"
+    ],
+    [
+     1918,
+     "- **Cheapest falsifier (\u00bd day):** FUSE passthrough FS, /dev/fuse loop vs 6.14 fuse-over-io_uring, single job, EV-1."
+    ],
+    [
+     1920,
+     "### D8-OS2-10 \u2014 io_uring passthrough (IORING_OP_URING_CMD): bypassing VFS+block for NVMe [MEASURED, blog-grade rigor]"
+    ],
+    [
+     1922,
+     "- **Mechanism/evidence:** raw NVMe command submission through io_uring passthrough bypasses VFS and the block layer; reported **~20% throughput gains*"
+    ]
+   ],
+   "db_count": 10,
+   "reps": [
+    "P7-hist3.md",
+    "P7-os4.md",
+    "P7-os2.md"
+   ],
+   "rep_count": 3
+  }
+ },
+ "blind-os: eBPF/XDP": {
+  "eBPF": {
+   "db": [
+    [
+     1860,
+     "### D8-OS2-1 \u2014 XRP: in-kernel storage functions with eBPF \u2014 the third syscall-elimination mechanism [ACADEMIC, MEASURED in-paper]"
+    ],
+    [
+     1862,
+     "- **Mechanism:** a user-registered eBPF hook executes *inside the NVMe driver's completion path*: an index lookup (B+tree internal-node reads) chains "
+    ],
+    [
+     3888,
+     "### D11E-7 \u2014 EPSO: superoptimization inside a production verifier-as-oracle (eBPF): 795 cached rules, +6.6% avg runtime on real kernel hot paths \u2014 res"
+    ],
+    [
+     3891,
+     "- **Evidence:** 795 rules; up to 68.87% / average **24.37%** program-size reduction vs Clang; average **6.60% runtime reduction** on real eBPF project"
+    ],
+    [
+     3892,
+     "- **Novelty:** zero hits; **resolves the \"Vine/eBPF LLM superoptimizer\" thread dropped by both f11a and f8a** \u2014 the verified eBPF-superoptimization li"
+    ],
+    [
+     3893,
+     "- **Single-core:** full (eBPF programs execute single-threaded per CPU). **Band:** 1.0\u20131.07\u00d7 runtime on interpreter-adjacent hot paths; 1.24\u00d7 size cla"
+    ]
+   ],
+   "db_count": 6,
+   "reps": [
+    "P7-os4.md",
+    "P7-os2.md"
+   ],
+   "rep_count": 2
+  },
+  "XDP": {
+   "db": [
+    [
+     3891,
+     "- **Evidence:** 795 rules; up to 68.87% / average **24.37%** program-size reduction vs Clang; average **6.60% runtime reduction** on real eBPF project"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-os4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-os: unikernel": {
+  "LibOS|library OS": {
+   "db": [
+    [
+     1862,
+     "- **Mechanism:** a user-registered eBPF hook executes *inside the NVMe driver's completion path*: an index lookup (B+tree internal-node reads) chains "
+    ],
+    [
+     1887,
+     "- **Significance:** the vDSO pattern is catalogued; EPT-switch-as-syscall with a measured cycle price is not. Adjacent to F2-05.4 (library OS) but no "
+    ]
+   ],
+   "db_count": 2,
+   "reps": [],
+   "rep_count": 0
+  }
+ },
+ "blind-os: JIT vs interp": {
+  "interpreter": {
+   "db": [
+    [
+     807,
+     "- **Honest replication estimate:** on Google's workload class the mechanism likely replicates (internally consistent lineage 7.3% \u2192 14% \u2192 21.7%) but t"
+    ],
+    [
+     1702,
+     "- **Cheapest falsifier (1 day):** virtual-heavy kernel (interpreter-style dispatch) with `-fprofile-instr-use` devirt + strict-vtable-pointers; <2% \u21d2 "
+    ],
+    [
+     1709,
+     "- **Cheapest falsifier (2 days):** hand-apply Hundt transforms on a fat-node W2-class kernel (interpreter object graph/trie) vs EV-1 harness; then che"
+    ],
+    [
+     2525,
+     "Lane context: compendium SW8 prices JIT specialization (5\u201350\u00d7 vs interpreter) and f2a logs the managed floor (1.1\u20131.6\u00d7 C2-vs-C hot loops); neither eve"
+    ],
+    [
+     2527,
+     "### D8-OS3-1 (RT-1) \u2014 Interpreter dispatch folklore inversion: threaded code \u2248 switch on modern predictors"
+    ],
+    [
+     2529,
+     "- **Evidence:** Ertl & Gregg (JILP'03): switch dispatch >50% of runtime, threaded ~2\u00d7 faster \u2014 the old world. Rohou, Swamy, Seznec (Inria, 2015): on T"
+    ]
+   ],
+   "db_count": 20,
+   "reps": [
+    "P7-mem3.md",
+    "P7-comp4.md",
+    "P7-xd2.md",
+    "P7-ua2.md",
+    "P7-comp5.md",
+    "P7-os2.md",
+    "P7-ua5.md",
+    "P7-ua1.md",
+    "P7-comp3.md",
+    "P7-os3.md"
+   ],
+   "rep_count": 11
+  },
+  "V8": {
+   "db": [
+    [
+     1900,
+     "- **Mechanism:** the catalogued tier-ladder floors (phase5 F2a \u00a73) price *steady-state*; the **warmup tax** (interpreted-tier execution + compile cycl"
+    ],
+    [
+     2412,
+     "### D5W3-5 \u2014 JIT representation specialization: solved for collections (PyPy strategies, V8 elements kinds), unsolved for struct fields \u2014 the sharpest"
+    ],
+    [
+     2414,
+     "- **Mechanism/evidence:** PyPy list strategies (OOPSLA'13 storage strategies), V8 elements kinds, JSC unboxed arrays: automatic, default-on, shipped r"
+    ],
+    [
+     2534,
+     "- **Evidence:** JVM warmup \u224821 s, constant across data sizes (Lion et al., OSDI'16); V8 tier thresholds ~8/~500/~6,000 invocations (Ignition\u2192Sparkplug"
+    ],
+    [
+     2541,
+     "- **Staged by:** d8-os3. **Label:** [MEASURED, peer-reviewed (IEEE 2016 V8 check-overhead study; ECOOP'17 Graal deopt study)]. **Tier:** T2. Steady-st"
+    ],
+    [
+     3331,
+     "- **Evidence:** ~8.5\u00d7 faster than the pure interpreter, ~2.1\u00d7 slower than a warmed JIT on simple all-hardware loops (embedded.com analysis \u2014 ratios bl"
+    ]
+   ],
+   "db_count": 7,
+   "reps": [
+    "P7-isa3.md",
+    "P7-hist2.md",
+    "P7-ua3.md",
+    "P7-os1.md",
+    "P7-comp5.md",
+    "P7-alt2.md",
+    "P7-xd5.md",
+    "P7-hist1.md",
+    "P7-mem4.md",
+    "P7-isa4.md"
+   ],
+   "rep_count": 11
+  }
+ },
+ "blind-os: CPU isolation": {
+  "isolcpus": {
+   "db": [
+    [
+     1908,
+     "- **Mechanism:** what an OS could change *today, config-only*, for one hot thread: (1) `nohz_full`+`isolcpus`+`rcu_nocbs`+IRQ steering \u2014 on-core inter"
+    ],
+    [
+     3697,
+     "- **Consequence:** F2-05.5's \"pin (Apple thread policy QoS-class)\" rule is **unrealizable as written on the campaign's own rig**; the achievable macOS"
+    ],
+    [
+     3725,
+     "- **Evidence (the ladder):** (1) Mazouz/etal (HPCS 2011): pinning improves *stability* even where mean gains are insignificant \u2014 variance is the first"
+    ],
+    [
+     3726,
+     "- **Protocol consequence (the amendment):** the campaign's rule should read \"**pinning (Linux/Windows) reduces variance and is necessary; it is not su"
+    ]
+   ],
+   "db_count": 4,
+   "reps": [
+    "P7-os4.md",
+    "P7-mem1.md"
+   ],
+   "rep_count": 2
+  },
+  "nohz": {
+   "db": [
+    [
+     1908,
+     "- **Mechanism:** what an OS could change *today, config-only*, for one hot thread: (1) `nohz_full`+`isolcpus`+`rcu_nocbs`+IRQ steering \u2014 on-core inter"
+    ],
+    [
+     1909,
+     "- **Purity flag:** `nohz_full` needs \u22651 housekeeping core \u2014 the *measured thread* stays single-threaded; state as \"one hot thread, OS-supported by a b"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-os4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-num: randomized NLA": {
+  "randomized (SVD|NLA|linear)": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num5.md",
+    "P7-xd3.md",
+    "P7-num2.md"
+   ],
+   "rep_count": 3
+  },
+  "sketch.?and.?solve|sketch and solve": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-num: FMM/H-matrix": {
+  "fast multipole|FMM": {
+   "db": [
+    [
+     1174,
+     "Deconfliction: phase4 D6 has FMM/hierarchical matrices (the *interaction* stage)"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-num2.md"
+   ],
+   "rep_count": 1
+  },
+  "H.?matrix": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num4.md",
+    "P7-num2.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-num: nested dissection": {
+  "nested dissection": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num3.md"
+   ],
+   "rep_count": 1
+  },
+  "CHOLMOD": {
+   "db": [
+    [
+     2405,
+     "- **Mechanism/evidence:** decouple symbolic sparsity analysis from the numerical kernel; generated code beats tuned libraries (avg 3.8\u00d7 over Eigen, 1."
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-num1.md",
+    "P7-num3.md"
+   ],
+   "rep_count": 2
+  },
+  "fill.?reduc": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-num: multigrid": {},
+ "blind-num: QMC/RFF": {},
+ "blind-num: reverse-mode AD": {},
+ "blind-num: Karatsuba/NTT": {
+  "Karatsuba": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num5.md"
+   ],
+   "rep_count": 1
+  },
+  "Toom.?Cook": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-num5.md"
+   ],
+   "rep_count": 1
+  },
+  "NTT": {
+   "db": [
+    [
+     1752,
+     "- **Mechanism:** for a divisor fixed across a batch, precompute one magic multiplier; per element, multiply-high + shift replaces the multi-cycle `div"
+    ],
+    [
+     4041,
+     "- **d10-xdom5:** \"bitsliced AES on AVX2 reaches ~1.9\u20132.0 c/B\" \u2014 unattributable GitHub-class claims; **dropped** (D10E-1 stands on the verified 7.59 c/"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-num5.md",
+    "P7-xd3.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-hist: TRIPS/EDGE": {
+  "TRIPS": {
+   "db": [
+    [
+     667,
+     "windows, EDGE/TRIPS, CRIB, CFP, Freeway, Forward Slice Core, CFD, DiAG,"
+    ],
+    [
+     680,
+     "- **Mechanism:** spatial dataflow cache with STEER control and wave ordering (Swanson et al., MICRO 2003 / TOCS 2007); checkpoints only for coarse spe"
+    ],
+    [
+     682,
+     "- **Why it matters:** the cleanest **null result** in the dataflow literature for single-thread performance; with DiAG (1.18\u00d7) and TRIPS compiled (0.6"
+    ],
+    [
+     688,
+     "- **Mechanism:** a core that (a) extracts DFG regions *at runtime* from an ordinary instruction stream (DiAG/CRIB-class: register-lane tags build the "
+    ],
+    [
+     689,
+     "- **Evidence:** CPR MICRO 2003 measured tables; CPROB IEEE 2009; Trace Processors MICRO 1999; DiAG ASPLOS 2021 (in-order bound 1.18\u00d7); Palacharla ISCA"
+    ],
+    [
+     691,
+     "- **Band (honest, law-constrained):** ~**1.5\u20131.9\u00d7** on memory-latency-bound segments as a *replacement* for software batch \u2014 a kilo-window is a latenc"
+    ]
+   ],
+   "db_count": 23,
+   "reps": [
+    "E-CD1.md",
+    "P7-xd2.md",
+    "P7-ua4.md",
+    "P7-alt2.md",
+    "P7-xd5.md",
+    "P7-mem4.md"
+   ],
+   "rep_count": 6
+  },
+  "EDGE": {
+   "db": [
+    [
+     12,
+     "Appendix A/B, the ledger, and the counts table. The wave-3 and wave-4"
+    ],
+    [
+     54,
+     "## NOVELTY LEDGER (one line per merge)"
+    ],
+    [
+     637,
+     "- **Mechanism:** compiler emits prefetch/prioritization metadata along cold\u2192hot transitions; hardware prefetches at L1I/L2I with the hints. Software k"
+    ],
+    [
+     667,
+     "windows, EDGE/TRIPS, CRIB, CFP, Freeway, Forward Slice Core, CFD, DiAG,"
+    ],
+    [
+     686,
+     "### D2E-3 \u2014 CD-EDGE: checkpointed dataflow execution (THE division discovery)"
+    ],
+    [
+     688,
+     "- **Mechanism:** a core that (a) extracts DFG regions *at runtime* from an ordinary instruction stream (DiAG/CRIB-class: register-lane tags build the "
+    ]
+   ],
+   "db_count": 66,
+   "reps": [
+    "P7-num5.md",
+    "P7-ds5.md",
+    "P7-auto3.md",
+    "P7-num1.md",
+    "P7-mem2.md",
+    "P7-isa2.md",
+    "P7-mem3.md",
+    "P7-num4.md",
+    "P7-ds4.md",
+    "E-BDL.md"
+   ],
+   "rep_count": 53
+  }
+ },
+ "blind-hist: Cray vectors": {
+  "Cray": {
+   "db": [
+    [
+     1945,
+     "- **Mechanism/evidence:** Convex C-series (1983\u201395): auto-vectorizing Fortran compiler was the actual product; died between Cray above and RISC workst"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-hist4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-hist: tagged memory": {
+  "tagged memory|Symbolics|Lisp machine|CHERI": {
+   "db": [
+    [
+     1928,
+     "## Division 9 (wave 2) \u2014 d9-hist2: graveyard sweep 2 \u2014 Multiflow, LISP machines, HEP/MTA arithmetic, trace processors"
+    ],
+    [
+     1930,
+     "Lane context: iAPX 432 / tagged memory, Tera MTA-as-machine, HEP full/empty"
+    ],
+    [
+     1956,
+     "### D9H2-4 \u2014 LISP machines \u2192 the hardware GC barrier lineage: a twice-proven single-core mechanism managed runtimes lost to silicon economics, not phy"
+    ],
+    [
+     1958,
+     "- **Mechanism:** LISP machines (Symbolics 3600/Lambda/Ivory, LMI, TI Explorer) ran type checks *and* GC support (forwarding pointers, read/write barri"
+    ],
+    [
+     1959,
+     "- **Why it earns a slot:** answers the assignment's \"LISP machines \u2014 revival case for managed runtimes?\" with a sharper claim than the catalogued tagg"
+    ],
+    [
+     3113,
+     "- **d9-hist2:** none dropped \u2014 all candidate machines resolved by deconfliction rulings (iAPX 432/tagged memory and Tera MTA-as-machine catalogued; Mo"
+    ]
+   ],
+   "db_count": 7,
+   "reps": [
+    "P7-hist3.md",
+    "P7-hist2.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-hist: Monsoon": {
+  "Monsoon": {
+   "db": [
+    [
+     668,
+     "Monsoon ETS (s4 N-S4-2), ordered-shred probe design \u2014 all catalogued, not re-logged."
+    ],
+    [
+     938,
+     "Deconfliction verdict: TRIPS/EDGE, RAW/MAJC/iWarp (summary level), Monsoon ETS"
+    ],
+    [
+     976,
+     "- **Mechanism:** user-space **wait-on-memory-address without spinning** \u2014 the hardware blocks the core until the monitored line is written (UMONITOR/U"
+    ],
+    [
+     1931,
+     "bits, Monsoon, VLIW/EPIC-class \u2014 all catalogued; d9-hist1's entries untouched."
+    ],
+    [
+     3093,
+     "- **d9-hist1:** \"TRAPT\" \u2014 no such architecture exists (probable garbling of TRIPS); PlayDoh (HP Labs) \u2014 never built, no numbers; Tilera / Tera / MTA-2"
+    ],
+    [
+     3113,
+     "- **d9-hist2:** none dropped \u2014 all candidate machines resolved by deconfliction rulings (iAPX 432/tagged memory and Tera MTA-as-machine catalogued; Mo"
+    ]
+   ],
+   "db_count": 6,
+   "reps": [
+    "P7-alt5.md",
+    "P7-alt2.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-hist: Mill belt": {},
+ "blind-hist: EV8/SMT": {
+  "EV8|21464": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-hist2.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-xdom: minimizers": {
+  "minimizer": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-xd4.md"
+   ],
+   "rep_count": 1
+  },
+  "minimap": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-xd4.md"
+   ],
+   "rep_count": 1
+  },
+  "winnowing|seed.?and.?extend": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-xd4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-xdom: learned indexes": {
+  "learned index": {
+   "db": [
+    [
+     1793,
+     "## Division 7 (wave 2) \u2014 d7-data2: learned indexes, range filters, interpolation search, FSST, adaptive-BST negative"
+    ],
+    [
+     1809,
+     "- **Evidence:** (1) Li et al., PVLDB 16(8) 2023: no learned index beats traditional indexes across all datasets; **fail on string keys**; dataset-depe"
+    ],
+    [
+     1814,
+     "### D7b-3 \u2014 SIP/TIP interpolation search: the model-based lookup that beat the B-tree *before* learned indexes [MEASURED, primary PDF]"
+    ],
+    [
+     1816,
+     "- **Mechanism:** interpolate the key's expected position (one-step linear model) instead of the middle; SIP adds guard steps (worst case O(log n)); TI"
+    ],
+    [
+     3658,
+     "- **Members:** dynamic PGM-index (PVLDB 13(8) 2020 \u2014 delta buffers + periodic merge; author-reported 71% faster / 1140\u00d7 less space vs B+-tree; third-p"
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-ds5.md",
+    "P7-ds4.md",
+    "P7-xd2.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 4
+  },
+  "PGM.?index|RMI": {
+   "db": [
+    [
+     802,
+     "- **Mechanism:** PreFix internals = dynamic object identifiers (site \u00d7 call-path context), context-sensitive hot-site selection (<10 sites own most ac"
+    ],
+    [
+     805,
+     "- **P3 `ColocateAndRecycle`** (defer until P1 passes): link-time region, profile-determined offsets, lifetime-recycled slots; pure cache effect \u2014 if t"
+    ],
+    [
+     919,
+     "### D8-OS-6 \u2014 Permission-flip elimination via protection keys: mprotect's shootdown, deleted"
+    ],
+    [
+     921,
+     "- **Mechanism:** `mprotect()` writes PTEs \u2192 TLB shootdown \u2192 \u00b5s-class stall per flip. Intel MPK (`pkey_mprotect`) moves per-page permissions into the p"
+    ],
+    [
+     923,
+     "- **Campaign translation:** every runtime permission-flip idea \u2014 ODeSSy-style guard-page fast-loop cloning (F8a), W^X JIT tiers, heap quarantine \u2014 pay"
+    ],
+    [
+     926,
+     "- **Cheapest falsifier (\u00bd day):** microbench: flip a guard page 10\u2076\u00d7/s via mprotect vs pkey_mprotect, single thread, Linux x86; verify the \u00b5s\u2192ns trans"
+    ]
+   ],
+   "db_count": 28,
+   "reps": [
+    "P7-num5.md",
+    "P7-ds5.md",
+    "P7-isa3.md",
+    "P7-mem2.md",
+    "P7-hist3.md",
+    "P7-isa2.md",
+    "P7-hist2.md",
+    "P7-ds4.md",
+    "P7-auto2.md",
+    "P7-alt5.md"
+   ],
+   "rep_count": 38
+  }
+ },
+ "blind-xdom: succinct compute": {
+  "succinct": {
+   "db": [
+    [
+     1087,
+     "2. **Search over representation switches (the X2 class)** \u2014 the campaign's largest result (BFS CSR \u22485,300\u00d7) was found by human insight; no system sear"
+    ],
+    [
+     1799,
+     "### D7b-1 \u2014 SuRF / Proteus: range-capable succinct filters \u2014 the filter lane's ordered-workload member [MEASURED, third-party]"
+    ],
+    [
+     1801,
+     "- **Mechanism:** Bloom answers only membership; SuRF is a fast succinct trie (LOUDS-dense/ sparse) that also answers *range* predicates and range coun"
+    ],
+    [
+     2828,
+     "## Division 7 (wave 4) \u2014 d7-data4: adaptive/hot-set structures, succinct end-to-end wins"
+    ],
+    [
+     2830,
+     "Lane context: Swiss/Iceberg/unchained/MultiTable, learned-index negatives, Robin Hood, production probe paths (D7c) catalogued. The hot/cold productio"
+    ],
+    [
+     2850,
+     "### D7e-7 \u2014 Succinct structures in hot loops: the end-to-end win set, with a shape rule"
+    ]
+   ],
+   "db_count": 10,
+   "reps": [
+    "P7-alg4.md",
+    "P7-xd4.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 3
+  },
+  "rank.?select|rank/select": {
+   "db": [
+    [
+     1795,
+     "Lane context: Swiss/F14, Iceberg, rank/select wave, Elias-Fano, ART, Maple"
+    ],
+    [
+     2851,
+     "- **Staged by:** d7-data4. **Label:** [MEASURED end-to-end, three instances]. **Tier:** T1/T2. BWA-MEM2: 1.7\u20133.2\u00d7 end-to-end at bit-identical output ("
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-ds4.md",
+    "P7-alg4.md",
+    "P7-xd4.md",
+    "P7-ds2.md"
+   ],
+   "rep_count": 4
+  }
+ },
+ "blind-xdom: BVH": {},
+ "blind-xdom: AMR": {},
+ "blind-alt: spatial/CGRA": {
+  "CGRA": {
+   "db": [
+    [
+     2636,
+     "### D12c-2 \u2014 Post-2015 CGRA census: every measured single-thread win is vs in-order/VLIW/DSP baselines; none vs a modern OoO core"
+    ],
+    [
+     2637,
+     "- **Staged by:** d12-alt3 (F2). **Label:** [MEASURED, in-paper, baseline-sensitive]. **Tier:** census/negative. FDRA (TRETS'23) 1.79\u20132.53\u00d7 vs VLIW; Mo"
+    ],
+    [
+     2657,
+     "Dropped in Division 12 (wave 3): \"X-28 at 4.75 GHz\" (unverifiable), \"4\u00d7 vs CPU at 1.6\u00d7 area overhead\" (unattributable secondhand), CRISP's 83\u00d7 (weak b"
+    ],
+    [
+     2959,
+     "Lane context: d12-alt1/2/3 own FPGA/PIM/CGRA lanes; the associative/bit-serial generation, TPU scalar paths, and the 2024\u201325 in-SRAM census were absen"
+    ],
+    [
+     3105,
+     "- **d1-front2:** a modern (2015\u20132026) peer-reviewed trace-cache revival \u2014 none found (the trace cache survives only as the \u00b5op cache; honest statement"
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-alt5.md",
+    "P7-alt1.md",
+    "P7-alt4.md",
+    "P7-alt3.md",
+    "RT-ext3.md",
+    "P7-alt2.md",
+    "P7-SZ23.md",
+    "P7-hist5.md"
+   ],
+   "rep_count": 8
+  },
+  "systolic": {
+   "db": [
+    [
+     2897,
+     "### D9H4-7 \u2014 iWarp: systolic register-chain delivery measured; general code ran at \u22481 op/cycle"
+    ],
+    [
+     2898,
+     "- **Staged by:** d9-hist4. **Label:** [MEASURED, in-paper + secondary]. **Tier:** extension to the catalogued iWarp stub. One cell: 20 MIPS peak, comm"
+    ]
+   ],
+   "db_count": 2,
+   "reps": [
+    "P7-alt4.md",
+    "P7-hist4.md"
+   ],
+   "rep_count": 2
+  },
+  "Plasticine": {
+   "db": [
+    [
+     945,
+     "- **Mechanism:** a small reconfigurable switch-fabric datapath *inside* a general-purpose core's pipeline: OoO core keeps control flow and memory; the"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-alt1.md",
+    "P7-alt2.md"
+   ],
+   "rep_count": 2
+  }
+ },
+ "blind-alt: UPMEM": {
+  "UPMEM": {
+   "db": [
+    [
+     2137,
+     "### D12b-1 \u2014 UPMEM measured single-DPU constants: a weak in-order core behind \u00b5s-scale host walls \u2014 no single-thread path [MEASURED, shipping hardware"
+    ],
+    [
+     2138,
+     "- **Staged by:** d12-alt2. **Label:** [MEASURED, real UPMEM hardware (G\u00f3mez-Luna et al., arXiv:2105.03814 / ICCD'22 lineage; IRISA GenoPIM 2024; OLTPi"
+    ],
+    [
+     2140,
+     "- **The single-thread arithmetic:** one host-thread index lookup pays a \u00b5s-class offload round trip vs a ~0.3\u20130.5 \u00b5s host-side chase \u2014 the offload *lo"
+    ],
+    [
+     2142,
+     "- **Bound placed:** any future PIM-single-thread proposal must beat DIVA-on-silicon (D12b-6) AND UPMEM-on-silicon (this entry). *(Absorbs D12b-7: OLTP"
+    ],
+    [
+     2143,
+     "- **Cheapest falsifier:** none needed beyond the arithmetic; if disputed, one afternoon timing a single host-thread B+tree lookup vs a `dpu_alloc(1)` "
+    ],
+    [
+     2178,
+     "- **Cheapest falsifier:** none needed (bound entry); any new proposal claiming >3\u00d7 single-thread PIM must explain why it beats both DIVA-on-silicon an"
+    ]
+   ],
+   "db_count": 10,
+   "reps": [
+    "P7-isa2.md",
+    "P7-alt3.md"
+   ],
+   "rep_count": 2
+  },
+  "processing.?in.?memory|PIM": {
+   "db": [
+    [
+     1320,
+     "- **Mechanism (the rule):** the campaign already admits core-attached fixed-function engines invoked from the single thread (AMX/SME \"ISA baseline\", A"
+    ],
+    [
+     2131,
+     "Lane context: sibling d12-alt1 owns the FPGA lane; phase5 F12a owns the PIM/CIM"
+    ],
+    [
+     2138,
+     "- **Staged by:** d12-alt2. **Label:** [MEASURED, real UPMEM hardware (G\u00f3mez-Luna et al., arXiv:2105.03814 / ICCD'22 lineage; IRISA GenoPIM 2024; OLTPi"
+    ],
+    [
+     2140,
+     "- **The single-thread arithmetic:** one host-thread index lookup pays a \u00b5s-class offload round trip vs a ~0.3\u20130.5 \u00b5s host-side chase \u2014 the offload *lo"
+    ],
+    [
+     2142,
+     "- **Bound placed:** any future PIM-single-thread proposal must beat DIVA-on-silicon (D12b-6) AND UPMEM-on-silicon (this entry). *(Absorbs D12b-7: OLTP"
+    ],
+    [
+     2145,
+     "### D12b-2 \u2014 HBM-PIM single-bank mode: the hardware itself concedes the single-thread case [ACADEMIC/SPEC \u2014 mode taxonomy on a taped-out design]"
+    ]
+   ],
+   "db_count": 24,
+   "reps": [
+    "P7-isa2.md",
+    "P7-alt5.md",
+    "P7-alt1.md",
+    "P7-alt3.md"
+   ],
+   "rep_count": 4
+  }
+ },
+ "blind-alt: Ambit": {
+  "Ambit": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-ua3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-alt: HBM-PIM": {
+  "Aquabolt|HBM.?PIM": {
+   "db": [
+    [
+     1320,
+     "- **Mechanism (the rule):** the campaign already admits core-attached fixed-function engines invoked from the single thread (AMX/SME \"ISA baseline\", A"
+    ],
+    [
+     2145,
+     "### D12b-2 \u2014 HBM-PIM single-bank mode: the hardware itself concedes the single-thread case [ACADEMIC/SPEC \u2014 mode taxonomy on a taped-out design]"
+    ],
+    [
+     2147,
+     "- **Mechanism:** HBM-PIM puts 32-wide FP16 SIMD units at each bank. In **single-bank (SB) mode** \u2014 the mode a single thread's serial request stream dr"
+    ],
+    [
+     3116,
+     "- **d12-alt2:** \"14 ns per 64-bit MRAM word\" in-DPU hop latency \u2014 secondhand only, unverifiable in budget; even at face value it cannot survive the \u00b5s"
+    ],
+    [
+     3952,
+     "- **Why it matters despite the flag:** the first catalogued design that moves *exact integer equality search* (the campaign's flagship kernel) into DR"
+    ]
+   ],
+   "db_count": 5,
+   "reps": [
+    "P7-alt3.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-alt: Groq LPU": {
+  "Groq": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-alt4.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-alt: SambaNova": {
+  "RDU": {
+   "db": [],
+   "db_count": 0,
+   "reps": [
+    "P7-comp5.md"
+   ],
+   "rep_count": 1
+  }
+ },
+ "blind-alt: Tesseract": {
+  "Tesseract": {
+   "db": [
+    [
+     2314,
+     "- **Content:** IMPICA's own numbers decompose to per-hop miss latency at 60\u201370% of baseline \u21d2 serial single-core value ~1.4\u20131.7\u00d7/hop (end-to-end 1.92\u00d7"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [
+    "P7-isa2.md"
+   ],
+   "rep_count": 1
+  },
+  "GraphP": {
+   "db": [
+    [
+     2314,
+     "- **Content:** IMPICA's own numbers decompose to per-hop miss latency at 60\u201370% of baseline \u21d2 serial single-core value ~1.4\u20131.7\u00d7/hop (end-to-end 1.92\u00d7"
+    ]
+   ],
+   "db_count": 1,
+   "reps": [],
+   "rep_count": 0
+  }
+ }
+}
