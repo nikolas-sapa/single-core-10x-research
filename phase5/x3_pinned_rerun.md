@@ -41,3 +41,24 @@ dependent baseline: 6.42 ± 0.85 ms per 1.048M hops (≈6.1 ns/hop).
 X3 remains PARTIAL: this covers the chase family. The W2-band claims at DRAM
 residency and the hash-join/BFS families still need pinned re-runs (the
 c1/c5 harnesses already provide pinned n=7 data for those).
+
+## Addendum (same day): DRAM-regime pinned re-measurement — the 18× claim REPLICATES
+
+Harness: `experiments/benchmarks/chase_variants_dram.c` (N=2^24 = 64 MiB
+table, HOPS=2^21), 5 pinned reps, raw `phase5/raw/x3_chase_dram_pinned.csv`.
+
+dependent: 183.4 ± 13.2 ms/Mhop ≈ **175 ns/hop — true DRAM regime**.
+
+| k | batch-k | kchain-k |
+|---|---|---|
+| 4 | 3.26 ± 0.09 | 2.96 ± 0.03 |
+| 8 | 4.87 ± 1.65 | 4.79 ± 0.36 |
+| 16 | 10.12 ± 0.41 | 7.33 ± 1.47 |
+| 32 | **18.10 ± 1.15** | 7.20 ± 0.37 |
+
+**Verdicts:** (1) The previously recorded 18.2× DRAM-regime number replicates
+under pinning (18.10 ± 1.15) — the batch family's DRAM claim is now
+[MEASURED, pinned, REPLICATED]. (2) The 4 MiB pessimism (10.6× pinned vs 13.8×
+recorded) was a regime artifact: at 64 MiB the pinned number matches the
+record. (3) Batch dominance over round-robin interleave widens with latency
+(18.1 vs 7.2 at k=32) — Law 6 strengthened.
