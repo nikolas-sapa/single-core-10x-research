@@ -1,0 +1,194 @@
+P7-X-F1 analysis — 54 booked sessions (36 primary + 18 time-separated s3) (quiet-bar launches, sink gates passed)
+============================================================================================================
+
+### FORM uni (PRIMARY) — byte accounts {'E64': 12, 'E16': 6, 'L64': 8, 'L16': 2}, write-stream {'E64': 4, 'E16': 4, 'L64': 0, 'L16': 0}
+
+-- v0 --
+   L1 floors raw (ms): {'E64': 0.0088, 'E16': 0.0086, 'L64': 0.0087, 'L16': 0.0079}
+   L1 floors x2048 (ms): {'E64': 17.952, 'E16': 17.696, 'L64': 17.797, 'L16': 16.262}
+   DRAM geomeans (ms): {'E64': 17.735, 'E16': 17.51, 'L64': 16.086, 'L16': 15.993}   per-session: {'E64': [17.313, 18.439, 17.474], 'E16': [17.503, 17.657, 17.371], 'L64': [16.085, 16.185, 15.988], 'L16': [16.031, 16.07, 15.878]}
+   anchored traffic price d: UNSCALED 2.00963 | SCALED -0.21387 ms/B-row-unit
+   C1 (E64/E16): meas 1.013 [0.990, 1.036] n=42
+        pred unscaled 1.999 (dev -49.3% FAIL) | pred scaled 0.937 (dev +8.0% PASS)
+   C2 (E64/L64): meas 1.103 [1.074, 1.132] n=42
+        pred unscaled 1.500 (dev -26.5% FAIL) | pred scaled 0.956 (dev +15.3% PASS)
+   C3 (L64/L16): meas 1.006 [0.997, 1.014] n=42
+        pred unscaled 3.994 (dev -74.8% FAIL) | pred scaled 1.016 (dev -1.0% PASS)
+        A11: scaled fit DEGENERATE (d<=0): additive model has no traffic term here — vacuous
+   F1b: C3 = 1.006 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.009 [0.968, 1.051] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 0.994 [0.966, 1.023] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 0.914 [0.886, 0.943] n=42 -> HOLD (bar 1.15)
+
+-- v1 --
+   L1 floors raw (ms): {'E64': 0.0087, 'E16': 0.0083, 'L64': 0.0085, 'L16': 0.0081}
+   L1 floors x2048 (ms): {'E64': 17.727, 'E16': 17.03, 'L64': 17.48, 'L16': 16.487}
+   DRAM geomeans (ms): {'E64': 17.858, 'E16': 18.074, 'L64': 17.027, 'L16': 16.609}   per-session: {'E64': [17.719, 18.001, 17.854], 'E16': [17.585, 18.267, 18.379], 'L64': [16.202, 17.015, 17.905], 'L16': [16.248, 16.558, 17.03]}
+   anchored traffic price d: UNSCALED 2.12726 | SCALED -0.05669 ms/B-row-unit
+   C1 (E64/E16): meas 0.988 [0.967, 1.010] n=42
+        pred unscaled 1.999 (dev -50.6% FAIL) | pred scaled 1.021 (dev -3.3% PASS)
+   C2 (E64/L64): meas 1.049 [1.006, 1.093] n=42
+        pred unscaled 1.500 (dev -30.1% FAIL) | pred scaled 1.001 (dev +4.8% PASS)
+   C3 (L64/L16): meas 1.025 [0.986, 1.065] n=42
+        pred unscaled 3.994 (dev -74.3% FAIL) | pred scaled 1.040 (dev -1.4% PASS)
+        A11: scaled fit DEGENERATE (d<=0): additive model has no traffic term here — vacuous
+   F1b: C3 = 1.025 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.014 [0.977, 1.053] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 0.974 [0.945, 1.004] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 0.943 [0.915, 0.972] n=42 -> HOLD (bar 1.15)
+
+-- v2 --
+   L1 floors raw (ms): {'E64': 0.0086, 'E16': 0.0084, 'L64': 0.0084, 'L16': 0.008}
+   L1 floors x2048 (ms): {'E64': 17.687, 'E16': 17.299, 'L64': 17.195, 'L16': 16.412}
+   DRAM geomeans (ms): {'E64': 17.878, 'E16': 17.862, 'L64': 16.733, 'L16': 16.603}   per-session: {'E64': [17.655, 17.977, 18.006], 'E16': [17.35, 18.07, 18.178], 'L64': [16.625, 17.05, 16.53], 'L16': [16.151, 16.759, 16.908]}
+   anchored traffic price d: UNSCALED 2.09061 | SCALED -0.05770 ms/B-row-unit
+   C1 (E64/E16): meas 1.001 [0.982, 1.021] n=42
+        pred unscaled 1.999 (dev -49.9% FAIL) | pred scaled 1.002 (dev -0.2% PASS)
+   C2 (E64/L64): meas 1.068 [1.047, 1.090] n=42
+        pred unscaled 1.500 (dev -28.8% FAIL) | pred scaled 1.016 (dev +5.2% PASS)
+   C3 (L64/L16): meas 1.008 [0.984, 1.032] n=42
+        pred unscaled 3.994 (dev -74.8% FAIL) | pred scaled 1.027 (dev -1.8% PASS)
+        A11: scaled fit DEGENERATE (d<=0): additive model has no traffic term here — vacuous
+   F1b: C3 = 1.008 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.029 [0.992, 1.067] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 1.006 [0.967, 1.047] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 0.954 [0.923, 0.987] n=42 -> HOLD (bar 1.15)
+
+### FORM spec (SECONDARY codegen control) — byte accounts {'E64': 12, 'E16': 6, 'L64': 8, 'L16': 2}, write-stream {'E64': 4, 'E16': 4, 'L64': 0, 'L16': 0}
+
+-- v0 --
+   L1 floors raw (ms): {'E64': 0.0072, 'E16': 0.0072, 'L64': 0.0069, 'L16': 0.0067}
+   L1 floors x2048 (ms): {'E64': 14.803, 'E16': 14.739, 'L64': 14.106, 'L16': 13.748}
+   DRAM geomeans (ms): {'E64': 16.169, 'E16': 15.889, 'L64': 14.671, 'L16': 14.68}   per-session: {'E64': [15.768, 15.347, 17.47], 'E16': [15.859, 15.47, 16.352], 'L64': [15.205, 14.244, 14.581], 'L16': [14.853, 14.683, 14.504]}
+   anchored traffic price d: UNSCALED 1.83305 | SCALED 0.07062 ms/B-row-unit
+   C1 (E64/E16): meas 1.018 [0.971, 1.066] n=42
+        pred unscaled 1.999 (dev -49.1% FAIL) | pred scaled 1.032 (dev -1.4% PASS)
+   C2 (E64/L64): meas 1.102 [1.028, 1.182] n=42
+        pred unscaled 1.500 (dev -26.5% FAIL) | pred scaled 1.067 (dev +3.3% PASS)
+   C3 (L64/L16): meas 0.999 [0.964, 1.036] n=42
+        pred unscaled 3.995 (dev -75.0% FAIL) | pred scaled 1.056 (dev -5.4% PASS)
+   F1b: C3 = 0.999 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.049 [1.014, 1.086] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 1.045 [1.017, 1.073] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 0.975 [0.948, 1.002] n=42 -> HOLD (bar 1.15)
+
+-- v1 --
+   L1 floors raw (ms): {'E64': 0.0077, 'E16': 0.0074, 'L64': 0.0071, 'L16': 0.0072}
+   L1 floors x2048 (ms): {'E64': 15.779, 'E16': 15.153, 'L64': 14.498, 'L16': 14.719}
+   DRAM geomeans (ms): {'E64': 16.044, 'E16': 15.569, 'L64': 14.562, 'L16': 14.258}   per-session: {'E64': [15.777, 16.265, 16.093], 'E16': [15.685, 15.601, 15.423], 'L64': [14.655, 14.606, 14.427], 'L16': [14.266, 14.498, 14.013]}
+   anchored traffic price d: UNSCALED 1.81941 | SCALED 0.00803 ms/B-row-unit
+   C1 (E64/E16): meas 1.030 [1.013, 1.049] n=42
+        pred unscaled 1.999 (dev -48.5% FAIL) | pred scaled 1.044 (dev -1.3% PASS)
+   C2 (E64/L64): meas 1.102 [1.068, 1.136] n=42
+        pred unscaled 1.500 (dev -26.5% FAIL) | pred scaled 1.090 (dev +1.1% PASS)
+   C3 (L64/L16): meas 1.021 [0.998, 1.046] n=42
+        pred unscaled 3.994 (dev -74.4% FAIL) | pred scaled 0.988 (dev +3.3% PASS)
+   F1b: C3 = 1.021 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.088 [1.051, 1.128] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 1.045 [1.014, 1.078] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 1.015 [0.981, 1.051] n=42 -> HOLD (bar 1.15)
+
+-- v2 --
+   L1 floors raw (ms): {'E64': 0.0075, 'E16': 0.0075, 'L64': 0.0072, 'L16': 0.0071}
+   L1 floors x2048 (ms): {'E64': 15.352, 'E16': 15.351, 'L64': 14.806, 'L16': 14.598}
+   DRAM geomeans (ms): {'E64': 17.238, 'E16': 16.815, 'L64': 15.946, 'L16': 15.287}   per-session: {'E64': [15.869, 15.954, 20.232], 'E16': [15.643, 15.516, 19.587], 'L64': [14.107, 14.239, 20.185], 'L16': [14.383, 14.202, 17.49]}
+   anchored traffic price d: UNSCALED 1.99233 | SCALED 0.14248 ms/B-row-unit
+   C1 (E64/E16): meas 1.025 [0.969, 1.085] n=42
+        pred unscaled 1.999 (dev -48.7% FAIL) | pred scaled 1.053 (dev -2.6% PASS)
+   C2 (E64/L64): meas 1.081 [0.995, 1.174] n=42
+        pred unscaled 1.500 (dev -27.9% FAIL) | pred scaled 1.070 (dev +1.0% PASS)
+   C3 (L64/L16): meas 1.043 [0.974, 1.117] n=42
+        pred unscaled 3.995 (dev -73.9% FAIL) | pred scaled 1.071 (dev -2.6% PASS)
+   F1b: C3 = 1.043 -> HOLD (bar 3.5)
+   F1c l1 E64/L64: 1.037 [0.999, 1.077] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 1.037 [0.990, 1.086] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 0.986 [0.951, 1.022] n=42 -> HOLD (bar 1.15)
+
+### FORM wide (DIAG regime probe) — byte accounts {'E64': 96, 'E16': 48, 'L64': 64, 'L16': 16}, write-stream {'E64': 32, 'E16': 32, 'L64': 0, 'L16': 0}
+
+-- v0 --
+   L1 floors raw (ms): {'E64': 0.0014, 'E16': 0.0013, 'L64': 0.0011, 'L16': 0.0012}
+   L1 floors x2048 (ms): {'E64': 2.873, 'E16': 2.613, 'L64': 2.337, 'L16': 2.456}
+   DRAM geomeans (ms): {'E64': 13.009, 'E16': 3.863, 'L64': 10.698, 'L16': 2.513}   per-session: {'E64': [14.62, 12.77, 11.792], 'E16': [4.1, 4.038, 3.481], 'L64': [12.358, 10.554, 9.387], 'L16': [2.741, 2.466, 2.348]}
+   anchored traffic price d: UNSCALED 0.16714 | SCALED 0.13064 ms/B-row-unit
+   C1 (E64/E16): meas 3.368 [3.164, 3.584] n=42
+        pred unscaled 2.000 (dev +68.4% FAIL) | pred scaled 1.735 (dev +94.1% FAIL)
+   C2 (E64/L64): meas 1.216 [1.127, 1.312] n=42
+        pred unscaled 1.500 (dev -18.9% PASS) | pred scaled 1.441 (dev -15.6% PASS)
+   C3 (L64/L16): meas 4.258 [4.023, 4.505] n=42
+        pred unscaled 3.999 (dev +6.5% PASS) | pred scaled 2.353 (dev +80.9% FAIL)
+   F1b: C3 = 4.258 -> KILL (bar 3.5)
+   F1c l1 E64/L64: 1.229 [1.045, 1.446] n=42 -> KILL (bar 1.15)
+   F1c l1 E16/L64: 1.118 [0.975, 1.282] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 1.051 [0.915, 1.207] n=42 -> HOLD (bar 1.15)
+
+-- v1 --
+   L1 floors raw (ms): {'E64': 0.0014, 'E16': 0.0013, 'L64': 0.0013, 'L16': 0.0014}
+   L1 floors x2048 (ms): {'E64': 2.953, 'E16': 2.711, 'L64': 2.693, 'L16': 2.81}
+   DRAM geomeans (ms): {'E64': 13.428, 'E16': 4.059, 'L64': 10.528, 'L16': 2.508}   per-session: {'E64': [12.347, 14.915, 13.147], 'E16': [3.704, 4.56, 3.958], 'L64': [8.75, 12.552, 10.624], 'L16': [2.356, 2.471, 2.71]}
+   anchored traffic price d: UNSCALED 0.16448 | SCALED 0.12243 ms/B-row-unit
+   C1 (E64/E16): meas 3.308 [3.159, 3.464] n=42
+        pred unscaled 2.000 (dev +65.4% FAIL) | pred scaled 1.712 (dev +93.2% FAIL)
+   C2 (E64/L64): meas 1.275 [1.176, 1.383] n=42
+        pred unscaled 1.500 (dev -15.0% PASS) | pred scaled 1.397 (dev -8.7% PASS)
+   C3 (L64/L16): meas 4.198 [3.904, 4.513] n=42
+        pred unscaled 3.998 (dev +5.0% PASS) | pred scaled 2.208 (dev +90.1% FAIL)
+   F1b: C3 = 4.198 -> KILL (bar 3.5)
+   F1c l1 E64/L64: 1.097 [0.933, 1.288] n=42 -> HOLD (bar 1.15)
+   F1c l1 E16/L64: 1.007 [0.871, 1.164] n=42 -> HOLD (bar 1.15)
+   F1c l1 L16/L64: 1.044 [0.887, 1.228] n=42 -> HOLD (bar 1.15)
+
+-- v2 --
+   L1 floors raw (ms): {'E64': 0.0015, 'E16': 0.0014, 'L64': 0.0012, 'L16': 0.0012}
+   L1 floors x2048 (ms): {'E64': 3.15, 'E16': 2.818, 'L64': 2.439, 'L16': 2.521}
+   DRAM geomeans (ms): {'E64': 12.346, 'E16': 3.683, 'L64': 9.357, 'L16': 2.377}   per-session: {'E64': [13.529, 11.184, 12.435], 'E16': [3.712, 3.6, 3.738], 'L64': [9.993, 8.903, 9.208], 'L16': [2.441, 2.361, 2.332]}
+   anchored traffic price d: UNSCALED 0.14618 | SCALED 0.10809 ms/B-row-unit
+   C1 (E64/E16): meas 3.352 [3.182, 3.532] n=42
+        pred unscaled 2.000 (dev +67.6% FAIL) | pred scaled 1.690 (dev +98.4% FAIL)
+   C2 (E64/L64): meas 1.319 [1.252, 1.390] n=42
+        pred unscaled 1.500 (dev -12.0% PASS) | pred scaled 1.446 (dev -8.7% PASS)
+   C3 (L64/L16): meas 3.936 [3.766, 4.113] n=42
+        pred unscaled 3.998 (dev -1.6% PASS) | pred scaled 2.201 (dev +78.8% FAIL)
+   F1b: C3 = 3.936 -> KILL (bar 3.5)
+   F1c l1 E64/L64: 1.292 [1.094, 1.525] n=42 -> KILL (bar 1.15)
+   F1c l1 E16/L64: 1.155 [1.013, 1.318] n=42 -> KILL (bar 1.15)
+   F1c l1 L16/L64: 1.034 [0.911, 1.172] n=42 -> HOLD (bar 1.15)
+
+============================================================================================================
+POST-HOC saturation-model fit (t = max(compute_scaled, read/BW_sat) + write/BW_write)
+
+-- v0: fitted BW_sat = 7.7 B-row-units/ms (7.7 GB/s-equiv), BW_write = 25.6 (25.6 GB/s-equiv)
+   uni: pred {'E64': 18.11, 'E16': 17.85, 'L64': 17.8, 'L16': 16.26}
+        meas {'E64': 17.73, 'E16': 17.51, 'L64': 16.09, 'L16': 15.99}   dev {'E64': '-2%', 'E16': '-2%', 'L64': '-10%', 'L16': '-2%'}
+   spec: pred {'E64': 14.96, 'E16': 14.9, 'L64': 14.11, 'L16': 13.75}
+        meas {'E64': 16.17, 'E16': 15.89, 'L64': 14.67, 'L16': 14.68}   dev {'E64': '+8%', 'E16': '+7%', 'L64': '+4%', 'L16': '+7%'}
+   wide: pred {'E64': 13.79, 'E16': 7.52, 'L64': 8.36, 'L16': 2.46}
+        meas {'E64': 13.01, 'E16': 3.86, 'L64': 10.7, 'L16': 2.51}   dev {'E64': '-6%', 'E16': '-49%', 'L64': '+28%', 'L16': '+2%'}
+
+-- v1: fitted BW_sat = 8.2 B-row-units/ms (8.2 GB/s-equiv), BW_write = 23.7 (23.7 GB/s-equiv)
+   uni: pred {'E64': 17.9, 'E16': 17.2, 'L64': 17.48, 'L16': 16.49}
+        meas {'E64': 17.86, 'E16': 18.07, 'L64': 17.03, 'L16': 16.61}   dev {'E64': '-0%', 'E16': '+5%', 'L64': '-3%', 'L16': '+1%'}
+   spec: pred {'E64': 15.95, 'E16': 15.32, 'L64': 14.5, 'L16': 14.72}
+        meas {'E64': 16.04, 'E16': 15.57, 'L64': 14.56, 'L16': 14.26}   dev {'E64': '+1%', 'E16': '+2%', 'L64': '+0%', 'L16': '-3%'}
+   wide: pred {'E64': 13.1, 'E16': 7.22, 'L64': 7.84, 'L16': 2.81}
+        meas {'E64': 13.43, 'E16': 4.06, 'L64': 10.53, 'L16': 2.51}   dev {'E64': '+2%', 'E16': '-44%', 'L64': '+34%', 'L16': '-11%'}
+
+-- v2: fitted BW_sat = 9.3 B-row-units/ms (9.3 GB/s-equiv), BW_write = 37.0 (37.0 GB/s-equiv)
+   uni: pred {'E64': 17.79, 'E16': 17.41, 'L64': 17.19, 'L16': 16.41}
+        meas {'E64': 17.88, 'E16': 17.86, 'L64': 16.73, 'L16': 16.6}   dev {'E64': '+0%', 'E16': '+3%', 'L64': '-3%', 'L16': '+1%'}
+   spec: pred {'E64': 15.46, 'E16': 15.46, 'L64': 14.81, 'L16': 14.6}
+        meas {'E64': 17.24, 'E16': 16.81, 'L64': 15.95, 'L16': 15.29}   dev {'E64': '+12%', 'E16': '+9%', 'L64': '+8%', 'L16': '+5%'}
+   wide: pred {'E64': 11.24, 'E16': 6.05, 'L64': 6.92, 'L16': 2.52}
+        meas {'E64': 12.35, 'E16': 3.68, 'L64': 9.36, 'L16': 2.38}   dev {'E64': '+10%', 'E16': '-39%', 'L64': '+35%', 'L16': '-6%'}
+
+============================================================================================================
+ROLL-UP (per form, across 3 layout variants x 3 comparisons)
+  uni F1a: unscaled 0/9 PASS, scaled 9/9 PASS
+       F1b: {'v0': 1.01, 'v1': 1.03, 'v2': 1.01}
+       F1c: {('v0', 'E64'): 1.009, ('v0', 'E16'): 0.994, ('v0', 'L16'): 0.914, ('v1', 'E64'): 1.014, ('v1', 'E16'): 0.974, ('v1', 'L16'): 0.943, ('v2', 'E64'): 1.029, ('v2', 'E16'): 1.006, ('v2', 'L16'): 0.954}
+  spec F1a: unscaled 0/9 PASS, scaled 9/9 PASS
+       F1b: {'v0': 1.0, 'v1': 1.02, 'v2': 1.04}
+       F1c: {('v0', 'E64'): 1.049, ('v0', 'E16'): 1.045, ('v0', 'L16'): 0.975, ('v1', 'E64'): 1.088, ('v1', 'E16'): 1.045, ('v1', 'L16'): 1.015, ('v2', 'E64'): 1.037, ('v2', 'E16'): 1.037, ('v2', 'L16'): 0.986}
+  wide F1a: unscaled 6/9 PASS, scaled 3/9 PASS
+       F1b: {'v0': 4.26, 'v1': 4.2, 'v2': 3.94}
+       F1c: {('v0', 'E64'): 1.229, ('v0', 'E16'): 1.118, ('v0', 'L16'): 1.051, ('v1', 'E64'): 1.097, ('v1', 'E16'): 1.007, ('v1', 'L16'): 1.044, ('v2', 'E64'): 1.292, ('v2', 'E16'): 1.155, ('v2', 'L16'): 1.034}
