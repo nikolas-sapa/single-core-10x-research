@@ -1,0 +1,332 @@
+{
+ "2mm": {
+  "loops": {
+   "affine_dfg": 6,
+   "affine_carried": 0,
+   "scf_for": 1,
+   "while": 9
+  },
+  "loads": 1,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "3mm": {
+  "loops": {
+   "affine_dfg": 9,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "adi": {
+  "loops": {
+   "affine_dfg": 7,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "atax": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 1,
+   "while": 3
+  },
+  "loads": 1,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "bicg": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "cholesky": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 8,
+   "while": 4
+  },
+  "loads": 5,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "correlation": {
+  "loops": {
+   "affine_dfg": 9,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "covariance": {
+  "loops": {
+   "affine_dfg": 7,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "deriche": {
+  "loops": {
+   "affine_dfg": 12,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "doitgen": {
+  "loops": {
+   "affine_dfg": 5,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "durbin": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "fdtd-2d": {
+  "loops": {
+   "affine_dfg": 8,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "floyd-warshall": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "gemm": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "gemver": {
+  "loops": {
+   "affine_dfg": 7,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "gesummv": {
+  "loops": {
+   "affine_dfg": 2,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "gramschmidt": {
+  "loops": {
+   "affine_dfg": 6,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "heat-3d": {
+  "loops": {
+   "affine_dfg": 7,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "jacobi-1d": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "jacobi-2d": {
+  "loops": {
+   "affine_dfg": 5,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "lu": {
+  "loops": {
+   "affine_dfg": 5,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "ludcmp": {
+  "loops": {
+   "affine_dfg": 9,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "mvt": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "nussinov": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "seidel-2d": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "symm": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "syr2k": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "syrk": {
+  "loops": {
+   "affine_dfg": 4,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "trisolv": {
+  "loops": {
+   "affine_dfg": 2,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ },
+ "trmm": {
+  "loops": {
+   "affine_dfg": 3,
+   "affine_carried": 0,
+   "scf_for": 0,
+   "while": 0
+  },
+  "loads": 0,
+  "load_then_cast": 0,
+  "nfuncs": 0
+ }
+}

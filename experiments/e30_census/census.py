@@ -45,12 +45,15 @@ def main():
     targets = sys.argv[1:] if len(sys.argv) > 1 else []
     results = {}
     for c in targets:
-        base = os.path.basename(c).replace('.c','')
-        out = f"/tmp/e30_{re.sub(r'[^a-z0-9_]','_',base)}.mlir"
-        if not raise_to_mlir(c, out):
-            results[base] = {"error": "raise_failed"}
-            continue
-        text = open(out).read()
+        base = os.path.basename(c).split('.')[0]
+        if c.endswith('.mlir'):
+            text = open(c).read()
+        else:
+            out = f"/tmp/e30_{re.sub(r'[^a-z0-9_]','_',base)}.mlir"
+            if not raise_to_mlir(c, out):
+                results[base] = {"error": "raise_failed"}
+                continue
+            text = open(out).read()
         results[base] = census(text)
     print(json.dumps(results, indent=1))
 
