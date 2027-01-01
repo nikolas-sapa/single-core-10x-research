@@ -27,3 +27,12 @@ phase7/raw/e_bdl_driver
 phase7/raw/lib_e_bdl.dylib
 experiments/benchmarks/p7cr6_router
 experiments/benchmarks/p7ord_comp
+experiments/benchmarks/f1_v0
+experiments/benchmarks/f1_v1
+experiments/benchmarks/f1_v2
+experiments/e_s1
+experiments/e_s1_asan
+experiments/e_s1_dbg2
+experiments/e_s2
+experiments/e_s2_sc
+*.dSYM/

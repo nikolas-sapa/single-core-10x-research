@@ -131,3 +131,33 @@ seeds per rep index). Report per-session and pooled log-t 95% CIs.
 3. Report EITHER the measured C/B and C/A ratios at each ρ, OR the crate tax:
    build minutes, failure class, encoding-infeasibility reason. C's absence
    does not block the A-vs-B verdict (spec: C optional, priced separately).
+
+---
+
+## ADDENDUM 1 (logged 2027-01-01, BEFORE the scaled-triple analysis; applies to Arm C only)
+
+The main A-vs-B verdict (both full-scale sessions) was completed and analyzed
+under the original rule BEFORE this addendum. This addendum pre-commits the
+Arm C pricing protocol for the scaled triple, whose timing was still running
+when this was written:
+
+- **Scaled design point.** NV = 2e5, NE = 1e6 (1/10 linear scale), pool
+  NE/25, same generator and seed formula, 40 epochs. Reason: C's DCG
+  construction and per-force trace walk at the campaign scale (1e7 tracked
+  edge cells) price at ~minutes per pass (preview: 25.5 s/pass at 1 edit/epoch
+  on the SCALED point already); the triple at campaign scale would not fit the
+  session budget. Scale transfer of C's ratios is [SPECULATIVE], flagged.
+- **Regime.** Decrease-only (insertions) — the only regime where the
+  demand-driven encoding is exact. The mixed regime's structural failure is
+  DEMONSTRATED (fail-closed, epoch-0 oracle mismatch, exit 1, log retained)
+  and is itself a reported finding, not a measurement.
+- **Protocol.** Single-pass (no self-warm), timed region = the 40-epoch
+  stream after the untimed construction, identical for A, B and C; all three
+  binaries taskpolicy -c utility; 7 reps, per-rep paired log-ratios (same rep
+  seed = identical edit streams); per-epoch from-scratch oracle gates in
+  separate --verify passes, fail closed, one verification per (arm, ratio,
+  rep). Coverage: ratio indices 2, 3, 4 (C's cost at indices 0-1 exceeds the
+  budget: ~100 s/pass at index 2, ~10x that at index 0 — skipped, disclosed).
+- **Decision for C** (pricing, not the G1 verdict): report C/A and C/B
+  geometric-mean ratios with log-t CIs; the G1 kill/validate rule is NOT
+  re-opened by C's numbers (spec: C prices the general mechanism separately).

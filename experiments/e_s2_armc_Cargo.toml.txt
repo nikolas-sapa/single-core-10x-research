@@ -1,0 +1,10 @@
+[package]
+name = "s2armc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+adapton-rs = "0.4.1"
+
+[profile.release]
+opt-level = 2
