@@ -1,9 +1,21 @@
 //===- p8_bdl2_pass.cpp — BatchedDependentLoad 2 (E-BDL2) -----------------===//
 // Phase 8 engineering agent E-BDL2. Generalization of the measured E-BDL
 // pass: multi-block inner loops (B1 guard synthesis for control flow),
-// accumulator classification (B2, OFF), machine-readable verdicts (B3).
-// Detection + simple-case emission structurally inherited from
-// phase7/raw/e_bdl_pass.cpp (E-BDL, measured 1.90x on the chase).
+// accumulator classification (B2, transform OFF this rung), machine-readable
+// verdicts (B3). Detection + simple-case emission structurally inherited
+// from phase7/raw/e_bdl_pass.cpp (E-BDL, 1.90x on the chase [MEASURED]).
+//
+// Per-lane form (branchy), in C terms, for the hash-join probe:
+//   check(lane j):  if (e_j == -1) -> lane-merge (idle); else {
+//                     if (key[e_j] == k_j) s_j += val[e_j];
+//                     e_j = nxt[e_j]; }                 (branch PRESERVED)
+//   lane-merge:     e_j/s_j = phi(advanced from latch clone, idle from check)
+//   backedge:       while (any lane advanced)
+//
+// Legality guards inherited unchanged from E-BDL: zero stores/calls/
+// volatile/atomics/FP anywhere in the inner loop; merge stores object-
+// disjoint from every loaded array; single exit edge from the header;
+// unique unconditional latch; outer-loop shape as in E-BDL.
 //===----------------------------------------------------------------------===//
 
 #include "p8_bdl2_pass.h"
@@ -12,16 +24,15 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/Analysis/LoopInfo.h"
-#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Support/raw_ostream.h"
-#include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 
+#include <memory>
 #include <string>
 
 using namespace llvm;
@@ -86,30 +97,22 @@ static void cloneRange(ArrayRef<Instruction *> List, ValueToValueMapTy &VMap,
 }
 
 // B2 classifier: is this outer-header phi an item-scoped accumulator?
-// Preheader incoming = the identity of the latch-side combine (0 for add,
-// all-ones for and, 0 for or/xor, 1 for mul), latch incoming defined in the
-// merge region. Classification ONLY — transform support is OFF this rung.
-static bool isItemScopedAccumulator(PHINode *P, Loop *O,
-                                    BasicBlock *OLatch) {
+// (preheader incoming = combine identity, latch incoming defined in-loop).
+// Classification ONLY — transform support is OFF this rung (prereg).
+static bool isItemScopedAccumulator(PHINode *P, Loop *O, BasicBlock *OLatch) {
   if (P->getNumIncomingValues() != 2)
     return false;
   if (!P->getType()->isIntegerTy())
     return false;
-  Value *Pre = P->getIncomingValueForBlock(O->getLoopPreheader());
+  if (!isa<ConstantInt>(P->getIncomingValueForBlock(O->getLoopPreheader())))
+    return false;
   Value *LatchV = P->getIncomingValueForBlock(OLatch);
-  auto *PreC = dyn_cast<ConstantInt>(Pre);
-  if (!PreC)
-    return false; // identity must be a constant (0 / 1 / -1)
-  if (!isa<Instruction>(LatchV) ||
-      !O->contains(cast<Instruction>(LatchV)->getParent()))
+  auto *BO = dyn_cast_or_null<BinaryOperator>(
+      dyn_cast<Instruction>(LatchV));
+  if (!BO || !O->contains(BO->getParent()))
     return false;
-  // The merge-region def should combine the phi with something loaded this
-  // item; any integer binop whose first operand is the phi itself qualifies
-  // as item-scoped under the identity reset above.
-  auto *BO = dyn_cast<BinaryOperator>(LatchV);
-  if (!BO)
-    return false;
-  unsigned BitW = P->getType()->getIntegerBitWidth();
+  auto *PreC = cast<ConstantInt>(P->getIncomingValueForBlock(
+      O->getLoopPreheader()));
   switch (BO->getOpcode()) {
   case Instruction::Add:
   case Instruction::Or:
@@ -118,8 +121,7 @@ static bool isItemScopedAccumulator(PHINode *P, Loop *O,
   case Instruction::Mul:
     return PreC->isOne();
   case Instruction::And:
-    return PreC->isAllOnesValue() ||
-           (BitW <= 64 && PreC->getZExtValue() == (1ULL << BitW) - 1);
+    return PreC->isAllOnesValue();
   default:
     return false;
   }
@@ -137,7 +139,6 @@ static bool isLoadFed(PHINode *P, BasicBlock *Latch, Loop *L) {
       return false;
     if (!Seen.insert(V).second)
       return false;
-    // Follow the first in-loop operand (phi -> phi, phi -> load, add -> phi).
     Value *Next = nullptr;
     for (Value *Op : I->operands()) {
       auto *OI = dyn_cast<Instruction>(Op);
@@ -157,8 +158,8 @@ static bool isLoadFed(PHINode *P, BasicBlock *Latch, Loop *L) {
 
 struct Nest {
   Loop *L, *O;
-  BasicBlock *H;    // L header (the only exiting block)
-  BasicBlock *Latch;// L latch (unique, != H, unconditional backedge)
+  BasicBlock *H;     // L header (the only exiting block)
+  BasicBlock *Latch; // L latch (unique, != H, unconditional backedge)
   BasicBlock *LPre;
   BasicBlock *LExit;
 
@@ -177,7 +178,7 @@ struct Nest {
   SmallVector<BasicBlock *, 8> StartBlocks;
   SmallVector<Instruction *, 32> StartInstrs;
   SmallVector<Instruction *, 32> MergeInstrs;
-  SmallVector<BasicBlock *, 8> LoopBlocks; // L blocks (header + diamond)
+  SmallVector<BasicBlock *, 8> LoopBlocks; // header + diamond blocks
 };
 
 static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
@@ -205,8 +206,8 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
   if (!N.LPre)
     return reject("inner loop has no dedicated preheader");
 
-  // B1 relaxation: the header must be the ONLY exiting block and there must
-  // be exactly ONE exit block (the key-match branch may not leave the loop).
+  // B1 relaxation: the header must be the ONLY exiting block and there is
+  // exactly ONE exit block (the key-match branch may not leave the loop).
   if (L->getExitingBlock() != N.H)
     return reject("inner loop has an exiting block other than the header");
   N.LExit = L->getExitBlock();
@@ -223,14 +224,9 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
       LatchBr->getSuccessor(0) != N.H)
     return reject("latch does not unconditionally branch to the header");
 
-  // Loop block census: header + diamond blocks, diamond in dominator order.
   N.LoopBlocks.clear();
   for (BasicBlock *BB : L->blocks())
     N.LoopBlocks.push_back(BB);
-  // Diamond = every loop block except the header; every diamond block must
-  // be dominated by the header (LoopInfo guarantees) and every diamond
-  // successor must stay inside the loop (single-exit check below covers the
-  // header; this covers mid-loop exits).
   for (BasicBlock *BB : N.LoopBlocks) {
     if (BB == N.H)
       continue;
@@ -243,7 +239,7 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
   auto *HBr = dyn_cast<BranchInst>(N.H->getTerminator());
   if (!HBr || !HBr->isConditional())
     return reject("header terminator is not a conditional branch");
-  BasicBlock *Body = nullptr;
+  BasicBlock *Body;
   if (HBr->getSuccessor(0) == N.LExit)
     Body = HBr->getSuccessor(1);
   else if (HBr->getSuccessor(1) == N.LExit)
@@ -294,14 +290,13 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
       if (I.isTerminator())
         continue;
       // B1: phis INSIDE the diamond are allowed (the key-match diamond's
-      // latch phi merging the payload and skip paths). Their incoming
-      // blocks must all be loop blocks (guaranteed for loop-internal
-      // blocks; checked for safety).
+      // latch phi merging the payload and skip paths); their incoming
+      // blocks must all be loop blocks.
       if (auto *P = dyn_cast<PHINode>(&I)) {
         for (unsigned i = 0; i < P->getNumIncomingValues(); ++i)
           if (!L->contains(P->getIncomingBlock(i)))
             return reject("diamond phi with an incoming block outside the "
-                          "loop");
+                          "inner loop");
         continue;
       }
       if (!isCloneablePure(I))
@@ -334,8 +329,8 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
     return reject("outer guard is not an icmp defined in the outer header");
   N.OCond = OCond;
 
-  // Outer induction: exactly one phi (B2: >1 is classified, then rejected —
-  // accumulator transform support is OFF this rung), advanced by +1.
+  // Outer induction: exactly one phi. B2 (>1 phi) is classified by the
+  // scanner, then rejected here — accumulator support is OFF this rung.
   PHINode *IPhi = nullptr;
   for (Instruction &I : *N.OH)
     if (auto *P = dyn_cast<PHINode>(&I)) {
@@ -439,13 +434,12 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
   // ---- operand provenance scan (generalized to all diamond blocks) ----
   SmallPtrSet<Instruction *, 32> StartSet(N.StartInstrs.begin(),
                                           N.StartInstrs.end());
-  SmallPtrSet<Instruction *, 64> DiamondSet;
+  SmallPtrSet<Instruction *, 32> MergeSet(N.MergeInstrs.begin(),
+                                          N.MergeInstrs.end());
+  SmallPtrSet<Instruction *, 64> LoopSet;
   for (BasicBlock *BB : N.LoopBlocks)
     for (Instruction &I : *BB)
-      if (&I.getParent()->front() != &I || isa<PHINode>(I))
-        DiamondSet.insert(&I);
-  // NB: the set contains every loop instruction (header incl. phis); the
-  // lane state phis re-created by the transform cover the header phis.
+      LoopSet.insert(&I);
   SmallVector<Instruction *, 16> HNonPhi;
   for (Instruction &I : *N.H)
     if (!isa<PHINode>(I) && !I.isTerminator())
@@ -469,7 +463,7 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
         if (Internals.count(OI))
           continue;
         if (OI->getParent() == N.H)
-          continue; // header phis and header instrs are lane-cloned
+          continue; // header phis + header instrs are lane-cloned
         if (isa<PHINode>(OI) && OI->getParent() == N.OLatch)
           continue;
         if (definedOutsideO(Op))
@@ -494,10 +488,10 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
     for (Instruction &I : *BB)
       if (!I.isTerminator())
         DI.push_back(&I);
-    if (!checkOperands(DI, DiamondSet))
+    if (!checkOperands(DI, LoopSet))
       return reject("diamond block uses an unsupported value");
   }
-  if (!checkOperands(N.MergeInstrs, MergeSetEmpty()))
+  if (!checkOperands(N.MergeInstrs, MergeSet))
     return reject("merge region uses an unsupported value");
 
   // ---- aliasing guard (unchanged) ----
@@ -517,11 +511,12 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
   for (BasicBlock *BB : N.LoopBlocks) {
     if (BB == N.H)
       continue;
-    SmallVector<Instruction *, 32> DI;
-    for (Instruction &I : *BB)
-      if (!I.isTerminator())
-        DI.push_back(&I);
-    addRoots(DI);
+    for (Instruction &I : *BB) {
+      if (I.isTerminator())
+        continue;
+      SmallVector<Instruction *, 1> One{&I};
+      addRoots(One);
+    }
   }
   for (Instruction *I : N.MergeInstrs)
     if (auto *SI = dyn_cast<StoreInst>(I)) {
@@ -537,18 +532,17 @@ static bool detect2(Loop *L, DominatorTree &DT, Nest &N, std::string &Why) {
 
 // --------------------------------------------------------------------------
 // Profitability model (aliasing + spill risk). Advisory: recorded on every
-// verdict; HIGH spill risk does not reject (champ5b measures K instead) but
-// is logged so the K axis can be read against the model.
+// verdict and on every transform. HIGH spill risk does not reject (champ5b
+// measures K instead) — it is logged so the measured K axis can be read
+// against the model.
 // --------------------------------------------------------------------------
 
 static const char *spillRisk(const Nest &N, unsigned K) {
   // Live state per lane: header phis (cursor + accumulator) + the per-lane
-  // key/start values that must persist across hops (start-region loads the
-  // diamond reads back = conservative +2).
-  unsigned LivePerLane = (unsigned)N.HPhis.size() + 2;
-  unsigned Live = LivePerLane * K;
-  // AArch64 GPR budget after fixed registers, per the codegen checks:
-  // ~24 usable integer registers at -O2 before pressure forces spills.
+  // key/start values that must persist across hops (conservative +2).
+  unsigned Live = ((unsigned)N.HPhis.size() + 2) * K;
+  // AArch64 budget: ~24 usable integer registers at -O2 before pressure
+  // forces spills (see p8_bdl2 codegen checks).
   if (Live <= 24)
     return "LOW";
   if (Live <= 48)
@@ -611,7 +605,7 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
   }
   BranchInst::Create(BLH, O2Body);
 
-  // ---- batch loop ----
+  // ---- batch loop header: per-lane state phis ----
   SmallVector<SmallVector<PHINode *, 8>, 8> LanePhis(K);
   for (unsigned j = 0; j < K; ++j)
     LanePhis[j].resize(N.HPhis.size());
@@ -633,151 +627,75 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
     }
   }
 
-  // Diamond block clones: block map + instruction map per lane.
-  auto cloneDiamond = [&](unsigned j, ValueToValueMapTy &VM,
-                          DenseMap<BasicBlock *, BasicBlock *> &BMap,
-                          bool FuseSelect) -> BasicBlock * {
-    // Phase 1: create the blocks and clone every instruction (operands
-    // fixed in phase 2, so cross-block forward references resolve).
-    for (BasicBlock *BB : N.LoopBlocks) {
-      if (BB == N.H)
-        continue;
-      BasicBlock *NB = BasicBlock::Create(
-          Ctx, "bdl.lane" + Twine(j) + "." + BB->getName(), &F, OH);
-      BMap[BB] = NB;
-      for (Instruction &I : *BB) {
-        if (FuseSelect && I.isTerminator())
-          continue; // terminators are re-emitted by the fusion below
-        Instruction *C = I.clone();
-        if (auto *P = dyn_cast<PHINode>(C))
-          P->dropAllReferences(); // phi incoming fixed in phase 2
-        C->insertInto(NB, NB->end());
-        VM[&I] = C;
-      }
-    }
-    // Phase 2: remap operands, phi incomings, and terminators.
-    for (auto &KV : BMap) {
-      BasicBlock *Old = KV.first, *NB = KV.second;
-      for (Instruction &I : *NB) {
-        if (auto *P = dyn_cast<PHINode>(&I)) {
-          PHINode *OldP = cast<PHINode>(VM.lookup(
-              &Old->front())); // the phi's clone is itself; find via map
-          (void)OldP;
-          // Rebuild incomings: for each original incoming, map value+block.
-          // The cloned phi kept its operand slots; remap in place.
-          PHINode *Orig = nullptr;
-          for (Instruction &OI : *Old)
-            if (auto *OP = dyn_cast<PHINode>(&OI)) {
-              if (VM[OP] == P) { Orig = OP; break; }
-            }
-          assert(Orig && "phi clone lost its original");
-          for (unsigned i = 0; i < P->getNumIncomingValues(); ++i) {
-            Value *V = Orig->getIncomingValue(i);
-            BasicBlock *PB = Orig->getIncomingBlock(i);
-            Value *NV = VM.lookup(V);
-            P->setIncomingValue(i, NV ? NV : V);
-            BasicBlock *NBB = BMap.lookup(PB);
-            P->setIncomingBlock(i, NBB ? NBB : PB);
-          }
-          continue;
-        }
-        for (auto &Op : I.operands()) {
-          auto Found = VM.find(Op.get());
-          if (Found != VM.end())
-            Op.set(Found->second);
-        }
-      }
-      // Terminator rewiring (skipped entirely in fused-select mode).
-      if (FuseSelect)
-        continue;
-      Instruction *T = NB->getTerminator();
-      for (unsigned i = 0; i < T->getNumSuccessors(); ++i) {
-        BasicBlock *S = T->getSuccessor(i);
-        if (S == N.H) {
-          T->setSuccessor(i, MgB[j]); // backedge -> lane merge (advanced)
-        } else if (auto *Found = BMap.lookup(S)) {
-          T->setSuccessor(i, Found);
-        } else if (S == N.LExit) {
-          T->setSuccessor(i, MgB[j]); // idle exit -> lane merge
-        } else {
-          assert(false && "diamond successor outside the loop");
-        }
-      }
-    }
-    return nullptr;
-  };
-
-  // Fused-select: collapse {body, payload-chain, latch} into one block per
-  // lane-hop; the payload load becomes unconditional (speculative) and the
-  // accumulate becomes a select. Preconditions checked below; on failure the
-  // caller falls back to branchy (recorded in the log).
-  auto tryFuseSelect = [&]() -> bool {
-    BasicBlock *Body = N.HBr->getSuccessor(N.BodyEdgeOnFalse ? 1 : 0);
-    BasicBlock *Ld = N.Latch;
-    // Latch preds within the loop:
+  // Fused-select applicability: collapse {body, payload, latch} into one
+  // straight-line hop per lane. Preconditions:
+  //   body: single pred (header), conditional br to {payload, latch},
+  //         no phis; payload: single pred (body), straight-line, no phis;
+  //   latch phis fed from body and/or payload only.
+  BasicBlock *BodyBB = N.HBr->getSuccessor(N.BodyEdgeOnFalse ? 1 : 0);
+  BasicBlock *PayloadBB = nullptr;
+  auto selectApplicable = [&]() -> bool {
     SmallVector<BasicBlock *, 4> Preds;
-    for (BasicBlock *PB : predecessors(Ld))
+    for (BasicBlock *PB : predecessors(N.Latch))
       if (N.L->contains(PB))
         Preds.push_back(PB);
     if (Preds.size() != 2)
-      return false; // need exactly {body, payload}
-    BasicBlock *Payload = nullptr;
-    for (BasicBlock *PB : Preds)
-      if (PB != Body)
-        Payload = PB;
-    if (!Payload || Payload == N.H)
       return false;
-    auto *BodyBr = dyn_cast<BranchInst>(Body->getTerminator());
+    for (BasicBlock *PB : Preds)
+      if (PB != BodyBB)
+        PayloadBB = PB;
+    if (!PayloadBB || PayloadBB == N.H)
+      return false;
+    auto *BodyBr = dyn_cast<BranchInst>(BodyBB->getTerminator());
     if (!BodyBr || !BodyBr->isConditional())
       return false;
-    if (BodyBr->getSuccessor(0) != Payload &&
-        BodyBr->getSuccessor(0) != Ld)
+    if (BodyBr->getSuccessor(0) != PayloadBB &&
+        BodyBr->getSuccessor(0) != N.Latch)
       return false;
-    if (BodyBr->getSuccessor(1) != Payload &&
-        BodyBr->getSuccessor(1) != Ld)
+    if (BodyBr->getSuccessor(1) != PayloadBB &&
+        BodyBr->getSuccessor(1) != N.Latch)
       return false;
-    if (Body->getSinglePredecessor() != N.H)
+    if (BodyBB->getSinglePredecessor() != N.H)
       return false;
-    for (Instruction &I : *Body)
-      if (isa<PHINode>(I) && &I != &Body->front())
+    if (PayloadBB->getSinglePredecessor() != BodyBB)
+      return false;
+    for (Instruction &I : *BodyBB)
+      if (isa<PHINode>(I))
         return false;
-    for (Instruction &I : *Payload) {
+    for (Instruction &I : *PayloadBB) {
       if (I.isTerminator())
         continue;
       if (isa<PHINode>(I))
         return false;
     }
-    // Latch phis must be fed from Body and/or Payload only.
-    for (Instruction &I : *Ld) {
+    for (Instruction &I : *N.Latch) {
       auto *P = dyn_cast<PHINode>(&I);
       if (!P)
         continue;
       for (unsigned i = 0; i < P->getNumIncomingValues(); ++i) {
         BasicBlock *IB = P->getIncomingBlock(i);
-        if (IB != Body && IB != Payload)
+        if (IB != BodyBB && IB != PayloadBB)
           return false;
       }
     }
     return true;
   };
 
-  // guard-mode resolution: partial(M*) consults the miss-rate gate. There
-  // is no profile in this rung; the model refuses speculation (fail-closed)
-  // and the cell emits the branchy form, recorded in the ledger note.
-  bool FuseSelect = false;
-  if (Guard == BDL2Guard::Select)
-    FuseSelect = true;
-  if ((Guard == BDL2Guard::Partial25 || Guard == BDL2Guard::Partial50))
-    FuseSelect = false; // gate refused: no profile => conservative branchy
-  if (FuseSelect && !tryFuseSelect()) {
+  // Guard-mode resolution. `partial(M*)` consults the profitability model's
+  // miss-rate gate; this rung has no profile data, so the gate refuses
+  // speculation (fail-closed) and the cell emits the branchy form — the
+  // refusal is recorded in the transform log and the ledger.
+  bool FuseSelect = (Guard == BDL2Guard::Select) && selectApplicable();
+  if (Guard == BDL2Guard::Select && !selectApplicable())
     errs() << "[bdl2] select guard structurally inapplicable; emitting "
               "branchy\n";
-    FuseSelect = false;
-  }
+  if (Guard == BDL2Guard::Partial25 || Guard == BDL2Guard::Partial50)
+    errs() << "[bdl2] partial gate REFUSED speculation (no profile this "
+              "rung; fail-closed) -> branchy form\n";
 
   SmallVector<DenseMap<PHINode *, PHINode *>, 8> MergePhi(K);
   SmallVector<Value *, 8> Conds(K);
-  SmallVector<BasicBlock *, 8> AdvPred(K); // advanced-path pred block
+  SmallVector<BasicBlock *, 8> AdvPred(K); // advanced-path pred of MgB[j]
   BranchInst::Create(CkB[0], BLH);
 
   for (unsigned j = 0; j < K; ++j) {
@@ -796,70 +714,136 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
     Value *CondC = VM.lookup(N.HCond);
     assert(CondC && "exit condition not cloned");
 
+    BasicBlock *Hop = nullptr;
+    DenseMap<BasicBlock *, BasicBlock *> BMap;
     if (FuseSelect) {
-      // Fused hop: Body instrs + Payload instrs + selects + Latch instrs,
-      // all in CkB[j]'s successor block? No: fusion merges INTO one block
-      // per lane; we append to a dedicated hop block per lane so the check
-      // block keeps the exit branch. (The hop block plays the role of the
-      // diamond's {body..latch} fused.)
-      BasicBlock *Hop = BasicBlock::Create(
+      // Fused hop block: body instrs, payload instrs, selects for the latch
+      // phis, latch instrs; unconditional branch to the lane merge.
+      Hop = BasicBlock::Create(
           Ctx, "bdl.lane" + Twine(j) + ".hop", &F, OH);
-      BasicBlock *Body =
-          N.HBr->getSuccessor(N.BodyEdgeOnFalse ? 1 : 0);
-      BasicBlock *Ld = N.Latch;
-      BasicBlock *Payload = nullptr;
-      for (BasicBlock *PB : predecessors(Ld))
-        if (N.L->contains(PB) && PB != Body)
-          Payload = PB;
-      // order: Body instrs, Payload instrs
-      SmallVector<Instruction *, 32> BI, PI;
-      for (Instruction &I : *Body)
+      SmallVector<Instruction *, 32> BI, PI, LI;
+      for (Instruction &I : *BodyBB)
         if (!I.isTerminator())
           BI.push_back(&I);
-      for (Instruction &I : *Payload)
+      for (Instruction &I : *PayloadBB)
         if (!I.isTerminator())
           PI.push_back(&I);
-      cloneRange(BI, VM, Hop);
-      cloneRange(PI, VM, Hop);
-      // Latch phis -> selects over {payload incoming, body incoming}.
-      Value *BodyCond = VM.lookup(Body->getTerminator()->getOperand(0));
-      for (Instruction &I : *Ld) {
-        if (I.isTerminator())
-          continue;
-        auto *P = dyn_cast<PHINode>(&I);
-        if (P) {
-          Value *FromPayload = nullptr, *FromBody = nullptr;
-          for (unsigned i = 0; i < P->getNumIncomingValues(); ++i) {
-            if (P->getIncomingBlock(i) == Payload)
-              FromPayload = P->getIncomingValue(i);
-            else if (P->getIncomingBlock(i) == Body)
-              FromBody = P->getIncomingValue(i);
-          }
-          if (!FromPayload)
-            FromPayload = FromBody;
-          Value *FPm = VM.lookup(FromPayload);
-          Value *FBm = VM.lookup(FromBody);
-          if (!FPm) FPm = FromPayload;
-          if (!FBm) FBm = FromBody;
-          Value *Sel = SelectInst::Create(BodyCond, FPm, FBm,
-                                          "bdl.fused.phi" + Twine(j), Hop);
-          VM[P] = Sel;
-          continue;
-        }
-        // Non-phi latch instrs are cloned by cloneRange below.
-      }
-      SmallVector<Instruction *, 32> LI;
-      for (Instruction &I : *Ld)
+      for (Instruction &I : *N.Latch)
         if (!I.isTerminator() && !isa<PHINode>(I))
           LI.push_back(&I);
+      cloneRange(BI, VM, Hop);
+      cloneRange(PI, VM, Hop);
+      Value *BodyCond = VM.lookup(BodyBB->getTerminator()->getOperand(0));
+      for (Instruction &I : *N.Latch) {
+        auto *P = dyn_cast<PHINode>(&I);
+        if (!P)
+          continue;
+        Value *FromPayload = nullptr, *FromBody = nullptr;
+        for (unsigned i = 0; i < P->getNumIncomingValues(); ++i) {
+          if (P->getIncomingBlock(i) == PayloadBB)
+            FromPayload = P->getIncomingValue(i);
+          else if (P->getIncomingBlock(i) == BodyBB)
+            FromBody = P->getIncomingValue(i);
+        }
+        if (!FromPayload)
+          FromPayload = FromBody;
+        Value *FPm = VM.lookup(FromPayload);
+        Value *FBm = VM.lookup(FromBody);
+        if (!FPm)
+          FPm = FromPayload;
+        if (!FBm)
+          FBm = FromBody;
+        Value *Sel = SelectInst::Create(BodyCond, FPm, FBm,
+                                        "bdl.fused" + Twine(j), Hop);
+        VM[P] = Sel;
+      }
       cloneRange(LI, VM, Hop);
       BranchInst::Create(MgB[j], Hop);
       AdvPred[j] = Hop;
     } else {
+      // Branchy: clone the whole diamond DAG (two-phase clone: phase 1
+      // clones every instruction into its block; phase 2 remaps operands,
+      // phi incomings, and rewires terminators — cross-block forward
+      // references resolve in phase 2).
       DenseMap<BasicBlock *, BasicBlock *> BMap;
-      cloneDiamond(j, VM, BMap, false);
+      for (BasicBlock *BB : N.LoopBlocks) {
+        if (BB == N.H)
+          continue;
+        BasicBlock *NB = BasicBlock::Create(
+            Ctx, "bdl.lane" + Twine(j) + "." + BB->getName(), &F, OH);
+        BMap[BB] = NB;
+        for (Instruction &I : *BB) {
+          // Terminators clone too; their successors are rewired in 2b.
+          Instruction *C = I.clone();
+          C->insertInto(NB, NB->end());
+          VM[&I] = C;
+        }
+      }
+      // Phase 2a: operands + phi incomings.
+      for (auto &KV : BMap) {
+        BasicBlock *Old = KV.first, *NB = KV.second;
+        for (Instruction &I : *NB) {
+          if (auto *P = dyn_cast<PHINode>(&I)) {
+            PHINode *Orig = nullptr;
+            for (Instruction &OI : *Old)
+              if (VM.lookup(&OI) == &I && isa<PHINode>(OI)) {
+                Orig = cast<PHINode>(&OI);
+                break;
+              }
+            assert(Orig && "phi clone lost its original");
+            for (unsigned i = 0; i < P->getNumIncomingValues(); ++i) {
+              Value *V = Orig->getIncomingValue(i);
+              BasicBlock *PB = Orig->getIncomingBlock(i);
+              if (Value *NV = VM.lookup(V))
+                P->setIncomingValue(i, NV);
+              if (BasicBlock *NBB = BMap.lookup(PB))
+                P->setIncomingBlock(i, NBB);
+            }
+            continue;
+          }
+          for (auto &Op : I.operands()) {
+            auto Found = VM.find(Op.get());
+            if (Found != VM.end())
+              Op.set(Found->second);
+          }
+        }
+      }
+      // Phase 2b: terminator rewiring.
+      for (auto &KV : BMap) {
+        BasicBlock *Old = KV.first, *NB = KV.second;
+        Instruction *T = NB->getTerminator();
+        for (unsigned i = 0; i < T->getNumSuccessors(); ++i) {
+          BasicBlock *S = T->getSuccessor(i);
+          if (S == N.H)
+            T->setSuccessor(i, MgB[j]); // backedge -> advanced path
+          else if (BasicBlock *Found = BMap.lookup(S))
+            T->setSuccessor(i, Found);
+          else if (S == N.LExit)
+            T->setSuccessor(i, MgB[j]); // idle exit -> merge
+          else
+            assert(false && "diamond successor outside the inner loop");
+        }
+      }
       AdvPred[j] = BMap[N.Latch];
       assert(AdvPred[j] && "latch clone missing");
+    }
+
+    // check-block terminator: cond -> merge (idle), !cond -> body/hop;
+    // original: cond -> LExit, !cond -> Body.
+    BasicBlock *FirstDiamond =
+        FuseSelect ? nullptr : BMap.lookup(BodyBB);
+    assert((FuseSelect || FirstDiamond) && "body clone missing");
+    if (FuseSelect) {
+      BasicBlock *Hop = *HopForLane;
+      if (N.BodyEdgeOnFalse)
+        BranchInst::Create(MgB[j], Hop, CondC, CkB[j]);
+      else
+        BranchInst::Create(Hop, MgB[j], CondC, CkB[j]);
+    } else {
+      if (N.BodyEdgeOnFalse)
+        BranchInst::Create(MgB[j], FirstDiamond, CondC, CkB[j]);
+      else
+        BranchInst::Create(FirstDiamond, MgB[j], CondC, CkB[j]);
     }
 
     // lane merge: one phi per header phi (advanced vs idle-unchanged)
@@ -931,8 +915,8 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
   if (Verbose)
     errs() << "[bdl2] transformed nest: outer='" << OH->getName()
            << "' inner='" << N.H->getName() << "' K=" << K << " guard="
-           << (FuseSelect ? "select" : "branchy") << " spill="
-           << spillRisk(N, K) << "\n";
+           << (FuseSelect ? "select" : "branchy")
+           << " spill=" << spillRisk(N, K) << "\n";
   return true;
 }
 
@@ -943,9 +927,11 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
 // --------------------------------------------------------------------------
 
 namespace llvm {
+
 void scanFunction(Function &F, FunctionAnalysisManager &AM,
                   SmallVectorImpl<BDL2Verdict> &Out, BDL2Guard G) {
   auto &LI = AM.getResult<LoopAnalysis>(F);
+  auto &DT = AM.getResult<DominatorTreeAnalysis>(F);
   SmallVector<Loop *, 16> Work;
   for (Loop *TL : LI)
     Work.push_back(TL);
@@ -957,15 +943,13 @@ void scanFunction(Function &F, FunctionAnalysisManager &AM,
       V.Loop = Cur->getHeader()->getName().str();
       V.Blocks = Cur->getNumBlocks();
       V.Guard = "branchy";
-      // load-fed test before structural detect (PATTERN_ABSENT vs REJECT)
-      bool AnyLoadFed = false;
-      bool AnyAccum = false;
+      bool AnyLoadFed = false, AnyAccum = false;
       BasicBlock *Latch = Cur->getLoopLatch();
       if (Latch) {
         for (PHINode &P : Cur->getHeader()->phis()) {
           if (isLoadFed(&P, Latch, Cur))
             AnyLoadFed = true;
-          if (Cur->getParentLoop() &&
+          if (Cur->getParentLoop() && Cur->getParentLoop()->getLoopLatch() &&
               isItemScopedAccumulator(&P, Cur->getParentLoop(),
                                       Cur->getParentLoop()->getLoopLatch()))
             AnyAccum = true;
@@ -975,13 +959,15 @@ void scanFunction(Function &F, FunctionAnalysisManager &AM,
       V.AccumPhi = AnyAccum;
       Nest N;
       std::string Why;
-      if (detect2(Cur, AM.getResult<DominatorTreeAnalysis>(F), N, Why)) {
+      if (detect2(Cur, DT, N, Why)) {
         V.Cls = BDL2Verdict::ACCEPT;
         V.SpillRisk = spillRisk(N, 8);
       } else {
-        V.Cls = AnyLoadFed ? BDL2Verdict::REJECT : BDL2Verdict::PATTERN_ABSENT;
+        V.Cls = AnyLoadFed ? BDL2Verdict::REJECT
+                           : BDL2Verdict::PATTERN_ABSENT;
         V.Blocker = Why;
       }
+      (void)G;
       Out.push_back(V);
       continue;
     }
