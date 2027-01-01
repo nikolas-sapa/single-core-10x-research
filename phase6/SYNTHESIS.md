@@ -74,7 +74,7 @@ clock) (d4-semi2/3/4).
 |---|---|---|
 | representation/layout (fair baseline) | 1.5–2.7× warm, 3.3–5.9× DRAM | C5+rt-c5 [MEASURED] |
 | work deletion (algorithms: perfect hash, CH/HL, incremental, pricing loops) | 2–5× per adoption | C2 [MEASURED], F9D-02/ACADEMIC |
-| batching/latency decoupling (max-composed) | up to ~10.6× on serial chases; ≤2× on real apps | X3 [MEASURED], d3-mem2 |
+| batching/latency decoupling (max-composed) | up to 18.1× on serial chases at true DRAM (pinned-replicated); ≤2× on real apps | X3 [MEASURED, pinned], d3-mem2 |
 | compressed execution | 2–4× | d6-algo4 census [MEASURED/ACADEMIC] |
 | managed-runtime tax recovery | 1.05–1.25× steady-state | d8-os3 [MEASURED] |
 | frequency/physical | 1.05–1.33× steady-state | d4-semi4 [MEASURED] |
