@@ -125,3 +125,8 @@ Probe p6-test COMPLETED (capacity confirmed after plan-limit window passed).
 16 launched: d1-front1..d12-alt1 (12 divisions, worker 1/6 each), cd1..cd4.
 Statuses updated on completion notifications only.
 Phase 6 wave-1 progress (completion notifications): d6-algo1, d5-compiler1, d8-os1, d3-mem1, d10-xdom1, d7-data1, d1-front1, cd2, cd1, d2-exec1, d4-semi1, d9-hist1, d12-alt1, cd4 COMPLETED (14 of 16). Awaiting: d11-auto1, cd3. Reports on disk: phase6/{d1-front1,d2-exec1,d3-mem1,d4-semi1,d5-compiler1,d7-data1,d8-os1,d9-hist1,d10-xdom1,d12-alt1}.md, phase6/f9a_crossdomain.md, phase6/f9b_crossdomain.md, phase6/f9d_crossdomain.md (cd1/cd2/cd4 outputs), phase6/probe_report.md.
+
+## Phase 6 wave 2 (launched; worker #2 of each division + 2 composition agents)
+
+14 launched: d1-front2..d12-alt2 (12 divisions, worker 2/6 each), c1-comp (4-arm layout×SIMD×batch ladder on KV/BFS), c5-comp (composed portfolio under the 3 measured composition laws).
+Statuses updated on completion notifications only.
