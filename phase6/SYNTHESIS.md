@@ -151,3 +151,28 @@ untouched; amendments are dated and attributed.
 exception (successor-prefetch × batch); (2) E3.0b time-weighted census;
 (3) CD-EDGE stage-1 abort-overhead probe; (4) EV-2 PMU (environment-blocked);
 (5) merge wave-5 into the DB (running).
+
+---
+
+## ADDENDUM 2 (wave 5b) — E3.0b closed the dataflow question with time-weighting
+
+E3.0b (phase6/e-e30b.md, 21,358 samples over three programs via
+/usr/bin/sample, joined to cgeist loop-class census): the 86% loop-count
+extractability INVERTS under time — **17.98% of real time is L0-extractable
+(affine.for, no iter_args), 0.0% under the refined L1 criterion (all load
+addresses affine)**. The other ~82%: carried loops 46.8%, while-probes 31.0%,
+indirect gathers 18.0%. Two methodology finds: the iter_args criterion has a
+measured blind spot (batch issue loops look DFG but carry indirect addresses —
+L1 must check affine ACCESS, not carried values), and compiler-vectorized
+gathers hide as library time (memmove attribution needed).
+
+**Final form of the dataflow verdict [MEASURED, time-weighted]:** automatic
+extraction is feasible; the time worth extracting lives in the serial/probe
+residue; the measured wins on that residue came from representation +
+batching + work-deletion, not from dataflow hardware. The Phase-1/2 central
+question is closed on all three axes: structure (E3.0), time (E3.0b), and
+payoff (DiAG/CG-OoO/Multiflow).
+
+Also: Law-2 exception **E1 admitted (qualified)** per e-law2x —
+dependent-address-specific, k ≥ 4, non-monotone (peak k=16), schedule-keyed;
+e-champ's +35%/monotone envelope corrected. DB at 414 entries.
