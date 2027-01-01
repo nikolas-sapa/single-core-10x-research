@@ -63,24 +63,26 @@ static double bfs_csr(void) {
     }
     double t1 = now();
     free(dist); free(qa); free(qb);
-    fprintf(stderr, "csr levels=%u\n", levels);
+    unsigned reached = 0;
+    for (unsigned i = 0; i < NV; i++) if (dist[i] != 0xffffffffu) reached++;
+    fprintf(stderr, "csr levels=%u reached=%u\n", levels, reached);
     return t1 - t0;
 }
 
-// ---- GraphBLAS BFS (level wavefront) ----
+// ---- GraphBLAS BFS (level wavefront, canonical masked-vxm pattern) ----
+// wave x A (A built in forward src->dst direction, matching the CSR side).
+// Mask = visited, structure+complement+replace (GrB_DESC_RSC) so the output
+// wavefront contains only newly-visited vertices; no C-side tuple filtering.
 static double bfs_gb(void) {
     GrB_Matrix A;
     GrB_Matrix_new(&A, GrB_BOOL, NV, NV);
-    // build from edges; duplicates -> use dup with logical or via build's dup op
     static unsigned long long *I64, *J64;
+    static bool *ones;
     I64 = malloc(nE * sizeof *I64); J64 = malloc(nE * sizeof *J64);
+    ones = malloc(nE);
+    memset(ones, 1, nE);                       // FIX: true values, not low bytes of I64
     for (unsigned e = 0; e < nE; e++) { I64[e] = E_src[e]; J64[e] = E_dst[e]; }
-    GrB_Matrix_build_BOOL(A, I64, J64, I64 /*dummy nonzero vals*/, nE, GrB_LOR);
-    GrB_Matrix ansT;
-    GrB_Matrix_new(&ansT, GrB_BOOL, NV, NV);
-    GrB_transpose(ansT, NULL, NULL, A, NULL);   // A^T for pull on column? use vxm with A^T
-    GrB_Matrix_free(&A);
-    A = ansT;
+    GrB_Matrix_build_BOOL(A, I64, J64, ones, nE, GrB_LOR);  // forward direction
 
     GrB_Vector wave, visited;
     GrB_Vector_new(&wave, GrB_BOOL, NV);
@@ -93,41 +95,24 @@ static double bfs_gb(void) {
 
     double t0 = now();
     unsigned levels = 0, n = 1;
+    GrB_Index n64;                             // FIX: nvals API writes 8 bytes
     while (n) {
         levels++;
-        // unmasked expand, then filter visited in C via extractTuples
-        // (correct and simple; per-level O(frontier) work, fine for F3)
-        GrB_vxm(wave, NULL, NULL, lor_land, wave, A, GrB_NULL);
-        GrB_Vector_nvals(&n, wave);
+        // wave = (wave x A) restricted to unvisited, replace semantics
+        GrB_vxm(wave, visited, NULL, lor_land, wave, A, GrB_DESC_RSC);
+        GrB_Vector_nvals(&n64, wave);
+        n = (unsigned)n64;
         if (!n) break;
-        GrB_Index *idx = malloc(n * sizeof *idx);
-        bool *vals = malloc(n);
-        GrB_Vector_extractTuples_BOOL(idx, vals, &n, wave);
-        unsigned keep = 0;
-        for (unsigned i = 0; i < n; i++) {
-            bool v;
-            unsigned vi = (unsigned)idx[i];
-            GrB_Info info = GrB_Vector_extractElement_BOOL(&v, visited, vi);
-            bool visited_now = (info == GrB_SUCCESS) && v;
-            if (!visited_now) {
-                vals[keep] = true;
-                idx[keep] = idx[i];
-                keep++;
-            }
-        }
-        GrB_Vector_clear(wave);
-        if (keep) {
-            GrB_Vector_build_BOOL(wave, idx, vals, keep, GrB_LOR);
-            // visited |= wave
-            GrB_Vector_assign_BOOL(visited, wave, NULL, &t, GrB_ALL, 0, GrB_NULL);
-        }
-        n = keep;
-        free(idx); free(vals);
+        // visited |= wave
+        GrB_Vector_assign_BOOL(visited, wave, NULL, &t, GrB_ALL, 0, GrB_NULL);
     }
     double t1 = now();
+    GrB_Index gv = 0;
+    GrB_Vector_nvals(&gv, visited);
     GrB_Vector_free(&wave); GrB_Vector_free(&visited);
     GrB_Matrix_free(&A); GrB_Semiring_free(&lor_land);
-    fprintf(stderr, "gb levels=%u\n", levels);
+    free(I64); free(J64); free(ones);
+    fprintf(stderr, "gb levels=%u reached=%u\n", levels, (unsigned)gv);
     return t1 - t0;
 }
 

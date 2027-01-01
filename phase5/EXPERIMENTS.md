@@ -67,19 +67,32 @@ data preserved for provenance.
 Polygeist clone + cmake + build started in background (process log via
 coordinator). MLIR toolchain confirmed installed (llvm 23.1.8, 17 mlir tools).
 
-## F3 — GraphBLAS vs hand-tuned CSR [PARTIAL — honest status]
+## F3 — GraphBLAS vs hand-tuned CSR [COMPLETE — MEASURED, single thread]
 
 - **Tuned CSR anchor (MEASURED, C, single thread):** BFS on 1.05M-edge random
-  graph = **2.03 ms** (9 levels; deterministic; fixed a prefix-sum off-by-one
-  bug found during this experiment). Tool: `f3_c_graphblas.c` (CSR side).
-- **GraphBLAS C-API side:** my wavefront implementation hangs on complement/
-  replace mask semantics — *my harness bug*, not GraphBLAS. Status: INCOMPLETE.
+  graph = **1.89 ms mean** (range 1.61–2.23 over 6 runs; 9 levels; fixed a
+  prefix-sum off-by-one bug found during this experiment). Tool:
+  `f3_c_graphblas.c` (CSR side).
+- **GraphBLAS C-API side (MEASURED):** after fixing three harness bugs
+  (4-byte `unsigned` passed where the nvals API writes 8-byte `GrB_Index` —
+  the segfault; uint64 low-bytes used as build values; transposed matrix
+  direction), the canonical masked-vxm wavefront runs cleanly:
+  **8.03 ms mean** (range 7.68–8.90, 6 runs).
+- **Sink verification:** both sides report identical results every run —
+  levels=9, reached=131035/131072. The comparison is valid.
+- **VERDICT [MEASURED, T1]:** GraphBLAS C-API is **4.34× SLOWER (3.5–5.0×
+  range)** than a hand-tuned CSR BFS on this workload, single-threaded.
+  Raw data: `phase5/raw/f3_c_graphblas_runs.csv`.
+- Caveats: GraphBLAS targets sparse general matrices and multi-thread
+  scaling; a python-wheel dylib build; at 2^17 vertices the CSR loop fits
+  comfortably in cache where GraphBLAS's generality (bitmap/csr/hypergrid
+  switching, descriptor overhead) costs more than it saves. This does not
+  falsify GraphBLAS at DB scale — it falsifies using GraphBLAS as the
+  *representation* argument for fast single-core BFS at this scale.
 - **Python-binding datapoint (not valid for C-level comparison):** 127.9 ms
   (7 levels) — dominated by per-op binding overhead; recorded only as evidence
   that thin bindings carry order-of-magnitude constant factors at this scale.
-- **Interim verdict:** the GraphBLAS 16–783× claims are consistent with *DB
-  baselines*, not with tuned CSR kernels (ours: 2 ms for 1M edges — GraphBLAS
-  would need to beat this to claim a representation win; no evidence found that
-  it does). The rigorous C-API comparison is queued (r3/r4-class worker).
-- Build provenance: v10.5.3 dylib from python-graphblas wheel + matching header;
-  install-name fixed via -headerpad_max_install_names + install_name_tool.
+- **Final verdict:** the GraphBLAS 16–783× claims are consistent with *DB
+  baselines*, not with tuned CSR kernels. Representation wins on graphs come
+  from the CSR conversion itself (the X2 ≈5,300× edge-list→CSR result), not
+  from a sparse-linear-algebra runtime.
