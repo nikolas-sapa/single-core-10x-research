@@ -13,8 +13,10 @@ An exhaustive, evidence-driven investigation into every technically plausible wa
 achieve a 10× improvement in single-core CPU performance, relative to a defined
 reference processor.
 
-**Status: Phase 6 complete — discovery saturated, all 12 research divisions closed.**
-131 research-worker runs across 6 waves; 446-entry novelty database; 10 measured
+**Status: Phase 7 in progress — independent frontier challenge + external red-team underway.**
+143 research-worker launches / 122 confirmed completions through Phase-6 reconciliation
+(phase7/RECONCILIATION.md is the canonical count; phase7/AGENT_LEDGER.md tracks Phase 7
+live); 446-entry novelty database; 10 measured
 experiments with fail-closed correctness verification; 7 measured composition laws;
 every claim labeled with an evidence class; every headline result red-teamed, with
 the corrections published.
@@ -58,7 +60,7 @@ citation; where numbers come from this project's models they are reproducible fr
     phase2/ ... phase6/         Six research phases (reports, databases, syntheses)
     phase6/NOVELTY_DB.md        446-entry novelty database with evidence labels
     phase6/hypergraph/          Interaction hypergraph v2 + executable composition model
-    phase5/AGENT_LEDGER.md      Truthful ledger of all 131 agent runs
+    phase5/AGENT_LEDGER.md      Truthful ledger of Phase-5 agent runs (campaign-wide counts: phase7/RECONCILIATION.md)
     phase5/SEARCH_LOG.md        Search methodology + saturation evidence
     phase5/FAILED_APPROACHES.md Consolidated negative-results index
     phase5/raw/, phase5/raw/    Raw measurement data (CSV) for every experiment
