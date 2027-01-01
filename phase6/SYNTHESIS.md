@@ -176,3 +176,28 @@ payoff (DiAG/CG-OoO/Multiflow).
 Also: Law-2 exception **E1 admitted (qualified)** per e-law2x —
 dependent-address-specific, k ≥ 4, non-monotone (peak k=16), schedule-keyed;
 e-champ's +35%/monotone envelope corrected. DB at 414 entries.
+
+---
+
+## ADDENDUM 3 — the composition model is now executable and honest
+
+`phase6/hypergraph/` ships: `interaction_hypergraph_v2.json` (17 nodes,
+12 hyperedges, 6 laws incl. E1) and `composition_model_v2.py` — which
+encodes the campaign's iron rule as code: every component is either measured
+ON that workload class or explicitly NOT counted (1.0), with transferred
+values shown separately and never silently multiplied.
+
+Measured-only bounds (run output, 2027-01-01):
+
+| profile | measured-only | if transfers hold |
+|---|---|---|
+| hashjoin/representation-friendly DRAM | **4.60×** | 19.64× (KV work-deletion transfer unmeasured) |
+| KV probe (LF 0.5) | 4.27× | — |
+| serial chain (DRAM) | **27.15×** | — |
+| dense numeric | 1.50× | — |
+| legacy binary (T3) | 1.48× | 2.81× (CD-EDGE MODEL) |
+
+**The single highest-value unmeasured composition:** work-deletion measured
+ON the hash-join/representation-friendly class (C2 measured it on KV only).
+If it transfers, the measured portfolio crosses 10× on that class; the
+decisive experiment is a C2-style perfect-hash arm on the C5 harness.

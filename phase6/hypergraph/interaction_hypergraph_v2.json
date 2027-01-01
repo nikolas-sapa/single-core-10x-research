@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "phase": "6",
+    "version": 2,
+    "date": "2027-01-01",
+    "project": "single-core-10x-research",
+    "supersedes": "phase4/interaction_graph.json (15 nodes/22 edges, phase-4 measurements only)",
+    "machine": "Apple M3, Apple clang 21, -O2, taskpolicy-pinned where noted",
+    "evidence_keys": ["MEASURED", "REPLICATED", "ACADEMIC", "SIMULATED", "MODEL", "THEOREM", "SPECULATIVE"],
+    "edge_type_legend": {
+      "SYN": "synergistic (combined > product of marginals, or one removes the other's enabling bottleneck)",
+      "NEU": "multiplicative-neutral",
+      "CON": "conflicting (shared bottleneck; use max not product)",
+      "DIS": "disjoint workload classes",
+      "CONDL": "conditional: sign/magnitude flips on a third factor",
+      "PRED": "workload-predicated: applies only to a named segment class"
+    },
+    "laws": {
+      "L1_layout_unlocks_SIMD": {"coefficient": "workload-dependent (KV 1.52-1.61x, BFS 1.08-1.12x)", "evidence": "MEASURED C1 + amended by C2 (KV SIMD negative at LF 0.5)", "sources": ["phase6/c1-comp.md", "phase6/c2-comp.md"]},
+      "L2_saturation": {"rule": "max() not product for same-bottleneck latency hiders", "exception_E1": {"scope": "dependent-address streams, k>=4, non-monotone (peak k=16), schedule-keyed", "evidence": "MEASURED e-law2x + e-champ", "sources": ["phase6/e-law2x.md", "phase6/e-champ.md"]}, "sources": ["phase4/SYNTHESIS.md", "phase6/e-imv.md"]},
+      "L3_representation": {"rule": "representation/work-deletion changes are a separate multiplier from in-place kernels", "evidence": "MEASURED C5 (9.27x) + C2 (probe deletion 4.58x marginal)", "sources": ["phase6/c5-comp.md", "phase6/rt-c5.md", "phase6/c2-comp.md"]},
+      "L4_residency": {"rule": "batch-k multiplies the residency requirement of a locality layout ~k*", "evidence": "MEASURED C3", "sources": ["phase6/c3-comp.md"]},
+      "L5_law1_amendment": {"rule": "layout-unlocks-SIMD coefficient scales with vectorizable fraction; can be <=1", "evidence": "MEASURED C1/C2", "sources": ["phase6/c1-comp.md", "phase6/c2-comp.md"]},
+      "L6_ordering": {"rule": "issue-then-use beats round-robin interleave at high k; gap widens with latency (18.1 vs 7.2 at k=32, DRAM)", "evidence": "MEASURED X3 pinned + replicated", "sources": ["phase5/x3_pinned_rerun.md"]}
+    }
+  },
+  "nodes": [
+    {"id": "S1", "label": "CSR/SoA representation+layout", "class": "software", "measured_speedup": [1.5, 9.27], "evidence": "MEASURED C5 S1 (9.27x on chained hash) + C1 (BFS ~3.4x); fair-baseline caveat: vs open-addressing base the portfolio total is 1.5-2.7x warm / 3.3-5.9x DRAM", "sources": ["phase6/c5-comp.md", "phase6/rt-c5.md"]},
+    {"id": "S2", "label": "software batching / issue-use decoupling", "class": "software", "measured_speedup": [1.3, 18.1], "note": "DRAM-regime batch-32 = 18.10 +/- 1.15 pinned+replicated; L2-regime 10.6; on real apps <=2x", "evidence": "MEASURED X3 pinned+replicated", "sources": ["phase5/x3_pinned_rerun.md"]},
+    {"id": "S3", "label": "software prefetch", "class": "software", "measured_speedup": [0.85, 1.5], "note": "negative on already-resident lines; E1 exception on dependent-address batched streams (1.16-1.29x at k>=4)", "evidence": "MEASURED + exception E1", "sources": ["phase6/e-law2x.md"]},
+    {"id": "S4", "label": "explicit SIMD (NEON)", "class": "software", "measured_speedup": [0.87, 1.5], "note": "layout-conditional; NEGATIVE at LF 0.5 KV (0.87-0.90)", "evidence": "MEASURED C1/C2/C5", "sources": ["phase6/c1-comp.md", "phase6/c2-comp.md"]},
+    {"id": "S5", "label": "compressed execution", "class": "software", "measured_speedup": [1.02, 4.0], "note": "honest T2 ceiling 2-4x (d6-algo4 census); decode share 46% caps at 1.85x on Parquet-class", "evidence": "MEASURED/ACADEMIC d6-algo4", "sources": ["phase6/d6-algo4.md"]},
+    {"id": "S6", "label": "PGO/LTO/BOLT/post-link layout", "class": "software", "measured_speedup": [1.05, 1.15], "note": "second stackable layer on text>>icache T3: +3-10% (hfsort/BOLT/Propeller)", "evidence": "ACADEMIC d5-compiler5", "sources": ["phase6/d5-compiler5.md"]},
+    {"id": "S7", "label": "work deletion: perfect hash / probe deletion", "class": "software", "measured_speedup": [1.0, 4.58], "note": "4.58x marginal ON TOP of full portfolio; distinct Law-3 multiplier; PRED probe-shaped segments only", "evidence": "MEASURED C2", "sources": ["phase6/c2-comp.md"]},
+    {"id": "S8", "label": "work deletion: pricing loops / incremental (F9D class)", "class": "software", "measured_speedup": [1.0, 4.0], "note": "PRED probe/enumerate segments (F9D-05 PASS-conditional); Bixby 5300x algorithms-only MILP as class anchor", "evidence": "MEASURED-census e-wdcensus + ACADEMIC F9D", "sources": ["phase6/e-wdcensus.md", "phase6/f9d_crossdomain.md"]},
+    {"id": "S9", "label": "bit-slice LUT elimination", "class": "software", "measured_speedup": [1.5, 3.0], "evidence": "ACADEMIC d10-xdom5 (Kasper-Schwabe CHES09)", "sources": ["phase6/d10-xdom5.md"]},
+    {"id": "S10", "label": "scatter-add privatization", "class": "software", "measured_speedup": [2.0, 3.0], "evidence": "MEASURED/ACADEMIC d3-mem5", "sources": ["phase6/d3-mem5.md"]},
+    {"id": "H1", "label": "TLB-reach fixes (hugepages/mTHP)", "class": "hardware/software", "measured_speedup": [1.0, 1.3], "note": "composes with batch at only ~1.2x (L4); full bundle 1.25-1.30x", "evidence": "MEASURED d3-mem3 + C3", "sources": ["phase6/d3-mem3.md", "phase6/c3-comp.md"]},
+    {"id": "H2", "label": "CD-EDGE checkpointed-dataflow hybrid", "class": "hardware", "measured_speedup": [1.5, 1.9], "note": "priced: 80-120KB window, energy-neutral to -15%; T3-only value; stage-1 falsifier pending", "evidence": "MODEL over measured components (d2-exec1/3/4)", "sources": ["phase6/d2-exec4.md"]},
+    {"id": "H3", "label": "eDRAM LLC", "class": "hardware", "measured_speedup": [1.1, 1.4], "note": "no X3D voltage/frequency tax", "evidence": "MEASURED-shipping d4-semi5", "sources": ["phase6/d4-semi5.md"]},
+    {"id": "H4", "label": "cold CMOS 77K", "class": "physical", "measured_speedup": [1.3, 1.8], "note": "sustained band; only >=2x physical path (with cryo DRAM -4x latency)", "evidence": "MODEL over measured components", "sources": ["phase6/d4-semi2.md"]},
+    {"id": "H5", "label": "frequency levers (BSPDN/FIVR/adaptive clock)", "class": "physical", "measured_speedup": [1.05, 1.33], "note": "single V-F bottleneck: max() across the family; T2 steady-state 1.26-1.33x", "evidence": "MEASURED d4-semi4", "sources": ["phase6/d4-semi4.md"]},
+    {"id": "X1", "label": "on-core dataflow / DFG extraction", "class": "architecture", "measured_speedup": [0.93, 1.5], "note": "CLOSED: extraction feasible (86% loops) but 0-18% of TIME extractable; payoff bounded by DiAG 1.18x / CG-OoO 0.93x / mapper-capture ~20%", "evidence": "MEASURED E3.0+E3.0b", "sources": ["phase6/e30_census.md", "phase6/e-e30b.md"]},
+    {"id": "X2", "label": "automated combination search (Champ-5 class)", "class": "tooling", "measured_speedup": [1.0, 1.0], "note": "validated: finds optimum at 39% of exhaustive budget; binding cost = environment drift", "evidence": "MEASURED e-champ", "sources": ["phase6/e-champ.md"]}
+  ],
+  "hyperedges": [
+    {"id": "HE1", "members": ["S1", "S4"], "type": "SYN", "law": "L1+L5", "interaction": "coefficient scales with vectorizable fraction; can be <=1", "evidence": "MEASURED C1/C2"},
+    {"id": "HE2", "members": ["S2", "S3"], "type": "CON", "law": "L2", "interaction": 0.95, "exception": "E1 on dependent-address streams (1.16-1.29x at k in 4..16)", "evidence": "MEASURED e-law2x/e-imv"},
+    {"id": "HE3", "members": ["S2", "S4"], "type": "CON", "interaction": 0.96, "evidence": "MEASURED phase4 + e-imv (0.93-0.95)"},
+    {"id": "HE4", "members": ["S1", "S2", "S4"], "type": "NEU", "interaction": "composed 14.78x vs strawman / 1.5-2.7x vs fair OA baseline (warm)", "evidence": "MEASURED C5 + rt-c5"},
+    {"id": "HE5", "members": ["S7", "S1", "S2", "S4"], "type": "SYN", "law": "L3", "interaction": "probe deletion adds 4.58x ON TOP of full portfolio; batch subsumed after (0.98x)", "evidence": "MEASURED C2"},
+    {"id": "HE6", "members": ["S2", "H1"], "type": "CON", "law": "L4", "interaction": 1.2, "evidence": "MEASURED C3/d3-mem3"},
+    {"id": "HE7", "members": ["S1", "S7", "S8"], "type": "PRED", "condition": "probe-shaped segments only (F9D-05); numeric lane T1-only", "evidence": "MEASURED-census e-wdcensus"},
+    {"id": "HE8", "members": ["H5"], "type": "CON", "condition": "all frequency levers share one V-F bottleneck: max() across family", "evidence": "MODEL d4-semi2/4"},
+    {"id": "HE9", "members": ["H4", "H5"], "type": "CON", "condition": "cold CMOS and voltage levers fight the same thermal/V envelope at the margin", "evidence": "MODEL"},
+    {"id": "HE10", "members": ["X1"], "type": "CON", "condition": "dataflow vs everything: 0-18% of time extractable; do not book as a multiplier", "evidence": "MEASURED E3.0/E3.0b"},
+    {"id": "HE11", "members": ["S5", "S4"], "type": "SYN", "condition": "bandwidth-bound sequential only; ridge law f=min(1,T_dec*b/8beta)", "evidence": "ACADEMIC d6-algo4"},
+    {"id": "HE12", "members": ["S2", "S2"], "type": "SYN", "law": "L6", "interaction": "batch depth scales with latency: 18.1x at DRAM (175ns) vs 10.6x at L2", "evidence": "MEASURED X3 pinned"}
+  ]
+}
