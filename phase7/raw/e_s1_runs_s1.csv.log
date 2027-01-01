@@ -898,3 +898,4 @@ GATE FAIL s1 b1000000 rep0 try3 nsink=1 wallcpu_viol=4 load=38.22
 arm=A batch=1000000 rep=0 cpu_ms=4927.13 reps=1
 arm=B batch=1000000 rep=0 cpu_ms=9169.67 reps=1
 arm=C batch=1000000 rep=0 cpu_ms=6017.77 reps=1
+arm=C batch=1000000 rep=0 cpu_ms=5357.46 reps=1

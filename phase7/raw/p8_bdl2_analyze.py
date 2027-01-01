@@ -21,13 +21,13 @@ T_CRIT = {6: 2.447, 13: 2.160}  # two-sided 95%
 def load(path):
     rows = []
     with open(path) as f:
-        header = f.readline()
-        assert header.startswith("arm,rep"), header
         for ln in f:
             p = ln.strip().split(",")
-            if len(p) != 4:
-                continue
+            if len(p) != 4 or p[0] == "arm":
+                continue  # skip runner echo lines + header
             rows.append((p[0], int(p[1]), float(p[2]), float(p[3])))
+    if not rows:
+        raise SystemExit(f"no data rows in {path}")
     return rows
 
 
