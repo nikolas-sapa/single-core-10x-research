@@ -201,3 +201,52 @@ Measured-only bounds (run output, 2027-01-01):
 ON the hash-join/representation-friendly class (C2 measured it on KV only).
 If it transfers, the measured portfolio crosses 10× on that class; the
 decisive experiment is a C2-style perfect-hash arm on the C5 harness.
+
+---
+
+## ADDENDUM 4 (wave 6) — the decisive composition measured; divisions closed
+
+**C4 (work-deletion ON the hash-join class) — the answer to Addendum 3's
+highest-value question:**
+1. **The mechanism transfers, stronger than predicted:** perfect-hash probe
+   deletion on the hash-join portfolio measures **5.42× marginal (5.16–5.70,
+   warm; 6.29 cold; 6.45–6.50 DRAM control)** vs the transferred 4.27×. Law-3
+   now measured on two classes; batch-after-deletion subsumption strengthened
+   (0.93 warm, 0.53–0.60 cold/DRAM — batch COSTS up to +90% after deletion).
+2. **The 19.6× composition does NOT hold:** the portfolio arm alone is
+   NEGATIVE vs the fair open-addressing baseline on this workload shape
+   (0.38–0.80×) — rt-c5's 3.3–5.9× flips sign under the quiet CPU-time
+   protocol (verified not to be a harness artifact: untouched c5_portfolio.c
+   reproduces bit-exact on a quiet re-run). Honest composed total:
+   **2.4–4.9×. 10× is not crossed on this class** by portfolio ×
+   work-deletion.
+3. **New regime law (L7):** probe workloads are **miss-throughput-bound**
+   (OA 9.2 ns/probe at ~1.25 overlapped accesses/probe), not latency-bound —
+   the 175–228 ns/hop DRAM regime exists only for true dependent chases.
+   "DRAM-resident" and "latency-bound" are separate axes; every model and
+   table in the campaign must now report both.
+
+**Composition model updated in place** (hashjoin profile: measured-only
+2.06×, if-transfers 8.79× with the superseded transfer flagged).
+
+**Wave-6 division closures (12/12):** all twelve divisions audited and closed
+at mechanism-class granularity — semiconductor (1.05–1.33× steady-state, no
+10× path), front-end (closed-modulo-EV2), compilers (saturated; one open
+automation gap: BatchedDependentLoad), algorithms (external-memory tier +
+HNSW + bit-parallel DP added), data structures (no uncovered hash quadrant),
+OS (OS tax ~1–2%, validity infrastructure), history (18-point absorption
+continuum; zero new multipliers), execution (retirement stage bounded),
+cross-domain (LBM 2–3× representation switch), automated discovery (closed;
+SPRT/active-learning measurement infrastructure priced), alternative
+computing (1.0× on buyable 2027 silicon).
+
+**Final honest answer to "can one core go 10×?":** on general-purpose
+representative workloads with fair baselines, the measured portfolio reaches
+**2–5×**; 10×+ is proven only for (a) serial-chain latency-bound
+microbenchmark regimes (27×), (b) representation-saturated workloads where
+the baseline itself is the bottleneck (X2 5,300×), and (c) work-deletion on
+probe-shaped segments when the algorithm changes (4.3–6.5× measured, more
+where the deleted work is superlinear). The remaining path to a GENERAL 10×
+runs through measured work: per-workload work-deletion discovery (the F9D
+class), CD-EDGE for T3, and the unmeasured compositions listed in the model's
+_pending fields.
