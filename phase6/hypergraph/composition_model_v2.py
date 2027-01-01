@@ -20,11 +20,17 @@ PROFILES = {
     # components measured on top. "transferred" = measured on a sibling
     # workload, shown separately, never silently multiplied in.
     "hashjoin_chained_dram": {
-        "_portfolio_fair": (4.6, "rt-c5: rep+SIMD+batch vs fair OA, DRAM arm 3.3-5.9x", "MEASURED"),
-        "_transferred": {
-            "work_deletion_probe_del": (4.27, "C2 on KV: perfect-hash total on same portfolio shape", "TRANSFERRED (KV->hashjoin unmeasured)"),
+        "_portfolio_fair": (0.38, "C4 quiet pinned: c5 portfolio (CSR+SIMD+batch16) vs fair OA on semi-join shape, DRAM arm; "
+                                   "0.77-0.80 at 32MB. SUPERSEDES rt-c5's loaded-session 3.3-5.9x for this shape "
+                                   "(sign flip under quiet CPU-time-primary protocol; rt-c5 number flagged for re-measurement)", "MEASURED"),
+        "_on_top": {
+            "work_deletion_probe_del": (5.42, "C4 ON CLASS: perfect-hash marginal on the portfolio, warm 32MB "
+                                              "(6.29 cold; 6.45/6.50 DRAM control) — C2's T1 second-workload caveat satisfied", "MEASURED"),
         },
-        "_pending": ["work-deletion measured ON hash join", "EV-2 attribution"],
+        "_transferred": {
+            "work_deletion_probe_del_kv_total": (4.27, "C2 on KV: perfect-hash total on same portfolio shape", "TRANSFERRED (superseded by C4 on-class measurement)"),
+        },
+        "_pending": ["EV-2 attribution", "duplicate-key (directory) variant", "rt-c5 S0b-vs-S3 quiet re-measurement"],
     },
     "kv_probe_LF05": {
         "_portfolio_fair": (1.0, "C2: layout+SIMD+batch vs A ~0.93-1.07x at LF0.5", "MEASURED"),
