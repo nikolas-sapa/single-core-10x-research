@@ -14,7 +14,7 @@ what didn't run, what's left. Dated; git history is the provenance.*
 | 3 | 5-agent evidence campaign: struck the 12.8× compressed-execution pillar, corrected AMU's regime, measured layout/batch on real workloads | `phase3/SYNTHESIS.md`, `phase3/lane_*.md`, E2d/E2f + raw data |
 | 4 | 8-division breakthrough hunt: ~20 new techniques, interaction graph, 3 measured composition laws, ρ-cycle trap discovered | `phase4/SYNTHESIS.md`, `phase4/NOVELTY_DB.md`, `interaction_graph.json`, `exp_d7/` |
 | 5 | 64-worker swarm (10/64 completed — API spending limit killed the rest, resets 2027-01-01); wave-1 novelty DB (2,422 lines); measured X1/X2 | `phase5/AGENT_LEDGER.md`, `phase5/NOVELTY_DB.md`, `phase5/EXPERIMENTS.md` |
-| 6 | 58-worker + 2-editor discovery swarm (4 waves, all completed); 323-entry DB; 5 measured experiments; E3.0 census (dataflow closed); rt-c5 fair-baseline amendment; 4 new composition laws | `phase6/SYNTHESIS.md`, `phase6/NOVELTY_DB.md`, `phase5/raw/c*_*.csv`, `phase6/e30_census.md` |
+| 6 | 89-worker + 4-editor swarm (6 waves, 100% completion); 414-entry DB; 10 measured experiments incl. the decisive compositions; dataflow closed on 3 axes (E3.0/E3.0b/payoff); Law-2 exception E1; L7 regime law; all 12 divisions CLOSED with coverage audits; hypergraph v2 + executable composition model | `phase6/SYNTHESIS.md` (5 addenda), `phase6/NOVELTY_DB.md`, `phase6/hypergraph/`, `phase5/SEARCH_LOG.md`, `phase5/FAILED_APPROACHES.md` |
 
 ## 2. The findings, graded
 
@@ -34,6 +34,9 @@ what didn't run, what's left. Dated; git history is the provenance.*
 - **ρ-cycle benchmark trap:** random-mapping pointer chases self-cache after ~√N hops; published latency numbers can be wrong by ~50×. [MEASURED, methodological]
 - **Retro-audit applied to OUR OWN benchmarks (Phase 5B):** Fisher–Yates permutations carry the trap (~32–50% revisits); after the Sattolo fix the layout result *strengthens* to ~5.2× and batch recovery to ~13.7× — our chain latencies were under-stated, now corrected at the source. [MEASURED, `phase5/audit_rho.md`]
 - **C5 composed portfolio (Phase 6), RED-TEAM AMENDED (rt-c5):** the 14.78× median (95% CI 8.0–15.5×) is real arithmetic vs the chained-strawman baseline (S0), but rt-c5 added a sink-verified **open-addressing baseline arm that is 8.00× faster than the strawman** — the honest composed gain from a reasonable baseline is **~1.5–2.7× warm / ~3.3–5.9× DRAM-regime**, with the CSR conversion cost (59.8 ms) not amortizing at 1M-probe episodes in the DRAM regime. All three composition laws still hold in every session (max()-not-product confirmed); the "prefetch was negative" mechanism story is unsupported (prefetch targeted already-resident lines). The 10× claim survives only vs the strawman — the T2 representation+SIMD+batch portfolio must find its multiplier in the ALGORITHM lane, not the layout lane, to clear 10× from fair baselines. [MEASURED — `phase6/c5-comp.md`, `phase6/rt-c5.md`, `phase5/raw/c5_portfolio_*.csv`]
+- **C4 decisive composition (Phase 6): work-deletion transfers to hash-join (5.42× [5.16–5.70] marginal, stronger than the 4.27× transferred) but the composed total is 2.4–4.9× — the portfolio arm is NEGATIVE vs the fair OA baseline (0.38–0.80×) on this shape; 10× NOT crossed on this class.** [MEASURED — `phase6/c4-comp.md`]
+- **L7 regime law (Phase 6): probe workloads are miss-throughput-bound, not latency-bound** (OA 9.2 ns/probe at ~1.25 overlapped accesses); the 175–228 ns/hop DRAM regime exists only for true dependent chases. "DRAM-resident" ≠ "latency-bound" — separate axes. [MEASURED — `phase6/c4-comp.md`]
+- **Law-2 exception E1 (Phase 6, qualified):** successor-prefetch × batch composes on dependent-address streams (k ≥ 4, non-monotone peak k=16, schedule-keyed; e-champ's +35%/monotone envelope corrected). [MEASURED — `phase6/e-law2x.md`]
 - **F3 GraphBLAS vs tuned CSR (Phase 6): GraphBLAS C-API 4.34× SLOWER (3.5–5.0×, 6 runs)** on single-thread BFS, sink-verified identical results (9 levels, 131035/131072 both sides). Representation wins come from the CSR conversion, not a sparse-linear-algebra runtime. [MEASURED, T1 — `phase5/raw/f3_c_graphblas_runs.csv`]
 
 ### WEAK (single-source, regime-limited, or author-reported only)
@@ -87,7 +90,9 @@ Wave 4 (16, never launched): 12 "d" specialists + portfolio assembly (C5/C6) +
 `phase5/AGENT_LEDGER.md` (Wave 2–4 tables); point agents at `AGENTS.md` +
 their ledger row; statuses update on completion only.
 
-## 4. What I think is left (the honest map to >10×)
+## 4. What is left (post-saturation state, Phase 6 close)
+
+**All 12 divisions CLOSED at mechanism-class granularity (wave-6 coverage audits). Discovery is saturated; what remains is an execution queue of designed falsifiers and unmeasured compositions:**
 
 1. **Prove the composed portfolio.** **DONE (Phase 6, C5): 14.78× median / CI 8.0–15.5× on the chained-kernel T1** under the three laws — the 10× claim now has one measured existence proof on one kernel. Remaining: DRAM-resident re-measure (the CI's low-end caveat), and the same ladder on KV/BFS (C1, running).
 2. **Settle the mechanisms** (EV-2 PMU accounting): W3 inconclusiveness and the
