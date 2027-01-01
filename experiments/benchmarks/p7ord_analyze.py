@@ -82,7 +82,14 @@ def main():
                     alt = min(d[("PB_ph_batch32pf", cache)][rep][0], d[("PN_ph_batch16nopf", cache)][rep][0])
                     r.append(alt / d[("PH_ph_direct", cache)][rep][0])
             g, lo, hi, n = gci(r)
-            verdict = "ALT WINS >15% (KILL)" if g > 1.15 and lo > 1.0 else ("alt <=5% -> VALIDATED" if g <= 1.05 else "GREY")
+            # Kill condition (prereg): alt final BEATS C-R1 final by >15% <=> g < 1/1.15 = 0.8696
+            #   (alt faster) with CI excluding 1.0 from above. Validate: alt loses by <=5% <=> g >= 0.9524.
+            if g < 0.8696 and hi < 1.0:
+                verdict = "ALT BEATS C-R1 >15% (KILL)"
+            elif g >= 0.9524:
+                verdict = "alt <=5% worse -> VALIDATED"
+            else:
+                verdict = "GREY (5-15%)"
             print(f"  O5/O6 final (best-faith batch-after-D) / PH, {cache}: {g:.3f} [{lo:.3f},{hi:.3f}] n={n} -> {verdict}")
         # PB and PN separately vs PH
         for arm in ("PB_ph_batch32pf", "PN_ph_batch16nopf"):

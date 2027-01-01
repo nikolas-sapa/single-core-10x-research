@@ -172,3 +172,41 @@ Raw data: `phase7/raw/p7ord_runs_{32mb,dram}_s{1,2}.csv` +
 `p7ord_sinks_{32mb,dram}.txt`. Harness:
 `experiments/benchmarks/p7ord_comp.c`; analysis:
 `experiments/benchmarks/p7ord_analyze.py`.
+
+---
+## AMENDMENT 1 (dated 2027-01-01, AFTER a preliminary look at the first booked
+## sessions, BEFORE any decision rule was applied and BEFORE the deciding
+## re-measurement — logged with reason)
+
+**Confound found (rotation-invariant arm adjacency):** with NARM=10 and
+rotation `a=(v+r)%NARM`, arm PN (index 9) runs immediately after arm PB
+(index 8) in EVERY rep of every session. PB is PH + a prefetch-32 staging
+pass that touches the ENTIRE ph working set PN will touch. In the warm pass
+(no scrub between arms) this systematically warms PN's cache state; the
+rotation decorrelates drift but not this fixed adjacency. Evidence from the
+pre-amendment booked sessions (quarantined as
+`p7ord_runs_*_PREAMEND_adjacency_confound.csv`, NOT decision-grade):
+PN/PH warm = 0.723 [0.675,0.775] at 32 MB but PN/PH cold (per-arm scrubbed,
+confound-free) = 1.497, and at DRAM PN/PH warm = 1.248 (PN loses even with
+the warm-boost). The warm-side PH-vs-alternative comparison is therefore not
+decision-grade. Note: C4's own warm rotation has the same flaw class (arm C
+warms arm D immediately before it), so C4's warm "batch after deletion
+0.93-0.98x" is also a warmed-predecessor reading; its cold reading
+(0.53-0.60x) is confound-free.
+
+**Amendment:** the warm pass becomes SELF-WARM-THEN-TIME: for every timed
+warm rep, the SAME arm runs once untimed immediately before its timed run.
+Every arm's timed warm state is then its own steady state — deterministic,
+predecessor-independent, uniform across all 10 arms. Cold pass UNCHANGED
+(256 MB scrub before every timed cold rep; already state-deterministic).
+All other fixed configuration, arms, ladders, predictions, and the kill /
+validate / grey rules are UNCHANGED. All four booked sessions are re-run
+under the amended harness; the deciding data are the amended sessions
+(`p7ord_runs_{32mb,dram}_s{1,2}.csv`), replacing the quarantined
+pre-amendment ones under the same filenames. The pre-amendment numbers
+remain on file as preliminary evidence and are disclosed in the report.
+
+**Rationale for not treating the preliminary warm number as the verdict:**
+applying the kill rule to an adjacency-confounded ratio would book a
+measurement artifact. The amendment is logged before the deciding
+measurement and applies uniformly to all arms (no arm is favored).

@@ -414,8 +414,13 @@ int main(int argc, char **argv) {
     printf("arm,cache,rep,cpu_ms,wall_ms,load1\n");
     int reps = 7;
     for (int r = 0; r < reps; r++) {
+        // AMENDMENT 1 (prereg): warm pass = SELF-WARM-THEN-TIME. The untimed
+        // run of the SAME arm immediately before its timed run makes the timed
+        // warm state predecessor-independent (arm 9 no longer inherits arm 8's
+        // warmed ph lines; uniform across all 10 arms).
         for (int v = 0; v < NARM; v++) {               // warm pass, rotated order (D8)
             int a = (v + r) % NARM;
+            { unsigned h = 0; fns[a](probes, &h); }    // untimed self-warm (same arm)
             double c0 = cpu_ms(), w0 = wall();
             unsigned h = 0; unsigned long long s = fns[a](probes, &h);
             double w1 = wall(), c1 = cpu_ms();

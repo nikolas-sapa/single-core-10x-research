@@ -1,3 +1,3 @@
-build costs ms (untimed in reps): OA 28.7 | CSR 9.4 | PH 1.9
+build costs ms (untimed in reps): OA 24.2 | CSR 13.4 | PH 4.3
 config: build side 2097152 keys (16 MB SoA), domain 2^22 (PH table 16 MB), probes 2097152, primary (32MB build side)
 SINKS OK sum=1390882729966931 hits=524288/2097152 (all 10 arms identical)

@@ -1,0 +1,3 @@
+build costs ms (untimed in reps): OA 458.2 | CSR 633.5 | PH 208.2
+config: build side 33554432 keys (256 MB SoA), domain 2^26 (PH table 256 MB), probes 1048576, DRAM control (256MB-class)
+SINKS OK sum=694884856562776 hits=262144/1048576 (all 10 arms identical)
