@@ -1,0 +1,325 @@
+{
+ "samples": {
+  "lite_k1": {
+   "total_tos_samples": 2179,
+   "thread_total": 2180,
+   "rows": [
+    {
+     "function": "k1_chase",
+     "samples": 2179,
+     "share": 1.0,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 0.0,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 0.0
+   },
+   "class_samples": {
+    "L0": {
+     "AFFINE_CARRIED": 2179
+    },
+    "L1": {
+     "AFFINE_CARRIED": 2179
+    },
+    "REL": {
+     "AFFINE_CARRIED": 2179
+    }
+   }
+  },
+  "lite_k2": {
+   "total_tos_samples": 3446,
+   "thread_total": 3446,
+   "rows": [
+    {
+     "function": "k2_batch",
+     "samples": 3446,
+     "share": 1.0,
+     "L0": "AFFINE_DFG",
+     "L1": "AFFINE_GATHER"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 100.0,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 100.0
+   },
+   "class_samples": {
+    "L0": {
+     "AFFINE_DFG": 3446
+    },
+    "L1": {
+     "AFFINE_GATHER": 3446
+    },
+    "REL": {
+     "AFFINE_DFG": 3446
+    }
+   }
+  },
+  "lite_k3": {
+   "total_tos_samples": 2921,
+   "thread_total": 2921,
+   "rows": [
+    {
+     "function": "k3_sum",
+     "samples": 2921,
+     "share": 1.0,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 0.0,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 100.0
+   },
+   "class_samples": {
+    "L0": {
+     "AFFINE_CARRIED": 2921
+    },
+    "L1": {
+     "AFFINE_CARRIED": 2921
+    },
+    "REL": {
+     "RELAXED_REDUCTION": 2921
+    }
+   }
+  },
+  "lite_k4": {
+   "total_tos_samples": 2670,
+   "thread_total": 2670,
+   "rows": [
+    {
+     "function": "k4_probe",
+     "samples": 2670,
+     "share": 1.0,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 0.0,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 0.0
+   },
+   "class_samples": {
+    "L0": {
+     "WHILE": 2670
+    },
+    "L1": {
+     "WHILE": 2670
+    },
+    "REL": {
+     "WHILE": 2670
+    }
+   }
+  },
+  "chase64": {
+   "total_tos_samples": 5067,
+   "thread_total": 5067,
+   "rows": [
+    {
+     "function": "chase_kchains",
+     "samples": 4074,
+     "share": 0.804,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    },
+    {
+     "function": "chase_batch",
+     "samples": 591,
+     "share": 0.1166,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    },
+    {
+     "function": "_platform_memmove",
+     "samples": 377,
+     "share": 0.0744,
+     "L0": "AFFINE_DFG",
+     "L1": "AFFINE_GATHER"
+    },
+    {
+     "function": "DYLD-STUB$$memcpy",
+     "samples": 18,
+     "share": 0.0036,
+     "L0": "AFFINE_DFG",
+     "L1": "AFFINE_GATHER"
+    },
+    {
+     "function": "chase_dep",
+     "samples": 7,
+     "share": 0.0014,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 7.8,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 7.8
+   },
+   "class_samples": {
+    "L0": {
+     "AFFINE_CARRIED": 4672,
+     "AFFINE_DFG": 395
+    },
+    "L1": {
+     "AFFINE_CARRIED": 4672,
+     "AFFINE_GATHER": 395
+    },
+    "REL": {
+     "AFFINE_CARRIED": 4672,
+     "AFFINE_DFG": 395
+    }
+   }
+  },
+  "c1_ladder": {
+   "total_tos_samples": 5075,
+   "thread_total": 5077,
+   "rows": [
+    {
+     "function": "bfs_a",
+     "samples": 998,
+     "share": 0.1967,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "bfs_a2",
+     "samples": 978,
+     "share": 0.1927,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "kv_a2",
+     "samples": 560,
+     "share": 0.1103,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "kv_a",
+     "samples": 513,
+     "share": 0.1011,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "kv_b",
+     "samples": 360,
+     "share": 0.0709,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "bfs_c",
+     "samples": 313,
+     "share": 0.0617,
+     "L0": "SCF_FOR_CARRIED",
+     "L1": "SCF_FOR_CARRIED"
+    },
+    {
+     "function": "bfs_b",
+     "samples": 301,
+     "share": 0.0593,
+     "L0": "SCF_FOR_CARRIED",
+     "L1": "SCF_FOR_CARRIED"
+    },
+    {
+     "function": "bfs_d",
+     "samples": 291,
+     "share": 0.0573,
+     "L0": "SCF_FOR_CARRIED",
+     "L1": "SCF_FOR_CARRIED"
+    },
+    {
+     "function": "kv_d",
+     "samples": 278,
+     "share": 0.0548,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "kv_c",
+     "samples": 262,
+     "share": 0.0516,
+     "L0": "WHILE",
+     "L1": "WHILE"
+    },
+    {
+     "function": "main",
+     "samples": 221,
+     "share": 0.0435,
+     "L0": "AFFINE_CARRIED",
+     "L1": "AFFINE_CARRIED"
+    }
+   ],
+   "extractable_pct": {
+    "L0_census_iter_args_only": 0.0,
+    "L1_refined_pure_affine": 0.0,
+    "relaxed_plus_reductions": 4.35
+   },
+   "class_samples": {
+    "L0": {
+     "WHILE": 3949,
+     "SCF_FOR_CARRIED": 905,
+     "AFFINE_CARRIED": 221
+    },
+    "L1": {
+     "WHILE": 3949,
+     "SCF_FOR_CARRIED": 905,
+     "AFFINE_CARRIED": 221
+    },
+    "REL": {
+     "WHILE": 3949,
+     "SCF_FOR_CARRIED": 905,
+     "RELAXED_REDUCTION": 221
+    }
+   }
+  }
+ },
+ "combined": {
+  "total_samples": 21358,
+  "class_share_pct": {
+   "L0": {
+    "AFFINE_DFG": 17.98,
+    "AFFINE_GATHER": 0.0,
+    "AFFINE_CARRIED": 46.79,
+    "SCF_FOR_CARRIED": 4.24,
+    "SCF_FOR": 0.0,
+    "WHILE": 30.99,
+    "RELAXED_REDUCTION": 0.0,
+    "UNMAPPED": 0.0
+   },
+   "L1": {
+    "AFFINE_DFG": 0.0,
+    "AFFINE_GATHER": 17.98,
+    "AFFINE_CARRIED": 46.79,
+    "SCF_FOR_CARRIED": 4.24,
+    "SCF_FOR": 0.0,
+    "WHILE": 30.99,
+    "RELAXED_REDUCTION": 0.0,
+    "UNMAPPED": 0.0
+   },
+   "REL": {
+    "AFFINE_DFG": 17.98,
+    "AFFINE_GATHER": 0.0,
+    "AFFINE_CARRIED": 32.08,
+    "SCF_FOR_CARRIED": 4.24,
+    "SCF_FOR": 0.0,
+    "WHILE": 30.99,
+    "RELAXED_REDUCTION": 14.71,
+    "UNMAPPED": 0.0
+   }
+  },
+  "extractable_pct": {
+   "L0_census_iter_args_only": 17.98,
+   "L1_refined_pure_affine": 0.0,
+   "relaxed_plus_reductions": 32.7
+  }
+ }
+}
