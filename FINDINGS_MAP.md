@@ -32,6 +32,8 @@ what didn't run, what's left. Dated; git history is the provenance.*
 - **Elbrus E2K deferred-fault speculation ships today** (in-order wide core + speculation bits + commit-time fault resolution) — the ISA affordance our compiler track needs. [PROVEN-shipped]
 - **ρ-cycle benchmark trap:** random-mapping pointer chases self-cache after ~√N hops; published latency numbers can be wrong by ~50×. [MEASURED, methodological]
 - **Retro-audit applied to OUR OWN benchmarks (Phase 5B):** Fisher–Yates permutations carry the trap (~32–50% revisits); after the Sattolo fix the layout result *strengthens* to ~5.2× and batch recovery to ~13.7× — our chain latencies were under-stated, now corrected at the source. [MEASURED, `phase5/audit_rho.md`]
+- **C5 composed portfolio (Phase 6): 14.78× median (95% CI 8.0–15.5×) on one program** — CSR representation (9.27×) × explicit SIMD unlocked by layout (1.50×) × batch-16 (1.06×); stacking batch+prefetch *lost* 27% (saturation law measured inside the run). Sink-verified (262628, all stages, all reps); independently re-run by the coordinator (7.8–8.7×/rep at utility QoS). [MEASURED, T1 — `phase6/c5-comp.md`, `phase5/raw/c5_portfolio_*.csv`]
+- **F3 GraphBLAS vs tuned CSR (Phase 6): GraphBLAS C-API 4.34× SLOWER (3.5–5.0×, 6 runs)** on single-thread BFS, sink-verified identical results (9 levels, 131035/131072 both sides). Representation wins come from the CSR conversion, not a sparse-linear-algebra runtime. [MEASURED, T1 — `phase5/raw/f3_c_graphblas_runs.csv`]
 
 ### WEAK (single-source, regime-limited, or author-reported only)
 
@@ -40,7 +42,7 @@ what didn't run, what's left. Dated; git history is the provenance.*
 - UJOpt wins (ICS'25; five benchmarks; not our kernels).
 - Ordered-shred speculation / Monsoon-ETS-as-window: mechanism-credible, *never built or priced*.
 - Incremental-computation ≥4×: real but only on update-heavy phases; ≈1.0× on batch suites.
-- GraphBLAS 16–783×: embeds baseline-engine inefficiency; F3 (vs hand-tuned CSR) not yet run.
+- GraphBLAS 16–783×: embeds baseline-engine inefficiency; **F3 now run — GraphBLAS 4.34× SLOWER than tuned CSR (see STRONG)**; DB-scale claims stand untested.
 - Learned-lookup footprint channel (83×): implies cache wins, not directly measured end-to-end.
 - PreFix heap layout 21.7% avg (Google, CGO'25): measured by Google on their workloads.
 - BatchedDependentLoad pass: designed, not built; components individually evidenced.
@@ -51,9 +53,9 @@ what didn't run, what's left. Dated; git history is the provenance.*
 
 - **E3.0/E3.1** (dataflow-coverage census + graph-ILP ceiling): LLVM 23.1.8 + MLIR installed; Polygeist build + census next.
 - **External retro-audit of cited published latencies** (7-cpu, IMPICA, AMU baselines) — our own benchmarks are done (Sattolo-corrected).
-- **EV-2** (kperf PMU cycle accounting): settles mechanisms by measurement.
-- **X3** (paired-Welch statistics over all raw data): retires medians-only.
-- **F3** (GraphBLAS vs hand-tuned CSR): decides the representation-switch class.
+- **EV-2** (kperf PMU cycle accounting): **BLOCKED on this machine** — no kperf CLI, no Xcode/xctrace, no passwordless sudo (evidence in `phase5/EXPERIMENTS.md`). Unlock: full Xcode, a sudo session, or a Linux rerun with perf. All speedup claims rest on wall-clock + sink verification meanwhile.
+- **X3** (paired-Welch statistics over all raw data): r4's audit covers Phase-3 data; live re-runs (taskpolicy-pinned, n≥5) still pending for the W2-band claims.
+- **F3** (GraphBLAS vs hand-tuned CSR): **DONE (Phase 6)** — GraphBLAS 4.34× slower; verdict recorded.
 - **E2f-falsifier** (ODeSSy/UJOpt on our kernels): 1-day tests.
 - **Swarm recovery status:** wave-1 recoveries 2/6 done (f1a-r2, f3a-r2); wave-2 1/16 done (r4 stats audit); everything else FAILED on the Vibe plan monthly limit (resets 2027-01-01; pay-as-you-go lifts it). Ledger and assignments ready for relaunch.
 - **E9'** (speculative dependent-load issue / Ravenel HPCA'25 + speculative VA→PA): the serial-chain hardware endgame.
@@ -84,11 +86,7 @@ their ledger row; statuses update on completion only.
 
 ## 4. What I think is left (the honest map to >10×)
 
-1. **Prove the composed portfolio.** The measured classes (layout+SIMD 5.46×;
-   compression ~2× where representation-native; SWAR parsing 1.5–2×; heap
-   layout ~1.2×; ODeSSy-class 1.5–4× if it survives falsification) must be
-   composed into ONE real program under the three laws — the 10× claim lives or
-   dies there. This is C5's unlaunched assignment; I can do it solo next cycle.
+1. **Prove the composed portfolio.** **DONE (Phase 6, C5): 14.78× median / CI 8.0–15.5× on the chained-kernel T1** under the three laws — the 10× claim now has one measured existence proof on one kernel. Remaining: DRAM-resident re-measure (the CI's low-end caveat), and the same ladder on KV/BFS (C1, running).
 2. **Settle the mechanisms** (EV-2 PMU accounting): W3 inconclusiveness and the
    batch-bandwidth question are one kperf session away.
 3. **E3.0 census**: what fraction of real program time is DFG-mappable — now

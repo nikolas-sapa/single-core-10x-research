@@ -1,0 +1,13 @@
+# C5 composed portfolio — summary statistics from phase5/raw/c5_portfolio_reps.csv
+# Machine: Apple M3, macOS 27.0.1, Apple clang 21 (-O2 -funroll-loops), single thread, QoS USER_INTERACTIVE (EV-1 clamp)
+# 7 recorded reps/stage + 1 warm-up; identical keys/probes/work; sink check: all 6 stages = 262628 on every rep
+# IQR_pct = (q75-q25)/median; Welch run S0 vs S3 (final vs baseline): t=7.00, df=6.1, p<0.01
+stage,median_ms,mean_ms,min_ms,max_ms,IQR_pct,note
+S0_chain,243.19,201.70,87.56,271.17,41,baseline chained hash probe
+S1_csr,26.24,28.32,21.56,39.21,46,LAW3 representation multiplier 9.27x
+S2_csr_simd,17.46,17.90,13.44,23.57,42,LAW1 layout unlocks explicit SIMD (1.50x on CSR); cumulative 13.92x
+S3_csr_simd_batch16,16.45,17.86,11.37,26.64,83,LAW2 class A batch-16 (1.06x on S2)
+S4_csr_simd_prefetch,20.66,21.31,14.47,28.44,61,LAW2 class B prefetch D=16 (0.85x on S2 — negative)
+S5_csr_simd_batch16_prefetch,20.95,20.17,13.99,24.85,42,saturation check: both latency-hiders = 0.83x vs best single 1.06x
+# COMPOSED PORTFOLIO (law-2 max-composed, S0/S3): 14.78x median-of-medians
+# Paired per-rep S0/S3: mean 11.77x, geomean 11.12x, median 13.23x, 95% t-CI 8.02-15.53x
