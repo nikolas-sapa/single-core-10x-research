@@ -47,6 +47,7 @@ static int *isl;                    /* edge -> original in-slot */
 static unsigned char *ealive, *retired;
 static int *enext, *ehead;          /* overflow in-adjacency for dst-changed edges */
 static int *distv, *pedge;          /* maintained map: dist -1 = unreached; pedge = tree edge id */
+static unsigned char *lowf; /* bulk: dist lowered since last processed */
 static int *distO;                  /* oracle map */
 static int *q1, *q2;                /* BFS queues / oracle frontiers */
 static int *fq; static unsigned *fqstamp; static unsigned fsq = 1;
@@ -240,34 +241,39 @@ static void ins_cascade(int e,int u,int v){
 }
 
 /* ---- arms S/H: bulk epoch repair (SWSF class) ---- */
+static void relax_out(int x){
+    const int dx1=distv[x]+1;
+    for(int s=orow[x];s<orow[x+1];s++){
+        const int e2=oeid[s];
+        if(!ealive[e2]) continue;
+        const int y=edst_a[e2];
+        if(distv[y]<0||dx1<distv[y]){ distv[y]=dx1; pedge[y]=e2; lowf[y]=1; fq_push(y); }
+    }
+}
+
 static void bulk_repair(int thr_pct){
     fq_reset();
     for(int i=0;i<brkn;i++) fq_push(brkv[i]);
     for(int i=0;i<ins_n;i++){
         const int e=inse[i], v=insv[i], u=esrc_a[e];
         if(distv[u]>=0 && (distv[v]<0||distv[u]+1<distv[v])){
-            distv[v]=distv[u]+1; pedge[v]=e; fq_push(v);
+            distv[v]=distv[u]+1; pedge[v]=e; lowf[v]=1; fq_push(v);
         }
     }
     long pthis=0; int aborted=0;
     while(fqcnt){
         const int x=fq_pop(); pops_total++; pthis++;
-        if(thr_pct && (long long)pthis*100LL > (long long)thr_pct*NV){ aborted=1; rebuilds++; break; }
+        if(thr_pct && (long long)pthis*100LL > (long long)NV*(long long)thr_pct){ aborted=1; rebuilds++; break; }
         int be; const int best=best_parent(x,&be);
         const int nb=(best==INT_MAX)?-1:best;
-        if(nb==distv[x]){ if(nb>=0 && be!=pedge[x]) pedge[x]=be; continue; }
-        const int raise=(distv[x]>=0) && (nb>distv[x] || nb<0); /* incl. raise-to-INF */
-        distv[x]=nb; pedge[x]=(nb<0)?-1:be;
-        if(raise) push_children(x);
-        else{
-            const int dx1=nb+1;
-            for(int s=orow[x];s<orow[x+1];s++){
-                const int e2=oeid[s];
-                if(!ealive[e2]) continue;
-                const int y=edst_a[e2];
-                if(distv[y]<0||dx1<distv[y]){ distv[y]=dx1; pedge[y]=e2; fq_push(y); }
-            }
+        if(nb==distv[x]){
+            if(lowf[x]){ lowf[x]=0; relax_out(x); }
+            if(nb>=0 && be!=pedge[x]) pedge[x]=be;
+            continue;
         }
+        const int raise=(distv[x]>=0)&&(nb>distv[x]||nb<0);
+        distv[x]=nb; pedge[x]=(nb<0)?-1:be; lowf[x]=0;
+        if(raise) push_children(x); else relax_out(x);
     }
     if(aborted){ const double a=now_ns(); bfs_par(distv,pedge,q1,q2); t_rec+=now_ns()-a; }
     brkn=0; ins_n=0;
@@ -374,7 +380,7 @@ static void restore(void){
     pool_n=poolsnap_n;
     memcpy(pool,poolsnap,(size_t)pool_n*sizeof(int));
     fsq++; memset(fqstamp,0,(size_t)NV*sizeof(unsigned));
-    fqh=fqt=fqcnt=0; brkn=0; ins_n=0;
+    fqh=fqt=fqcnt=0; brkn=0; ins_n=0; memset(lowf,0,(size_t)NV);
     sink=0;
 }
 
@@ -394,9 +400,11 @@ int main(int argc,char**argv){
             else if(!strcmp(argv[i],"--mode")) mode=argv[++i];
         else { fprintf(stderr,"bad arg %s\n",argv[i]); return 2; }
     }
-    switch(famstr[0]){ case 'r': fam=0; break; case 's': fam=1; break;
-                       case 'o': fam=2; break; case 'm': fam=3; break;
-                       default: die("fam"); }
+    if      (!strcmp(famstr,"r"))   fam=0;
+        else if(!strcmp(famstr,"sf"))  fam=1;
+        else if(!strcmp(famstr,"road"))fam=2;
+        else if(!strcmp(famstr,"mesh"))fam=3;
+        else die("fam");
     g_reg=reg;
     if(batch<0) batch=1000;
     NV=NVERT;
@@ -412,6 +420,7 @@ int main(int argc,char**argv){
     enext=xm(EMAX*sizeof(int),"enext"); ehead=xm((size_t)NV*sizeof(int),"ehead");
     distv=xm((size_t)NV*4,"distv"); pedge=xm((size_t)NV*4,"pedge");
     distO=xm((size_t)NV*4,"distO");
+    lowf=xm(NV,"lowf"); memset(lowf,0,NV);
     q1=xm((size_t)NV*4,"q1"); q2=xm((size_t)NV*4,"q2");
     fq=xm((size_t)NV*4,"fq"); fqstamp=xm((size_t)NV*sizeof(unsigned),"fqstamp");
     memset(fqstamp,0,(size_t)NV*sizeof(unsigned));
@@ -474,8 +483,18 @@ int main(int argc,char**argv){
             bfs_oracle(distO,q1,q2);
             if(memcmp(distv,distO,(size_t)NV*4)){
                 int n=0;
-                for(int i=0;i<NV&&n<8;i++) if(distv[i]!=distO[i])
-                    { fprintf(stderr,"MISMATCH ep=%d v=%d got=%d want=%d\n",ep,i,distv[i],distO[i]); n++; }
+                for(int i=0;i<NV&&n<8;i++) if(distv[i]!=distO[i]){
+                    fprintf(stderr,"MISMATCH ep=%d v=%d got=%d want=%d\n",ep,i,distv[i],distO[i]);
+                    if(n==0){
+                        fprintf(stderr,"DUMP x=%d got=%d want=%d pedge=%d\n",i,distv[i],distO[i],pedge[i]);
+                        for(int s2=irow[i];s2<irow[i+1];s2++){int ee=in_eid[s2];
+                          fprintf(stderr,"  in-csr e=%d alive=%d ret=%d w=%d dw=%d pew=%d\n",
+                            ee,ealive[ee],retired[ee],esrc_a[ee],distv[esrc_a[ee]],pedge[esrc_a[ee]]);}
+            for(int e2=ehead[i];e2>=0;e2=enext[e2])
+              fprintf(stderr,"  in-ovf e=%d w=%d dw=%d pew=%d\n",
+                e2,esrc_a[e2],distv[esrc_a[e2]],pedge[esrc_a[e2]]);
+          }
+                }
                 fprintf(stderr,"FAIL ep=%d arm=%c fam=%c reg=%s b=%d rep=%d\n",ep,arm,"rsom"[fam],reg,batch,rep);
                 return 1;
             }

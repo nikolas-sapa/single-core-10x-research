@@ -1,0 +1,8 @@
+{"fn":"main","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"main","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"main","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"chase_naive","loop":"","verdict":"ACCEPT","blocker":"","blocks":2,"load_fed":true,"accum_phi":false,"spill_risk":"MED","guard":"branchy"}
+{"fn":"chase_manual","loop":"","verdict":"PATTERN_ABSENT","blocker":"outer loop has other subloops","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"chase_manual","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"chase_manual","loop":"","verdict":"PATTERN_ABSENT","blocker":"outer loop has other subloops","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"sink_of_out","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}

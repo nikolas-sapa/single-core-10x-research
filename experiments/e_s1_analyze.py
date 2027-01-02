@@ -87,7 +87,7 @@ def main():
         n = len(loads)
         print(f"load1 at booking: min={loads[0]:.2f} median={loads[n//2]:.2f} max={loads[-1]:.2f} (n={n})")
 
-    print(f"\n{'b':>8} | {'S_B=T_A/T_B (pooled 95% CI)':>28} | {'S_C=T_A/T_C (pooled 95% CI)':>28}")
+    print(f"\n{'b':>8} | {'S_B=T_A/T_B (pooled 95% CI)':>28} | {'S_C=T_A/T_C (pooled 95% CI)':>28} | {'T_C/T_B':>7}")
     res = {}
     for b in DECISION + LOCALIZE:
         colB, colC = '', ''
@@ -110,7 +110,17 @@ def main():
                     colB = f"(n={len(ds)})"
                 else:
                     colC = f"(n={len(ds)})"
-        print(f"{b:>8} | {colB:>28} | {colC:>28}")
+        cb = ''
+        if (b, 'B') in res and (b, 'C') in res:
+            dcb = []
+            for sess, _ in SESSIONS:
+                bb = cell_blocks(all_rows, sess, b, 'B')
+                bc = cell_blocks(all_rows, sess, b, 'C')
+                dcb += paired(bc, bb)
+            if len(dcb) >= 2:
+                m, hw, _ = stats(dcb)
+                cb = f"{math.exp(m):7.2f}"
+        print(f"{b:>8} | {colB:>28} | {colC:>28} | {cb:>7}")
 
     print("\n--- Preregistered verdicts ---")
     # P1

@@ -1,0 +1,37 @@
+== C builds ==
+== IR emission + repair ==
+== chase: canon + bdl2 (branchy) K=8/16 + OLD pass cross-check ==
+== hash-join: canon + branchy K=4/8/16/32 + select K=8/16 ==
+== BFS: canon + bdl2 on the one ACCEPT loop (gather) ==
+== pass verdict summary ==
+   1 [bdl] rejected loop '' in @chase_manual: inner loop is not {header, body}
+   2 [bdl] rejected loop '' in @chase_manual: outer loop has other subloops
+   3 [bdl] rejected loop '' in @main: no parent (outer) loop
+   1 [bdl] rejected loop '' in @sink_of_out: no parent (outer) loop
+   1 [bdl] transformed nest: outer='' inner='' K=8
+   2 [bdl2] rejected loop '' in @bfs_batch: no parent (outer) loop
+   2 [bdl2] rejected loop '' in @bfs_batch: outer loop has other subloops
+   4 [bdl2] rejected loop '' in @bfs_batch: store/call/atomic in inner loop
+   2 [bdl2] rejected loop '' in @bfs_gather: no parent (outer) loop
+   4 [bdl2] rejected loop '' in @bfs_gather: store/call/atomic in inner loop
+   2 [bdl2] rejected loop '' in @bfs_naive: no parent (outer) loop
+   2 [bdl2] rejected loop '' in @bfs_naive: store/call/atomic in inner loop
+   2 [bdl2] rejected loop '' in @bfs_pf: no parent (outer) loop
+   2 [bdl2] rejected loop '' in @bfs_pf: store/call/atomic in inner loop
+   2 [bdl2] rejected loop '' in @build_graph: no parent (outer) loop
+   2 [bdl2] rejected loop '' in @build_graph: store/call/atomic in inner loop
+   4 [bdl2] rejected loop '' in @chase_manual: outer loop has other subloops
+   2 [bdl2] rejected loop '' in @chase_manual: store/call/atomic in inner loop
+  40 [bdl2] rejected loop '' in @main: no parent (outer) loop
+  16 [bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+   8 [bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+   2 [bdl2] rejected loop '' in @sink_of_out: no parent (outer) loop
+  10 [bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+   1 [bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=MED
+   3 [bdl2] transformed nest: outer='' inner='' K=16 guard=select spill=HIGH
+   3 [bdl2] transformed nest: outer='' inner='' K=32 guard=branchy spill=HIGH
+   3 [bdl2] transformed nest: outer='' inner='' K=4 guard=branchy spill=LOW
+   1 [bdl2] transformed nest: outer='' inner='' K=8 guard=branchy spill=LOW
+   4 [bdl2] transformed nest: outer='' inner='' K=8 guard=branchy spill=MED
+   3 [bdl2] transformed nest: outer='' inner='' K=8 guard=select spill=MED
+OK: binaries in /tmp/p8

@@ -1,0 +1,15 @@
+{"fn":"main","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"build_graph","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"build_graph","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_naive","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_naive","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_pf","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_pf","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_batch","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_batch","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_batch","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_batch","loop":"","verdict":"PATTERN_ABSENT","blocker":"outer loop has other subloops","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_gather","loop":"","verdict":"PATTERN_ABSENT","blocker":"no parent (outer) loop","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_gather","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_gather","loop":"","verdict":"PATTERN_ABSENT","blocker":"store/call/atomic in inner loop","blocks":4,"load_fed":false,"accum_phi":false,"spill_risk":"","guard":"branchy"}
+{"fn":"bfs_gather","loop":"","verdict":"ACCEPT","blocker":"","blocks":2,"load_fed":false,"accum_phi":false,"spill_risk":"LOW","guard":"branchy"}

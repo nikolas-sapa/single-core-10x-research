@@ -91,7 +91,11 @@ for ((r=0; r<REPS; r++)); do
         exit 1
       fi
     done
-    echo "$name,$r,$(echo "$RES" | cut -d, -f2-)"
+    # Harness-native format, arm-prefixed:
+    #   chase arms: name,rep,wall_ms      (e_bdl_chase.c prints wall only —
+    #            the SAME metric E-BDL's 1.90x was measured with)
+    #   hj/bfs arms: name,rep,cpu_ms,wall_ms (CPU primary per prereg)
+    echo "$name,$(echo "$RES" | cut -d, -f2-)"
   done
 done
 echo "sink gate OK: all reps, both invocations, per-harness gates passed" >&2

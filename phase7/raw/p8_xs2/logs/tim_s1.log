@@ -1,0 +1,86 @@
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=9.61 pre_ms=0.09 bfs_ms=14.23 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=0 cpu_ms=541.35 pops=0 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=539.25
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=17.08 pre_ms=0.21 bfs_ms=19.56 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47038464
+pass arm=B fam=r reg=mix b=1 rep=0 cpu_ms=2.25 pops=27 rb=0 apply_ms=0.02 rep_ms=0.03 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.95 pre_ms=0.09 bfs_ms=16.18 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=0 cpu_ms=2.14 pops=27 rb=0 apply_ms=0.03 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.14 pre_ms=0.07 bfs_ms=16.48 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=0 cpu_ms=2.37 pops=27 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=13.98 pre_ms=0.13 bfs_ms=21.22 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=0 cpu_ms=2.80 pops=27 rb=0 apply_ms=0.04 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=15.01 pre_ms=0.10 bfs_ms=19.43 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=0 cpu_ms=2.19 pops=27 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=14.23 pre_ms=0.08 bfs_ms=19.90 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=0 cpu_ms=1.71 pops=27 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.28 pre_ms=0.06 bfs_ms=16.96 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47005696
+pass arm=S fam=r reg=mix b=1 rep=0 cpu_ms=2.08 pops=27 rb=0 apply_ms=0.03 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.59 pre_ms=0.09 bfs_ms=16.05 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=0 cpu_ms=2.10 pops=27 rb=0 apply_ms=0.03 rep_ms=0.15 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.73 pre_ms=0.10 bfs_ms=15.19 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=0 cpu_ms=685.24 pops=0 rb=0 apply_ms=0.04 rep_ms=0.00 rec_ms=682.37
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=13.77 pre_ms=0.10 bfs_ms=15.19 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=1 cpu_ms=2.39 pops=8 rb=0 apply_ms=0.02 rep_ms=0.02 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.81 pre_ms=0.06 bfs_ms=15.54 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=1 cpu_ms=715.52 pops=0 rb=0 apply_ms=0.05 rep_ms=0.00 rec_ms=712.57
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=14.32 pre_ms=0.10 bfs_ms=18.44 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=1 cpu_ms=2.71 pops=8 rb=0 apply_ms=0.06 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=13.80 pre_ms=0.06 bfs_ms=15.93 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=1 cpu_ms=1.56 pops=8 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.64 pre_ms=0.07 bfs_ms=11.84 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=1 cpu_ms=3.05 pops=8 rb=0 apply_ms=0.03 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=15.11 pre_ms=0.08 bfs_ms=9.04 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=1 cpu_ms=2.99 pops=8 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=15.58 pre_ms=0.05 bfs_ms=10.41 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=1 cpu_ms=3.00 pops=8 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.16 pre_ms=0.09 bfs_ms=11.90 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=1 cpu_ms=3.59 pops=8 rb=0 apply_ms=0.04 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.66 pre_ms=0.08 bfs_ms=11.88 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=1 cpu_ms=264.63 pops=0 rb=0 apply_ms=0.04 rep_ms=0.00 rec_ms=262.03
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=13.42 pre_ms=0.07 bfs_ms=9.99 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=1 cpu_ms=2.62 pops=8 rb=0 apply_ms=0.02 rep_ms=0.01 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.89 pre_ms=0.07 bfs_ms=7.56 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=2 cpu_ms=218.47 pops=0 rb=0 apply_ms=0.04 rep_ms=0.00 rec_ms=216.25
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.69 pre_ms=0.06 bfs_ms=7.89 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=2 cpu_ms=2.33 pops=9 rb=0 apply_ms=0.01 rep_ms=0.02 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.60 pre_ms=0.06 bfs_ms=8.02 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=2 cpu_ms=2.12 pops=9 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.77 pre_ms=0.06 bfs_ms=7.95 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=2 cpu_ms=2.31 pops=9 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.79 pre_ms=0.06 bfs_ms=7.72 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=2 cpu_ms=2.31 pops=9 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.86 pre_ms=0.06 bfs_ms=8.18 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=2 cpu_ms=2.32 pops=9 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.72 pre_ms=0.05 bfs_ms=6.82 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=2 cpu_ms=2.21 pops=9 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.10 pre_ms=0.06 bfs_ms=10.14 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=2 cpu_ms=2.34 pops=9 rb=0 apply_ms=0.03 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.71 pre_ms=0.07 bfs_ms=9.93 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47005696
+pass arm=B fam=r reg=mix b=1 rep=2 cpu_ms=2.35 pops=9 rb=0 apply_ms=0.03 rep_ms=0.01 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=10.95 pre_ms=0.06 bfs_ms=8.15 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=2 cpu_ms=268.38 pops=0 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=266.02
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.87 pre_ms=0.07 bfs_ms=9.54 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=3 cpu_ms=1.56 pops=15 rb=0 apply_ms=0.01 rep_ms=0.01 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.04 pre_ms=0.06 bfs_ms=7.96 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=3 cpu_ms=230.28 pops=0 rb=0 apply_ms=0.03 rep_ms=0.00 rec_ms=228.21
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.12 pre_ms=0.08 bfs_ms=7.68 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=3 cpu_ms=1.98 pops=15 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=12.24 pre_ms=0.06 bfs_ms=7.68 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=3 cpu_ms=2.24 pops=15 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.84 pre_ms=0.06 bfs_ms=7.32 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=3 cpu_ms=1.54 pops=15 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=9.63 pre_ms=0.05 bfs_ms=7.57 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=2 fam=r reg=mix b=1 rep=3 cpu_ms=1.55 pops=15 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=9.60 pre_ms=0.05 bfs_ms=6.94 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=5 fam=r reg=mix b=1 rep=3 cpu_ms=1.56 pops=15 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=9.18 pre_ms=0.05 bfs_ms=7.58 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=3 cpu_ms=1.55 pops=15 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=9.29 pre_ms=0.06 bfs_ms=7.24 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=3 cpu_ms=167.45 pops=0 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=165.84
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=8.75 pre_ms=0.04 bfs_ms=5.27 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=3 cpu_ms=1.56 pops=15 rb=0 apply_ms=0.01 rep_ms=0.01 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.47 pre_ms=0.08 bfs_ms=8.37 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=A fam=r reg=mix b=1 rep=4 cpu_ms=222.37 pops=0 rb=0 apply_ms=0.02 rep_ms=0.00 rec_ms=220.32
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.30 pre_ms=0.11 bfs_ms=8.59 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=B fam=r reg=mix b=1 rep=4 cpu_ms=2.39 pops=18 rb=0 apply_ms=0.03 rep_ms=0.01 rec_ms=0.00
+INIT fam=r reg=mix batch=1 NV=200704 NE=1003520 pool0=40140 build_ms=11.13 pre_ms=0.05 bfs_ms=8.55 maint_bytes=18023636 graph_bytes=28299272 maxrss_kb=47022080
+pass arm=S fam=r reg=mix b=1 rep=4 cpu_ms=1.65 pops=18 rb=0 apply_ms=0.01 rep_ms=0.00 rec_ms=0.00

@@ -1,0 +1,86 @@
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=4 guard=branchy spill=LOW
+[bdl2] transformed nest: outer='' inner='' K=4 guard=branchy spill=LOW
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=4 guard=branchy spill=LOW
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=8 guard=branchy spill=MED
+[bdl2] transformed nest: outer='' inner='' K=8 guard=branchy spill=MED
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=8 guard=branchy spill=MED
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=32 guard=branchy spill=HIGH
+[bdl2] transformed nest: outer='' inner='' K=32 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=32 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=8 guard=select spill=MED
+[bdl2] transformed nest: outer='' inner='' K=8 guard=select spill=MED
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=8 guard=select spill=MED
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] transformed nest: outer='' inner='' K=16 guard=select spill=HIGH
+[bdl2] transformed nest: outer='' inner='' K=16 guard=select spill=HIGH
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] transformed nest: outer='' inner='' K=16 guard=select spill=HIGH
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] rejected loop '' in @main: no parent (outer) loop
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] rejected loop '' in @probe_manual: store/call/atomic in inner loop
+[bdl2] rejected loop '' in @probe_manual: outer loop has other subloops
+[bdl2] partial gate REFUSED speculation (no profile this rung; fail-closed) -> branchy form
+[bdl2] transformed nest: outer='' inner='' K=16 guard=branchy spill=HIGH

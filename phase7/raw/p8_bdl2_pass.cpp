@@ -820,6 +820,10 @@ static bool tryTransform2(const Nest &N, Function &F, unsigned K,
       for (auto &KV : BMap) {
         BasicBlock *Old = KV.first, *NB = KV.second;
         Instruction *T = NB->getTerminator();
+        // The clone may carry !llvm.loop from the original backedge; this
+        // branch is no longer a loop latch — strip loop metadata (the old
+        // pass emitted fresh terminators and so never had it).
+        T->setMetadata(LLVMContext::MD_loop, nullptr);
         for (unsigned i = 0; i < T->getNumSuccessors(); ++i) {
           BasicBlock *S = T->getSuccessor(i);
           if (S == N.H)

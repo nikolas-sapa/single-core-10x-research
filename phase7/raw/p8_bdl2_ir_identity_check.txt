@@ -1,0 +1,29 @@
+sorted-normalized diff (new E-BDL2 pass vs old E-BDL pass, chase_naive K=8):
+normalization: bdl.laneN.* -> LANEB, %<num> -> %V, !<num> -> !M, sorted lines
+RESULT: 25 diff lines
+
+--- 
++++ 
+@@ -301,14 +301,14 @@
+ 149:                                              ; preds = %V
+ 156:                                              ; preds = %V
+ 160:                                              ; preds = %V
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
+-LANEB:                                   ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
++LANEB:                                       ; preds = %LANEB
+ LANEB:                                  ; preds = %LANEB
+ LANEB:                                  ; preds = %LANEB
+ LANEB:                                  ; preds = %LANEB

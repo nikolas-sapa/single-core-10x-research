@@ -19,13 +19,21 @@ T_CRIT = {6: 2.447, 13: 2.160}  # two-sided 95%
 
 
 def load(path):
+    """Harness-native rows, arm-prefixed by the runner:
+    chase arms: arm,rep,wall_ms (e_bdl_chase.c metric = E-BDL's metric);
+    hj/bfs arms: arm,rep,cpu_ms,wall_ms (CPU primary per prereg)."""
     rows = []
     with open(path) as f:
         for ln in f:
             p = ln.strip().split(",")
-            if len(p) != 4 or p[0] == "arm":
+            if len(p) < 3 or p[0] == "arm" or p[0].startswith("arms"):
                 continue  # skip runner echo lines + header
-            rows.append((p[0], int(p[1]), float(p[2]), float(p[3])))
+            arm, rep = p[0], int(p[1])
+            if arm.startswith("chase_"):
+                val = float(p[2])       # wall ms (metric of record: E-BDL)
+            else:
+                val = float(p[2])       # cpu ms (metric of record: prereg)
+            rows.append((arm, rep, val))
     if not rows:
         raise SystemExit(f"no data rows in {path}")
     return rows
@@ -34,8 +42,8 @@ def load(path):
 def rep_means(rows):
     """arm -> (session, rep) -> mean log cpu over the block's invocations."""
     acc = defaultdict(lambda: defaultdict(list))
-    for arm, rep, cpu, wall in rows:
-        acc[arm][rep].append(math.log(cpu))
+    for arm, rep, val in rows:
+        acc[arm][rep].append(math.log(val))
     out = defaultdict(dict)
     for arm, reps in acc.items():
         for rep, logs in reps.items():
@@ -54,22 +62,25 @@ def logt_ci(diffs, df):
     m = sum(diffs) / n
     var = sum((d - m) ** 2 for d in diffs) / (n - 1)
     se = math.sqrt(var / n)
-    t = T_CRIT[df]
+    t = T_CRIT.get(n - 1, 2.179)
     return m, m - t * se, m + t * se
 
 
 def verdict(med, lo, hi):
-    speedup = math.exp(med)
-    win = speedup >= 1.10 and math.exp(lo) > 1.0
-    return ("WIN" if win else "NULL"), speedup, math.exp(lo), math.exp(hi)
+    # diffs are log(arm) - log(base); speedup = base/arm = exp(-med).
+    speedup = math.exp(-med)
+    win = speedup >= 1.10 and math.exp(-hi) > 1.0
+    return ("WIN" if win else "NULL"), speedup, math.exp(-hi), math.exp(-lo)
 
 
 def main():
     paths = [a for a in sys.argv[1:] if not a.startswith("--")]
     rows = []
     for i, p in enumerate(paths):
-        for arm, rep, cpu, wall in load(p):
-            rows.append((arm, rep, cpu, wall))
+        # Offset rep index per session so (session, rep) pairs stay distinct:
+        # n = 7 reps x 2 sessions = 14 paired observations per arm pair.
+        for arm, rep, val in load(p):
+            rows.append((arm, rep + 7 * i, val))
     means = rep_means(rows)
     arms = sorted(means)
     # session grouping for per-session CIs is approximated by rep index
